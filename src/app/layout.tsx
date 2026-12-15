@@ -51,6 +51,7 @@ export default async function RootLayout({
     >
       <head>
         <meta name="google" content="notranslate" />
+        <meta name="google-site-verification" content="av7Wi4C2qtMEgtF_mxjtKr_ZYQc2WF7c27YwM2pxstc" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18519940451"
           strategy="afterInteractive"
