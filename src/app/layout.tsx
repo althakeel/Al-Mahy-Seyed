@@ -10,7 +10,10 @@ import { Locale } from "@/lib/translations";
 import { PAGE_SEO, getSiteUrl } from "@/lib/site-metadata";
 import { getLocaleDirection, isValidLocale } from "@/lib/utils";
 
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+const configuredGtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+const gtmId = configuredGtmId && configuredGtmId !== "GTM-XXXXXXX"
+  ? configuredGtmId
+  : "GTM-M72VD7D9";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
