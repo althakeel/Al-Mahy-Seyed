@@ -10,10 +10,7 @@ import { Locale } from "@/lib/translations";
 import { PAGE_SEO, getSiteUrl } from "@/lib/site-metadata";
 import { getLocaleDirection, isValidLocale } from "@/lib/utils";
 
-const configuredGtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
-const gtmId = configuredGtmId && configuredGtmId !== "GTM-XXXXXXX"
-  ? configuredGtmId
-  : "GTM-M72VD7D9";
+const gtmId = "GTM-M72VD7D9";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -64,34 +61,30 @@ export default async function RootLayout({
             gtag('js', new Date());
             gtag('config', 'AW-18519940451');`}
         </Script>
-        {gtmId ? (
-          <Script
-            id="gtm-script"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${gtmId}');`,
-            }}
-          />
-        ) : null}
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${gtmId}');`,
+          }}
+        />
       </head>
       <body
         className={`${montserrat.variable} ${montserrat.className} antialiased`}
         suppressHydrationWarning
       >
-        {gtmId ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            />
-          </noscript>
-        ) : null}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {children}
         <AnalyticsClickTracking />
         <WhatsappBottomChat />
