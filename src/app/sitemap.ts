@@ -228,11 +228,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 7. OTHER PUBLIC PAGES
   // ======================================
 
-  const otherRoutes = [
-    '/privacy',
-    '/terms',
-    '/search',
-  ] as const;
+const otherRoutes = [
+  '/privacy',
+  '/terms',
+] as const;
 
   for (const route of otherRoutes) {
     entries.push(
