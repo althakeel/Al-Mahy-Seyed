@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
 import { team } from '@/data/team';
 
-const DEFAULT_SITE_URL = 'https://almahy.com';
+const DEFAULT_SITE_URL = 'https://www.almahy.com';
 const LOCALES = ['en', 'ar'] as const;
 const SECOND_PASSPORT_COUNTRIES = [
   'antigua-barbuda',

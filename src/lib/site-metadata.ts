@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Locale } from '@/lib/translations';
 
-export const DEFAULT_SITE_URL = 'https://almahy.com';
+const DEFAULT_SITE_URL = 'https://www.almahy.com';
 
 export const getSiteUrl = () => {
   const configured = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL;
