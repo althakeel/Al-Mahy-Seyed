@@ -15,7 +15,15 @@ const firebaseConfig = {
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-if (typeof window !== "undefined") {
+// GTM owns web analytics unless a separate Firebase destination is configured.
+const measurementId = firebaseConfig.measurementId;
+if (
+  typeof window !== "undefined" &&
+  measurementId &&
+  /^G-[A-Z0-9]+$/.test(measurementId) &&
+  measurementId !== "G-XXXXXXXXXX" &&
+  measurementId !== "G-NJKQD6PEJF"
+) {
   void isSupported().then((supported) => {
     if (supported) {
       getAnalytics(app);

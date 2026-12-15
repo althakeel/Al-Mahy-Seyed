@@ -2,9 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import NewsCard from '@/components/legal-news/NewsCard';
+import dynamic from 'next/dynamic';
 import type { LegalNews } from '@/lib/legal-news-data';
 import type { Locale } from '@/lib/translations';
+
+// News is fetched after mount. Keep the card's rich-text editor and jsdom out of homepage SSR.
+const NewsCard = dynamic(() => import('@/components/legal-news/NewsCard'), { ssr: false });
 
 export default function LatestLegalNews({ locale }: { locale: Locale }) {
   const [news, setNews] = useState<LegalNews[]>([]);
