@@ -1,9 +1,17 @@
+
 import type { MetadataRoute } from 'next';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
+import { getSiteUrl } from '@/lib/site-metadata';
 import { team } from '@/data/team';
 
-const DEFAULT_SITE_URL = 'https://www.almahy.com';
+// ========================================
+// SITEMAP CONFIGURATION
+// ========================================
+
 const LOCALES = ['en', 'ar'] as const;
+
+type SitemapEntry = MetadataRoute.Sitemap[number];
+
 const SECOND_PASSPORT_COUNTRIES = [
   'antigua-barbuda',
   'st-kitts-nevis',
@@ -12,104 +20,237 @@ const SECOND_PASSPORT_COUNTRIES = [
   'turkiye',
 ] as const;
 
-const PUBLIC_LOCALIZED_ROUTES = [
-  '',
-  '/about',
-  '/accounting-services',
-  '/blogs',
-  '/contact',
-  '/corporate-services',
-  '/expert-reports',
+const SERVICE_ROUTES = [
   '/legal-services',
-  '/legal-news',
+  '/corporate-services',
+  '/accounting-services',
   '/notary-public-services',
-  '/pricing-table',
-  '/privacy',
-  '/professional-services',
-  '/second-passport',
-  '/services',
-  '/search',
   '/tax-services',
-  '/terms',
+  '/professional-services',
+  '/expert-reports',
 ] as const;
 
-const PUBLIC_ROOT_ROUTES = ['/contact', '/our-history', '/about/our-history', '/about/who-we-are'] as const;
+// ========================================
+// LOCALIZED URL GENERATOR
+// ========================================
 
-const getBaseUrl = () => {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL;
-  return configuredUrl.replace(/\/$/, '');
-};
+// Generates the English and Arabic versions
+// consecutively with identical SEO settings.
 
-const buildAbsoluteUrl = (baseUrl: string, path: string) => `${baseUrl}${path}`;
-type SitemapEntry = MetadataRoute.Sitemap[number];
+function createLocalizedEntries(
+  baseUrl: string,
+  path: string,
+  priority: number,
+  lastModified?: Date,
+): SitemapEntry[] {
+  return LOCALES.map(
+    (locale): SitemapEntry => ({
+      url: `${baseUrl}/${locale}${path}`,
+      changeFrequency: 'daily',
+      priority,
+      ...(lastModified ? { lastModified } : {}),
+    }),
+  );
+}
+
+// ========================================
+// SITEMAP GENERATION
+// ========================================
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = getBaseUrl();
-  const now = new Date();
+  const baseUrl = getSiteUrl();
 
-  const staticEntries: SitemapEntry[] = [
-    {
-      url: buildAbsoluteUrl(baseUrl, '/'),
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    ...PUBLIC_ROOT_ROUTES.map(
-      (route): SitemapEntry => ({
-        url: buildAbsoluteUrl(baseUrl, route),
-        lastModified: now,
-        changeFrequency: 'weekly',
-        priority: 0.75,
-      }),
+  const entries: SitemapEntry[] = [];
+
+  // ======================================
+  // 1. HOMEPAGE
+  // ======================================
+  // English and Arabic have equal priority.
+
+  entries.push(
+    ...createLocalizedEntries(baseUrl, '', 1.0),
+  );
+
+  // ======================================
+  // 2. OUR SERVICES
+  // ======================================
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/services',
+      0.9,
     ),
-    ...LOCALES.flatMap((locale) =>
-      PUBLIC_LOCALIZED_ROUTES.map(
-        (route): SitemapEntry => ({
-          url: buildAbsoluteUrl(baseUrl, `/${locale}${route}`),
-          lastModified: now,
-          changeFrequency: route === '' ? 'daily' : 'weekly',
-          priority: route === '' ? 0.95 : 0.8,
-        }),
+  );
+
+  // Individual service pages
+
+  for (const route of SERVICE_ROUTES) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        route,
+        0.8,
       ),
+    );
+  }
+
+  // Second passport main page
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/second-passport',
+      0.8,
     ),
-    ...LOCALES.flatMap((locale) =>
-      SECOND_PASSPORT_COUNTRIES.map(
-        (country): SitemapEntry => ({
-          url: buildAbsoluteUrl(baseUrl, `/${locale}/second-passport/${country}`),
-          lastModified: now,
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        }),
+  );
+
+  // Individual second passport countries
+
+  for (const country of SECOND_PASSPORT_COUNTRIES) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        `/second-passport/${country}`,
+        0.7,
       ),
+    );
+  }
+
+  // Pricing and service packages
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/pricing-table',
+      0.8,
     ),
-    ...LOCALES.flatMap((locale) =>
-      team.filter((member) => member.slug).map(
-        (member): SitemapEntry => ({
-          url: buildAbsoluteUrl(baseUrl, `/${locale}/about/team/${member.slug}`),
-          lastModified: now,
-          changeFrequency: 'monthly',
-          priority: 0.6,
-        }),
-      ),
+  );
+
+  // ======================================
+  // 3. BLOGS
+  // ======================================
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/blogs',
+      0.9,
     ),
-  ];
+  );
+
+  // Individual blog articles
+  // Automatically retrieved from MongoDB.
 
   try {
     const blogs = await listBlogSummariesFromMongo();
-    const blogEntries: SitemapEntry[] = blogs.flatMap((blog) =>
-      LOCALES.map(
-        (locale): SitemapEntry => ({
-          url: buildAbsoluteUrl(baseUrl, `/${locale}/blogs/${encodeURIComponent(blog.slug)}`),
-          lastModified: blog.createdAt ? new Date(blog.createdAt) : now,
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        }),
+
+    for (const blog of blogs) {
+      if (!blog.slug) continue;
+
+      const createdAt = blog.createdAt
+        ? new Date(blog.createdAt)
+        : undefined;
+
+      const lastModified =
+        createdAt &&
+        Number.isFinite(createdAt.getTime())
+          ? createdAt
+          : undefined;
+
+      entries.push(
+        ...createLocalizedEntries(
+          baseUrl,
+          `/blogs/${encodeURIComponent(blog.slug)}`,
+          0.7,
+          lastModified,
+        ),
+      );
+    }
+  } catch (error) {
+    console.error(
+      'Sitemap blog loading failed. Continuing with other pages.',
+      error,
+    );
+  }
+
+  // ======================================
+  // 4. LEGAL NEWS
+  // ======================================
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/legal-news',
+      0.9,
+    ),
+  );
+
+  // ======================================
+  // 5. WHO ARE WE / ABOUT US
+  // ======================================
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/about',
+      0.9,
+    ),
+  );
+
+  // Individual team member profiles
+
+  for (const member of team) {
+    if (!member.slug) continue;
+
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        `/about/team/${member.slug}`,
+        0.6,
       ),
     );
-
-    return [...staticEntries, ...blogEntries];
-  } catch (error) {
-    console.error('Sitemap blog loading failed, returning static entries only.', error);
-    return staticEntries;
   }
+
+  // ======================================
+  // 6. CONTACT US
+  // ======================================
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/contact',
+      0.9,
+    ),
+  );
+
+  // ======================================
+  // 7. OTHER PUBLIC PAGES
+  // ======================================
+
+  const otherRoutes = [
+    '/privacy',
+    '/terms',
+    '/search',
+  ] as const;
+
+  for (const route of otherRoutes) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        route,
+        0.5,
+      ),
+    );
+  }
+
+  // ======================================
+  // 8. REMOVE DUPLICATE URLS
+  // ======================================
+
+  return Array.from(
+    new Map(
+      entries.map((entry) => [entry.url, entry]),
+    ).values(),
+  );
 }
