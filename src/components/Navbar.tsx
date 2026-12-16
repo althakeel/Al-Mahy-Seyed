@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
@@ -20,6 +20,7 @@ import { auth } from '@/lib/firebase';
 import { ensureDashboardAccessRequest, normalizeEmail } from '@/lib/admin-access';
 import { SHOW_PRICING } from '@/lib/feature-flags';
 import SiteSearch from '@/components/SiteSearch';
+import ServicesNavigation from '@/components/ServicesNavigation';
 
 const NAV_ACCENT = '#B38D42';
 
@@ -53,6 +54,20 @@ interface NavbarProps {
 
 export default function Navbar({ locale: localeProp }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const hamburger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const dismiss = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setMobileMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, [mobileMenuOpen]);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authContact, setAuthContact] = useState('');
   const [authPassword, setAuthPassword] = useState('');
@@ -287,7 +302,12 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
   return (
     <>
-    <nav className="fixed top-0 z-[150] flex w-full justify-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <nav ref={header} onKeyDown={event => {
+      if (event.key === 'Escape' && mobileMenuOpen && !header.current?.querySelector('#mobile-services:not([hidden])')) {
+        setMobileMenuOpen(false);
+        hamburger.current?.focus();
+      }
+    }} className="fixed top-0 z-[170] flex w-full justify-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div
         className={`
           w-full max-w-[1250px] px-4 md:px-8 transition-all duration-300
@@ -309,8 +329,10 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
           </Link>
 
           {/* Center: Navigation Links */}
-          <div className={`hidden md:flex items-center gap-3 md:max-w-[48%] lg:max-w-none lg:gap-10 order-2 ${lang === 'ar' ? 'justify-end' : 'justify-start'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-            {visibleNavLinks.map((link) => (
+          <div className={`hidden xl:flex items-center gap-5 order-2 ${lang === 'ar' ? 'justify-end' : 'justify-start'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+            {visibleNavLinks.map((link) => link.href === `/${lang}/services` ? (
+              <ServicesNavigation key={'services-' + pathname} locale={lang} pathname={pathname} />
+            ) : (
               <Link
                 key={link.href}
                 href={link.href}
@@ -324,20 +346,20 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
           {/* Right: Search, Language Switcher, Account */}
           <div className={`flex items-center gap-2 md:gap-3 lg:gap-4 ${lang === 'ar' ? 'order-3' : 'order-3'}`}>
-            <SiteSearch locale={lang} variant="navbar" accentColor={NAV_ACCENT} className="cursor-pointer"/>
+            <SiteSearch locale={lang} variant="navbar" accentColor={NAV_ACCENT} className="cursor-pointer [&:has(form)]:absolute [&:has(form)]:end-5 [&:has(form)]:top-full [&:has(form)]:mt-2 [&:has(form)]:rounded-xl [&:has(form)]:bg-[#160A0A] [&:has(form)]:p-2"/>
 
-            <div className="hidden md:flex items-center rounded-full border border-[#B38D42] bg-[#170C0C]/95 p-1 backdrop-blur">
+            <div className="hidden xl:flex items-center rounded-full border border-[#B38D42] bg-[#170C0C]/95 p-1 backdrop-blur">
               <button
                 onClick={() => switchLanguage('en')}
                 className={`px-3 py-1.5 text-xs cursor-pointer font-semibold rounded-full transition-all ${languageButtonClass(lang === 'en')}`}
-                aria-label="Switch to English"
+                aria-label={lang === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to English'}
               >
-                ENG
+                {lang === 'ar' ? 'الإنجليزية' : 'ENG'}
               </button>
               <button
                 onClick={() => switchLanguage('ar')}
                 className={`px-3 py-1.5 text-xs cursor-pointer font-semibold rounded-full transition-all ${languageButtonClass(lang === 'ar')}`}
-                aria-label="Switch to Arabic"
+                aria-label={lang === 'ar' ? 'التبديل إلى العربية' : 'Switch to Arabic'}
               >
               العربي
               </button>
@@ -345,7 +367,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
             {currentUser ? (
               <div
-                className="relative hidden md:block"
+                className="relative hidden xl:block"
                 onMouseEnter={() => setAccountMenuOpen(true)}
                 onMouseLeave={() => setAccountMenuOpen(false)}
               >
@@ -355,7 +377,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                     event.stopPropagation();
                     setAccountMenuOpen((open) => !open);
                   }}
-                  className="font-bold px-4 md:px-7 py-2.5 md:py-3 rounded-full text-xs md:text-sm transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-lg hover:shadow-xl"
+                  className="font-bold px-4 py-2.5 md:py-3 rounded-full text-xs md:text-sm transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-lg hover:shadow-xl"
                   style={{
                     backgroundColor: '#231111',
                     color: '#E8D5A8',
@@ -385,7 +407,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6.75a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 1115 0" />
                     </svg>
                   )}
-                  <span className="hidden sm:inline">{lang === 'en' ? `Hi, ${currentUserLabel}` : `${currentUserLabel} ،مرحباً`}</span>
+                  <span className="hidden sm:inline max-w-28 truncate">{lang === 'en' ? `Hi, ${currentUserLabel}` : `${currentUserLabel} ،مرحباً`}</span>
                   <svg className={`h-4 w-4 transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.512a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clipRule="evenodd" />
                   </svg>
@@ -393,7 +415,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
                 {accountMenuOpen ? (
                   <div
-                    className="absolute right-0 top-[calc(100%-2px)] w-56 overflow-hidden rounded-2xl border border-[#B38D42]/40 bg-[#1A0D0D]/95 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+                    className="absolute end-0 top-[calc(100%-2px)] w-56 overflow-hidden rounded-2xl border border-[#B38D42]/40 bg-[#1A0D0D]/95 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
                     onClick={(event) => event.stopPropagation()}
                   >
                     <button
@@ -434,8 +456,11 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-800 transition-colors"
-              aria-label="Toggle menu"
+              className="xl:hidden p-2 rounded-lg hover:bg-gray-800 transition-colors"
+              ref={hamburger}
+              aria-expanded={mobileMenuOpen}
+              aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
+              aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Toggle menu'}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
@@ -450,9 +475,11 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden backdrop-blur-lg border-t -mx-4 px-4" style={{backgroundColor: `rgba(24, 24, 24, ${isScrolled ? 0.95 : 0.85})`, borderTopColor: `rgba(128, 128, 128, ${isScrolled ? 1 : 0.5})`}}>
+          <div id="mobile-navigation" className="xl:hidden [scrollbar-width:thin] [scrollbar-color:#B38D42_transparent] overscroll-contain max-h-[calc(100dvh-80px)] overflow-y-auto backdrop-blur-lg border-t -mx-4 px-4" style={{backgroundColor: `rgba(24, 24, 24, ${isScrolled ? 0.95 : 0.85})`, borderTopColor: `rgba(128, 128, 128, ${isScrolled ? 1 : 0.5})`}}>
             <div className="py-3 space-y-2">
-              {visibleNavLinks.map((link) => (
+              {visibleNavLinks.map((link) => link.href === `/${lang}/services` ? (
+                <ServicesNavigation key={'services-' + pathname} locale={lang} pathname={pathname} mobile onNavigate={() => setMobileMenuOpen(false)} />
+              ) : (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -471,7 +498,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                   }}
                   className={`flex-1 px-2 py-2 text-xs font-semibold rounded transition-all ${languageButtonClass(lang === 'en')}`}
                 >
-                  ENG
+                  {lang === 'ar' ? 'الإنجليزية' : 'ENG'}
                 </button>
                 <button
                   onClick={() => {

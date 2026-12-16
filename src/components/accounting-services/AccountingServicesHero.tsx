@@ -14,6 +14,8 @@ function ArrowIcon({ className = 'h-4 w-4' }: { className?: string }) {
 interface AccountingServicesHeroProps {
   isArabic: boolean;
   lang: string;
+  photo?: { src: string; alt: string };
+  alignStart?: boolean;
   badge: string;
   title: string;
   subtitle: string;
@@ -25,6 +27,8 @@ interface AccountingServicesHeroProps {
 export default function AccountingServicesHero({
   isArabic,
   lang,
+  photo,
+  alignStart = false,
   badge,
   title,
   subtitle,
@@ -36,8 +40,8 @@ export default function AccountingServicesHero({
     <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
       <div className="absolute inset-0">
         <Image
-          src={ACCOUNTING_HERO_BG}
-          alt=""
+          src={photo?.src ?? ACCOUNTING_HERO_BG}
+          alt={photo?.alt ?? ''}
           fill
           priority
           className={`object-cover ${isArabic ? 'object-[15%_center]' : 'object-[85%_center]'}`}
@@ -51,8 +55,8 @@ export default function AccountingServicesHero({
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-10 md:px-8 md:pb-12">
-        <div className={`max-w-2xl ${isArabic ? 'ms-auto text-right' : 'text-left'}`}>
-          <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}>
+        <div className={`max-w-2xl ${alignStart ? 'text-start' : isArabic ? 'ms-auto text-right' : 'text-left'}`}>
+          <div className={`mb-3 flex items-center gap-3 ${isArabic && !alignStart ? 'flex-row-reverse justify-end' : ''}`}>
             <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">{badge}</p>
           </div>
@@ -65,7 +69,7 @@ export default function AccountingServicesHero({
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/85 md:text-[15px]">{subtitle}</p>
 
-          <div className={`mt-4 flex flex-wrap gap-2 ${isArabic ? 'justify-end' : ''}`}>
+          <div className={`mt-4 flex flex-wrap gap-2 ${isArabic && !alignStart ? 'justify-end' : ''}`}>
             {chips.map((chip) => (
               <span
                 key={chip}
@@ -76,7 +80,7 @@ export default function AccountingServicesHero({
             ))}
           </div>
 
-          <div className={`mt-6 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch ${isArabic ? 'justify-end' : ''}`}>
+          <div className={`mt-6 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch ${isArabic && !alignStart ? 'justify-end' : ''}`}>
             <a
               href="https://wa.me/971504096028?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20consultation"
               target="_blank"
