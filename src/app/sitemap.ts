@@ -1,7 +1,11 @@
 
 import type { MetadataRoute } from 'next';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
-import { getSiteUrl } from '@/lib/site-metadata';
+import {
+  getSiteUrl,
+  buildLocalePath,
+  buildHreflangLanguages,
+} from '@/lib/site-metadata';
 import { team } from '@/data/team';
 
 // ========================================
@@ -43,11 +47,23 @@ function createLocalizedEntries(
   priority: number,
   lastModified?: Date,
 ): SitemapEntry[] {
+  const languages = buildHreflangLanguages(
+    path,
+    baseUrl,
+  );
+
   return LOCALES.map(
     (locale): SitemapEntry => ({
-      url: `${baseUrl}/${locale}${path}`,
+      url: `${baseUrl}${buildLocalePath(locale, path)}`,
+
+      alternates: {
+        languages,
+      },
+
       changeFrequency: 'daily',
+
       priority,
+
       ...(lastModified ? { lastModified } : {}),
     }),
   );

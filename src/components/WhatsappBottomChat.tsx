@@ -106,11 +106,11 @@ export default function WhatsappBottomChat() {
             <div className="flex items-center gap-2.5">
               <img
                 src="/assets/almahylogo.jpeg"
-                alt="Almahy Legal Services"
+                alt={isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}
                 className="h-9 w-9 rounded-full object-cover ring-1 ring-white/35"
               />
               <div className="leading-tight">
-                <p className="text-sm font-semibold">Almahy Legal Services</p>
+                <p className="text-sm font-semibold">{isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}</p>
                 <p className="text-[11px] text-white/85">online</p>
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function WhatsappBottomChat() {
           <div className="flex min-h-[280px] flex-col bg-[#ECE5DD] p-3.5 text-[#4A4D57]">
             <div className="min-h-[150px] space-y-2.5 rounded-xl bg-transparent p-3.5">
               <div className="max-w-[85%] rounded-lg bg-white px-3 py-2 text-xs leading-relaxed text-[#2E3340] shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
-                {isArabic ? 'مرحبا بكم في المحامي للخدمات القانونية. كيف يمكننا مساعدتكم اليوم؟' : 'Welcome to Almahy Legal Services. How can we assist you today ?'}
+                {isArabic ? 'مرحبًا بكم في الماحي للخدمات القانونية. كيف يمكننا مساعدتكم اليوم؟' : 'Welcome to Almahy Legal Services. How can we assist you today?'}
               </div>
             </div>
 

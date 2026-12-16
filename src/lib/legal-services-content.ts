@@ -309,16 +309,16 @@ export const getLegalServicesCopy = (locale: Locale) =>
     : {
         badge: 'Legal Services',
         brand: 'Almahy',
-        title: 'ALMAHY FOR LEGAL SERVICES',
+        title: 'Almahy Legal Services',
         subtitle: 'Comprehensive Legal Services in Dubai.',
         description:
-          'Almahy for Legal Services provides comprehensive legal services in Dubai for individuals, businesses, and investors across the UAE. Our experienced lawyers offer legal consultation, litigation, corporate law, real estate law, family law, and dispute resolution with practical, client-focused solutions.',
+          'Almahy Legal Services provides comprehensive legal services in Dubai for individuals, businesses, and investors across the UAE. Our experienced lawyers offer legal consultation, litigation, corporate law, real estate law, family law, and dispute resolution with practical, client-focused solutions.',
         bookConsultation: 'Book Consultation',
         latestNews: 'Latest News',
         expertiseLabel: 'Multi-disciplinary expertise',
         expertiseTitle: 'Arbitration & Commercial Disputes',
         expertiseDescription:
-          'Almahy for Legal Services provides comprehensive legal services in Dubai for individuals, businesses, and investors across the UAE. Our experienced lawyers offer legal consultation, litigation, corporate law, real estate law, family law, and dispute resolution with practical, client-focused solutions.',
+          'Almahy Legal Services provides comprehensive legal services in Dubai for individuals, businesses, and investors across the UAE. Our experienced lawyers offer legal consultation, litigation, corporate law, real estate law, family law, and dispute resolution with practical, client-focused solutions.',
         practiceAreasTitle: 'Our legal practice areas',
         newsTitle: 'Latest UAE Legal News & Updates',
         newsSub:

@@ -120,7 +120,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
             <div className={`max-w-2xl pb-2 pt-1 lg:max-w-3xl ${isArabic ? 'ms-auto text-right' : ''}`}>
               <div className={`mb-5 flex items-center gap-3 ${isArabic ? 'justify-end' : ''}`}>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#B38D42]">
-                  {isArabic ? 'الماحي للخدمات القانونية' : 'Almahy for Legal Services'}
+                  {isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}
                 </span>
                 <span className="h-px w-10 bg-[#B38D42]" aria-hidden />
               </div>

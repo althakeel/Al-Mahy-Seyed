@@ -25,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: SearchPageProps
   return {
     title:
       lang === 'ar'
-        ? `نتائج البحث عن "${query}" | مكتب الماحي للخدمات القانونية`
+        ? `نتائج البحث عن "${query}" | الماحي للخدمات القانونية`
         : `Search results for "${query}" | Almahy Legal Services`,
     description:
       lang === 'ar'

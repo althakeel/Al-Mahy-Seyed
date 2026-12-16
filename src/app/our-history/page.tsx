@@ -14,7 +14,7 @@ const milestones: Milestone[] = [
     label: "May 1987",
     title: "1987 – 1999: Establishing Our Roots in Egypt",
     body:
-      "Founded in 1987 in Egypt, Almahy for Legal Services began with a commitment to high-quality counsel for individuals and businesses. Our early focus on personal legal matters built a reputation for integrity, strategic advocacy, and favorable outcomes, laying the foundation for future growth and cross-border work.",
+      "Founded in 1987 in Egypt, Almahy Legal Services began with a commitment to high-quality counsel for individuals and businesses. Our early focus on personal legal matters built a reputation for integrity, strategic advocacy, and favorable outcomes, laying the foundation for future growth and cross-border work.",
     side: "left",
   },
   {

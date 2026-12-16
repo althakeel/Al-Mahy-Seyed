@@ -21,7 +21,7 @@ export const PAGE_SEO = {
         'Legal consultation, corporate & notary services, accounting, second passport programs, and expert reports in Dubai, UAE. Trusted legal advisors since 1987.',
     },
     ar: {
-      title: 'مكتب الماحي للخدمات القانونية | استشارات قانونية دبي',
+      title: 'الماحي للخدمات القانونية | استشارات قانونية دبي',
       description:
         'استشارات قانونية، خدمات شركات وتوثيق، محاسبة، جواز سفر ثانٍ، وتقارير خبراء في دبي والإمارات. خبرة قانونية موثوقة منذ 1987.',
     },
@@ -33,9 +33,9 @@ export const PAGE_SEO = {
         'Meet Almahy Legal Services — 15+ years of legal expertise in Dubai. Our mission, vision, global network, and team serving UAE and international clients.',
     },
     ar: {
-      title: 'من نحن | مكتب الماحي للخدمات القانونية دبي',
+      title: 'من نحن | الماحي للخدمات القانونية دبي',
       description:
-        'تعرف على مكتب الماحي للخدمات القانونية — أكثر من 15 عامًا من الخبرة في دبي. رسالتنا ورؤيتنا وشبكتنا العالمية وفريقنا في الإمارات.',
+        'تعرف على الماحي للخدمات القانونية — أكثر من 15 عامًا من الخبرة في دبي. رسالتنا ورؤيتنا وشبكتنا العالمية وفريقنا في الإمارات.',
     },
   },
   services: {
@@ -45,7 +45,7 @@ export const PAGE_SEO = {
         'Explore Almahy legal, corporate, notary, accounting, second passport, and expert report services for individuals and businesses in Dubai and the UAE.',
     },
     ar: {
-      title: 'خدماتنا | مكتب الماحي للخدمات القانونية الإمارات',
+      title: 'خدماتنا | الماحي للخدمات القانونية الإمارات',
       description:
         'استكشف خدمات الماحي القانونية والشركات والتوثيق والمحاسبة والجواز الثاني والتقارير الخبراء للأفراد والشركات في دبي والإمارات.',
     },
@@ -129,9 +129,9 @@ export const PAGE_SEO = {
         'Contact Almahy Legal Services in Dubai for consultations, appointments, and office directions. Phone, email, WhatsApp — DIFC, Sheikh Zayed Road.',
     },
     ar: {
-      title: 'تواصل معنا | مكتب الماحي للخدمات القانونية دبي',
+      title: 'تواصل معنا | الماحي للخدمات القانونية دبي',
       description:
-        'تواصل مع مكتب الماحي للخدمات القانونية في دبي للاستشارات والمواعيد. هاتف وبريد وواتساب — مركز دبي المالي، شارع الشيخ زayed.',
+        'تواصل مع الماحي للخدمات القانونية في دبي للاستشارات والمواعيد. هاتف وبريد وواتساب — مركز دبي المالي، شارع الشيخ زayed.',
     },
   },
   blogs: {
@@ -165,7 +165,7 @@ export const PAGE_SEO = {
         'Search Almahy Legal Services for legal services, corporate solutions, blogs, and expert guidance in Dubai and the UAE.',
     },
     ar: {
-      title: 'بحث | مكتب الماحي للخدمات القانونية دبي',
+      title: 'بحث | الماحي للخدمات القانونية دبي',
       description:
         'ابحث في خدمات الماحي القانونية ومقالاتنا وصفحاتنا في دبي والإمارات.',
     },
@@ -177,9 +177,9 @@ export const PAGE_SEO = {
         'Almahy Legal Services privacy policy — how we collect, use, and protect your personal data in compliance with UAE regulations.',
     },
     ar: {
-      title: 'سياسة الخصوصية | مكتب الماحي للخدمات القانونية',
+      title: 'سياسة الخصوصية | الماحي للخدمات القانونية',
       description:
-        'سياسة خصوصية مكتب الماحي للخدمات القانونية — كيف نجمع ونستخدم ونحمي بياناتك الشخصية وفقًا للوائح الإمارات.',
+        'سياسة خصوصية الماحي للخدمات القانونية — كيف نجمع ونستخدم ونحمي بياناتك الشخصية وفقًا للوائح الإمارات.',
     },
   },
   terms: {
@@ -189,9 +189,9 @@ export const PAGE_SEO = {
         'Terms of service for Almahy Legal Services website — usage conditions, disclaimers, and legal information for clients in the UAE.',
     },
     ar: {
-      title: 'شروط الخدمة | مكتب الماحي للخدمات القانونية',
+      title: 'شروط الخدمة | الماحي للخدمات القانونية',
       description:
-        'شروط استخدام موقع مكتب الماحي للخدمات القانونية — شروط الاستخدام وإخلاء المسؤولية والمعلومات القانونية للعملاء في الإمارات.',
+        'شروط استخدام موقع الماحي للخدمات القانونية — شروط الاستخدام وإخلاء المسؤولية والمعلومات القانونية للعملاء في الإمارات.',
     },
   },
   taxServices: {
@@ -228,15 +228,29 @@ export const buildLocalePath = (locale: Locale, path: string) => {
   return `/${locale}${normalized}`;
 };
 
-export const buildAlternates = (locale: Locale, path: string): NonNullable<Metadata['alternates']> => {
+// Shared hreflang language mappings
+// Used by page metadata and XML sitemap.
+
+export const buildHreflangLanguages = (
+  path: string,
+  baseUrl = getSiteUrl(),
+) => ({
+  'en-AE': `${baseUrl}${buildLocalePath('en', path)}`,
+  'ar-AE': `${baseUrl}${buildLocalePath('ar', path)}`,
+  'x-default': `${baseUrl}${buildLocalePath('en', path)}`,
+});
+
+// Localized canonical and hreflang metadata
+
+export const buildAlternates = (
+  locale: Locale,
+  path: string,
+): NonNullable<Metadata['alternates']> => {
   const base = getSiteUrl();
+
   return {
     canonical: `${base}${buildLocalePath(locale, path)}`,
-    languages: {
-      en: `${base}${buildLocalePath('en', path)}`,
-      ar: `${base}${buildLocalePath('ar', path)}`,
-      'x-default': `${base}${buildLocalePath('en', path)}`,
-    },
+    languages: buildHreflangLanguages(path, base),
   };
 };
 
@@ -256,7 +270,7 @@ export const buildPageMetadata = (
       title: content.title,
       description: content.description,
       url: `${getSiteUrl()}${buildLocalePath(locale, path)}`,
-      siteName: locale === 'ar' ? 'مكتب الماحي للخدمات القانونية' : 'Almahy Legal Services',
+      siteName: locale === 'ar' ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services',
       locale: locale === 'ar' ? 'ar_AE' : 'en_AE',
       alternateLocale: locale === 'ar' ? ['en_AE'] : ['ar_AE'],
       type: 'website',

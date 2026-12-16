@@ -33,7 +33,7 @@ export async function generateMetadata({
   const path = `/blogs/${blog.slug}`;
 
   return {
-    title: lang === 'ar' ? `${title} | مكتب الماحي للخدمات القانونية` : `${title} | Almahy Legal Blog`,
+    title: lang === 'ar' ? `${title} | الماحي للخدمات القانونية` : `${title} | Almahy Legal Services`,
     description,
     alternates: buildAlternates(lang, path),
     openGraph: {

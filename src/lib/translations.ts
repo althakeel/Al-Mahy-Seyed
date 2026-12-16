@@ -21,7 +21,7 @@ export const translations = {
     servicesHeroLine1: "Comprehensive Legal,",
     servicesHeroHighlight: "Corporate & Advisory",
     servicesHeroLine2: "Services in Dubai",
-    servicesIntro: "At Almahy for Legal Services, we provide a comprehensive range of legal, corporate, notary public, accounting, expert report, and advisory services tailored to individuals, businesses, and investors across the UAE.",
+    servicesIntro: "At Almahy Legal Services, we provide a comprehensive range of legal, corporate, notary public, accounting, expert report, and advisory services tailored to individuals, businesses, and investors across the UAE.",
     service1Title: "Bookkeeping & Accounting",
     service1Desc: "Professional management of your financial records with accuracy and compliance.",
     service2Title: "Tax Compliance",
@@ -106,7 +106,7 @@ export const translations = {
     aboutTrustedLine3: "Individuals",
     aboutTrustedLine4: "Investors",
     aboutDescription:
-      "Almahy for Legal Services is a leading law firm in Dubai with over 15 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
+      "Almahy Legal Services is a leading law firm in Dubai with over 15 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
     
   },
   ar: {
@@ -131,7 +131,7 @@ export const translations = {
     servicesHeroLine1: "خدمات قانونية ومؤسسية",
     servicesHeroHighlight: "واستشارية شاملة",
     servicesHeroLine2: "في دبي",
-    servicesIntro: "في مكتب الماحي للخدمات القانونية، نقدم مجموعة شاملة من الخدمات القانونية والمؤسسية وخدمات الكاتب العدل والمحاسبة وتقارير الخبرة والاستشارات المصممة للأفراد والشركات والمستثمرين في جميع أنحاء الإمارات.",
+    servicesIntro: "في الماحي للخدمات القانونية، نقدم مجموعة شاملة من الخدمات القانونية والمؤسسية وخدمات الكاتب العدل والمحاسبة وتقارير الخبرة والاستشارات المصممة للأفراد والشركات والمستثمرين في جميع أنحاء الإمارات.",
     service1Title: "مسك الدفاتر والمحاسبة",
     service1Desc: "إدارة احترافية لسجلاتك المالية بدقة وامتثال كامل.",
     service2Title: "الامتثال الضريبي",
@@ -217,7 +217,7 @@ export const translations = {
     aboutTrustedLine3: "الأفراد",
     aboutTrustedLine4: "المستثمرين",
     aboutDescription:
-      "الخدمات القانونية لماهي هي شركة محاماة رائدة في دبي بخبرة تزيد عن 15 عامًا، تقدم الاستشارات القانونية وخدمات الشركات والتوثيق وحلولاً قانونية شاملة. نخدم الأفراد والشركات والمستثمرين في جميع أنحاء الإمارات، ونجمع بين الخبرة المحلية وشبكة عالمية من المحامين لتقديم دعم قانوني موثوق يركز على العميل.",
+      "الماحي للخدمات القانونية هي شركة محاماة رائدة في دبي بخبرة تزيد عن 15 عامًا، تقدم الاستشارات القانونية وخدمات الشركات والتوثيق وحلولاً قانونية شاملة. نخدم الأفراد والشركات والمستثمرين في جميع أنحاء الإمارات، ونجمع بين الخبرة المحلية وشبكة عالمية من المحامين لتقديم دعم قانوني موثوق يركز على العميل.",
   },
 };
 

@@ -379,7 +379,7 @@ export default async function CorporateServicesPage({
     <div className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
       <CorporateServicesHero
         isArabic={isArabic}
-        badge={isArabic ? 'الماحي للخدمات القانونية' : 'ALMAHY FOR LEGAL SERVICES'}
+        badge={isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}
         title={isArabic ? 'خدمات الشركات' : 'Corporate Services'}
         subtitle={
           isArabic

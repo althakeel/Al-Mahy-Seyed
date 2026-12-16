@@ -9,7 +9,7 @@ export interface FaqItem {
 export const homepageFaqData: Record<Locale, FaqItem[]> = {
   en: [
     {
-      question: 'Why should I choose Almahy for Legal Services?',
+      question: 'Why should I choose Almahy Legal Services?',
       answer:
         'We combine 15+ years of legal expertise with practical solutions, personalized advice, and dedicated client support.',
     },
