@@ -49,6 +49,15 @@ export default function AnalyticsClickTracking() {
         return;
       }
 
+      if (/^https?:\/\/(?:www\.)?whatsapp\.com\/channel\//i.test(rawHref)) {
+        dataLayer.push({
+          event: 'whatsapp_channel_click',
+          whatsapp_url: rawHref,
+          ...basePayload,
+        });
+        return;
+      }
+
       if (isWhatsAppUrl(rawHref)) {
         dataLayer.push({
           event: 'whatsapp_click',
