@@ -156,7 +156,6 @@ export default function ServicesNavigation({ locale, pathname, mobile = false, o
                       {ar ? arabic : en.toUpperCase()}
                     </div>}
                     {countries.map(([country, name, nameAr]) => link(slug + '/' + country, ar ? nameAr : name))}
-                    {link(slug, ar ? 'عرض جميع البرامج' : 'View All Programs', footer)}
                   </div>
                 )}
               </div>
