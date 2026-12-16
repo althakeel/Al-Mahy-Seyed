@@ -1,3 +1,6 @@
+import ServiceFaqSection from '@/components/ServiceFaqSection';
+import ServiceInformationSection from '@/components/ServiceInformationSection';
+import { serviceSeoContent } from '@/lib/service-seo-content';
 import type { Metadata } from 'next';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
 import { ServicePageSeo } from '@/lib/with-service-seo';
@@ -155,7 +158,7 @@ export default async function CorporateServicesPage({
     {
       title: 'Business Setup',
       paragraphs: [
-        'Establish your business in the UAE with confidence. We assist entrepreneurs, SMEs, and international investors with company formation across Mainland, Free Zones, and Offshore jurisdictions.From selecting the right legal structure to obtaining licenses and government approvals, we manage the entire setup process while ensuring full compliance with UAE regulations.',
+        'Establish your business in the UAE with confidence. We assist entrepreneurs, SMEs, and international investors with company formation across Mainland, Free Zones, and Offshore jurisdictions. From selecting the right legal structure to obtaining licenses and government approvals, we manage the entire setup process while ensuring full compliance with UAE regulations.',
       ],
     },
     {
@@ -373,10 +376,12 @@ export default async function CorporateServicesPage({
 
   const corporateNews = await fetchLatestCorporateNews(isArabic, fallbackNews);
 
+  const additionalContent = serviceSeoContent["corporate-services"][lang];
+
   return (
     <>
-      <ServicePageSeo locale={lang} path="/corporate-services" copy={PAGE_SEO.corporateServices} />
-    <div className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
+      <ServicePageSeo locale={lang} path="/corporate-services" copy={PAGE_SEO.corporateServices} faqs={additionalContent.faqs} />
+    <main className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
       <CorporateServicesHero
         isArabic={isArabic}
         badge={isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}
@@ -415,13 +420,15 @@ export default async function CorporateServicesPage({
         services={services}
       />
 
+      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
+      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
       <CorporateNewsSection
         isArabic={isArabic}
         title={isArabic ? 'أخبار الشركات' : 'Latest Corporate update'}
         description={
           isArabic
             ? 'أحدث المستجدات ذات الصلة بتأسيس الشركات والامتثال والبيئة التنظيمية في الإمارات.'
-            : 'Stay informed with the latest UAE corporate, regulatory, licensing, and compliance updates affecting businesses and investorsS'
+            : 'Stay informed with the latest UAE corporate, regulatory, licensing, and compliance updates affecting businesses and investors'
         }
         items={corporateNews}
         viewAllLabel={isArabic ? 'عرض جميع تحديثات الشركات' : 'View all corporate updates'}
@@ -434,7 +441,7 @@ export default async function CorporateServicesPage({
         getImageUrl={getSafeImageUrl}
         imagePool={newsFallbackImages}
       />
-    </div>
+    </main>
     </>
   );
 }

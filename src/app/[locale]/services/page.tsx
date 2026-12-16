@@ -32,7 +32,7 @@ export default async function ServicesPage({
   return (
     <>
       <ServicePageSeo locale={lang} path="/services" copy={PAGE_SEO.services} />
-    <div
+    <main
       className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? "text-right" : "text-left"}`}
       dir={isArabic ? "rtl" : "ltr"}
       lang={lang}
@@ -50,8 +50,14 @@ export default async function ServicesPage({
           />
         ))}
       </div>
+      <section className="mx-auto max-w-5xl px-6 py-12">
+        <h2 className="mb-4 text-2xl font-semibold">{isArabic ? "اختيار الخدمة المناسبة" : "Choosing the right service"}</h2>
+        <p className="leading-relaxed">{isArabic ? "استعرض صفحات الخدمات المتخصصة للتعرف على نطاق كل خدمة والمستندات المطلوبة ومراحل العمل والأسئلة الشائعة. إذا كان موضوعك يتطلب أكثر من تخصص مثل النزاعات التجارية والتحليل المالي، تواصل مع فريقنا لمناقشة نطاق الدعم المناسب وطلب عرض أتعاب يتناسب مع احتياجاتك." : "Explore our dedicated service pages to understand the scope of each service, documents to prepare, typical stages and frequently asked questions. If your matter involves several areas, such as a commercial dispute and financial analysis, contact our team to discuss the appropriate scope of support and request a tailored quotation."}</p>
+        <a className="mt-5 inline-block underline" href="https://wa.me/971504096028">{isArabic ? "تواصل عبر واتساب" : "Contact us on WhatsApp"}</a>
+      </section>
+
       <OurClientsGrid />
-    </div>
+    </main>
     </>
   );
 }

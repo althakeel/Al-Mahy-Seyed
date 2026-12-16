@@ -1,3 +1,5 @@
+import ServiceInformationSection from '@/components/ServiceInformationSection';
+import { serviceSeoContent } from '@/lib/service-seo-content';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/structured-data/JsonLd';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
@@ -265,6 +267,8 @@ export default async function SecondPassportPage({
 
   const newsItems = await fetchLatestNews(isArabic, fallbackNewsItems);
 
+  const additionalContent = serviceSeoContent["second-passport"][lang];
+
   return (
     <>
       <JsonLd
@@ -272,7 +276,7 @@ export default async function SecondPassportPage({
         data={buildFaqSchema(faqItems.map((item) => ({ question: item.q, answer: item.a })))}
       />
       <ServicePageSeo locale={lang} path="/second-passport" copy={PAGE_SEO.secondPassport} />
-    <div
+    <main
       dir={isArabic ? 'rtl' : 'ltr'}
       className={`min-h-screen bg-[#F1EFF0] text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
     >
@@ -322,9 +326,10 @@ export default async function SecondPassportPage({
         steps={processSteps}
       />
 
+      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
       <SecondPassportFaqSection
         isArabic={isArabic}
-        title="FAQ"
+        title={isArabic ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
         subtitle={
           isArabic
             ? 'إجابات مختصرة على الأسئلة الأكثر شيوعًا حول برامج الجواز الثاني.'
@@ -350,7 +355,7 @@ export default async function SecondPassportPage({
         }
         ctaLabel={isArabic ? 'احجز استشارة' : 'Book a Consultation'}
       />
-    </div>
+    </main>
     </>
   );
 }

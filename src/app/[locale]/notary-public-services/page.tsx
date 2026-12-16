@@ -1,3 +1,6 @@
+import ServiceFaqSection from '@/components/ServiceFaqSection';
+import ServiceInformationSection from '@/components/ServiceInformationSection';
+import { serviceSeoContent } from '@/lib/service-seo-content';
 import type { Metadata } from "next";
 import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
 import { ServicePageSeo } from "@/lib/with-service-seo";
@@ -88,10 +91,12 @@ export default async function NotaryPublicServicesPage({
   
   ];
 
+  const additionalContent = serviceSeoContent["notary-public-services"][lang];
+
   return (
     <>
-      <ServicePageSeo locale={lang} path="/notary-public-services" copy={PAGE_SEO.notaryServices} />
-    <div className="min-h-screen bg-slate-950 text-white">
+      <ServicePageSeo locale={lang} path="/notary-public-services" copy={PAGE_SEO.notaryServices} faqs={additionalContent.faqs} />
+    <main dir={isArabic ? "rtl" : "ltr"} lang={lang} className="min-h-screen bg-slate-950 text-white">
       <section className="relative overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-[#160A0A]" />
         <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-amber-500/20 blur-3xl" />
@@ -99,10 +104,10 @@ export default async function NotaryPublicServicesPage({
 
         <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-24 pb-16 text-center flex flex-col items-center">
           <p className="inline-flex rounded-full border border-white/20 px-4 py-2 text-sm text-slate-200 mb-5">
-            {isArabic ? "الماحي للخدمات القانونية" : "AUTHORIZED LEGAL AND NOTARY SERVICES"}
+            {isArabic ? "الماحي للخدمات القانونية" : "LEGAL DOCUMENTATION AND NOTARY SUPPORT"}
           </p>
           <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5 max-w-5xl">
-            {isArabic ? "العدالة وخدمات التوثيق القانوني في الإمارات" : "Legal Documentation & Attestation Services"}
+            {isArabic ? "خدمات التوثيق والتصديق القانوني في الإمارات" : "Legal Documentation & Attestation Services"}
           </h1>
           <p className="text-slate-200 text-base md:text-lg max-w-4xl leading-relaxed mb-7">
             {isArabic
@@ -110,14 +115,14 @@ export default async function NotaryPublicServicesPage({
               : "We provide professional legal documentation, attestation, notarization, and authentication services to ensure your documents are legally recognized in the UAE and internationally."}
           </p>
 
-          <div className="flex flex-wrap gap-3 justify-center">.
+          <div className="flex flex-wrap gap-3 justify-center">
             <a
               href="https://wa.me/971504096028?text=Hello%2C%20I%20need%20notary%20services"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-full border border-white/25 px-6 py-3 text-white hover:bg-white/10 transition-colors"
             >
-              Contact Us
+              {isArabic ? "تواصل معنا" : "Contact Us"}
             </a>
           </div>
         </div>
@@ -167,7 +172,9 @@ export default async function NotaryPublicServicesPage({
           
         </div>
       </section>
-    </div>
+      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
+      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
+    </main>
     </>
   );
 }

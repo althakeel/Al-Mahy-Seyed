@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ServiceInformationSection from "@/components/ServiceInformationSection";
+import ServiceFaqSection from "@/components/ServiceFaqSection";
+import { additionalServiceContent } from "@/lib/additional-service-content";
 import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
 import { ServicePageSeo } from "@/lib/with-service-seo";
-import { translations, Locale } from "@/lib/translations";
+import { Locale } from "@/lib/translations";
 import { isValidLocale } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -30,7 +33,7 @@ export default async function TaxServicesPage({
       heroTitle: "Tax Services",
       heroSubtitle: "Comprehensive Tax Solutions for Your Business Success",
       mainTitle: "Professional Tax Solutions",
-      mainDesc: "Almahy Legal Services Accounting is a tax agency accredited by the Federal Tax Authority in the United Arab Emirates. Our tax experts provide integrated assistance in various tax disciplines, offering solutions and comprehensive strategies to solve complex tax-related issues.",
+      mainDesc: "Almahy Legal Services provides tax support for businesses in the United Arab Emirates. Our tax experts provide integrated assistance in various tax disciplines, offering solutions and comprehensive strategies to solve complex tax-related issues.",
       services: [
         { 
           icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z",
@@ -40,7 +43,7 @@ export default async function TaxServicesPage({
         { 
           icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
           title: "Tax Agent", 
-          desc: "Authorized tax agent representation, we communicate with tax offices and handle all submission requirements." 
+          desc: "Tax authority communication and representation support where appropriate authorization is in place." 
         },
         { 
           icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
@@ -74,10 +77,10 @@ export default async function TaxServicesPage({
         },
       ],
       whyChoose: [
-        { number: "1", title: "Certified Experts", desc: "Team of tax experts certified by the Federal Tax Authority with proven track records." },
+        { number: "1", title: "Tax Support", desc: "Tax support tailored to the applicable requirements and agreed scope." },
         { number: "2", title: "Comprehensive Solutions", desc: "End-to-end tax services tailored to your specific business needs and requirements." },
         { number: "3", title: "Technology Driven", desc: "Modern tax software and cloud-based solutions for efficient tax management." },
-        { number: "4", title: "Compliance Assured", desc: "Full regulatory compliance and FTA audit support to keep you protected." }
+        { number: "4", title: "Compliance Support", desc: "Support with regulatory requirements and tax audit preparation." }
       ],
       ctaText: "Schedule Consultation"
     },
@@ -86,11 +89,11 @@ export default async function TaxServicesPage({
       heroTitle: "الخدمات الضريبية",
       heroSubtitle: "حلول ضريبية شاملة لنجاح أعمالك",
       mainTitle: "حلول ضريبية احترافية",
-      mainDesc: "الماحي للخدمات القانونية وكالة ضريبية معتمدة من قبل الهيئة الاتحادية للضرائب في دولة الإمارات العربية المتحدة. يقدم خبراؤنا الضريبيون المساعدة المتكاملة في مختلف التخصصات الضريبية، ونقدم حلولاً واستراتيجيات شاملة لحل القضايا المعقدة المتعلقة بالضرائب.",
+      mainDesc: "تقدم الماحي للخدمات القانونية دعمًا ضريبيًا للشركات في دولة الإمارات العربية المتحدة. يقدم خبراؤنا الضريبيون المساعدة المتكاملة في مختلف التخصصات الضريبية، ونقدم حلولاً واستراتيجيات شاملة لحل القضايا المعقدة المتعلقة بالضرائب.",
       services: [
         { icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z", title: "مستشارو الضرائب", desc: "خدمات استشارات ضريبية متخصصة لإرشادك عبر اللوائح الضريبية المعقدة ومتطلبات الامتثال." },
-        { icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z", title: "وكيل ضرائب", desc: "تمثيل وكيل ضرائب معتمد، نتواصل مع مكاتب الضرائب ونتعامل مع جميع متطلبات التقديم." },
-        { icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", title: "دعم التدقيق الضريبي", desc: "دعم تدقيق شامل لجميع أنواع التدقيقات الضريبية لضمان الامتثال ومنع التأخير." },
+        { icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z", title: "وكيل ضرائب", desc: "دعم التواصل والتمثيل أمام الجهات الضريبية عند توفر التفويض والاعتماد اللازمين." },
+        { icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", title: "دعم التدقيق الضريبي", desc: "دعم تدقيق شامل لجميع أنواع التدقيقات الضريبية لدعم الامتثال ومنع التأخير." },
         { icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", title: "التسجيل الضريبي", desc: "مساعدة كاملة في عمليات التسجيل وإلغاء التسجيل الضريبي مع جميع الجهات ذات الصلة." },
         { icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z", title: "تقديم إقرارات ضريبة القيمة المضافة", desc: "إعداد وتقديم إقرار ضريبة القيمة المضافة بدقة وفي الوقت المناسب وفقًا لقوانين الضرائب واللوائح." },
         { icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z", title: "استرداد ضريبة القيمة المضافة", desc: "معالجة طلبات استرداد ضريبة القيمة المضافة للشركات العاملة في المناطق الحرة بالوثائق المناسبة." },
@@ -98,21 +101,22 @@ export default async function TaxServicesPage({
         { icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", title: "خدمات الضريبة الانتقائية", desc: "التسجيل وإعداد التقارير الامتثالية وإدارة التزامات الضريبة الانتقائية مع دعم الخبراء." },
       ],
       whyChoose: [
-        { number: "1", title: "خبراء معتمدون", desc: "فريق من خبراء الضرائب معتمد من الهيئة الاتحادية للضرائب مع سجلات حافلة مثبتة." },
+        { number: "1", title: "دعم ضريبي", desc: "دعم ضريبي يتناسب مع المتطلبات المطبقة ونطاق العمل المتفق عليه." },
         { number: "2", title: "حلول شاملة", desc: "خدمات ضريبية شاملة مصممة خصيصًا لاحتياجات ومتطلبات عملك المحددة." },
         { number: "3", title: "مدعوم بالتكنولوجيا", desc: "برامج ضريبية حديثة وحلول قائمة على السحابة لإدارة ضريبية فعالة." },
-        { number: "4", title: "ضمان الامتثال", desc: "امتثال تنظيمي كامل ودعم تدقيق الهيئة الاتحادية للضرائب لحمايتك." }
+        { number: "4", title: "دعم الامتثال", desc: "دعم المتطلبات التنظيمية والاستعداد للتدقيق الضريبي." }
       ],
       ctaText: "حدد موعد استشارة"
     }
   };
 
   const pageContent = content[lang];
+  const additional = additionalServiceContent["tax-services"][lang];
 
   return (
     <>
-      <ServicePageSeo locale={lang} path="/tax-services" copy={PAGE_SEO.taxServices} />
-    <div className="w-full bg-gradient-to-b from-gray-50 to-white">
+      <ServicePageSeo locale={lang} path="/tax-services" copy={PAGE_SEO.taxServices} faqs={additional.faqs} />
+    <main className="w-full bg-gradient-to-b from-gray-50 to-white" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="absolute inset-0 opacity-10">
@@ -210,12 +214,14 @@ export default async function TaxServicesPage({
         </div>
       </section>
 
+      <ServiceInformationSection isArabic={lang === "ar"} eyebrow={additional.eyebrow} title={additional.title} items={additional.items} />
+      <ServiceFaqSection isArabic={lang === "ar"} items={additional.faqs} />
       {/* Get In Touch CTA Section */}
       <section className="relative w-full h-[450px] overflow-hidden">
         {/* Background Image */}
         <Image
           src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1600&h=450&fit=crop"
-          alt="Get in touch"
+          alt=""
           fill
           className="object-cover"
         />
@@ -244,7 +250,7 @@ export default async function TaxServicesPage({
           </div>
         </div>
       </section>
-    </div>
+    </main>
     </>
   );
 }

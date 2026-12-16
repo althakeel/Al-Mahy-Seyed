@@ -99,7 +99,7 @@ export default async function ContactPage({
           },
         ])}
       />
-    <div dir={dir} className="bg-[#100B0B] text-white">
+    <main dir={dir} className="bg-[#100B0B] text-white">
       <ContactHero
         isArabic={isAr}
         eyebrow={isAr ? "تواصل معنا" : "Contact"}
@@ -122,6 +122,12 @@ export default async function ContactPage({
         }
       />
 
+      <section className="mx-auto max-w-5xl px-6 py-12">
+        <h2 className="mb-4 text-2xl font-semibold">{isAr ? "قبل التواصل معنا" : "Before contacting us"}</h2>
+        <p className="leading-relaxed">{isAr ? "جهّز ملخصًا للموضوع والتواريخ ذات الصلة ونوع المساعدة المطلوبة. إذا كان هناك موعد قريب يرجى توضيحه عند التواصل مع الفريق. يمكن مناقشة نطاق الاستشارة والمستندات المطلوبة وعرض الأتعاب قبل بدء العمل. يرجى عدم إرسال المستندات السرية قبل الاتفاق على وسيلة مناسبة لتبادلها." : "Prepare a brief summary of your matter, relevant dates and the type of assistance you need. If a deadline is approaching, mention it when contacting our team. We can discuss the scope of the consultation, documents required and a quotation before work begins. Please avoid sending confidential documents until a suitable channel has been agreed."}</p>
+        <a className="mt-5 inline-block underline" href="https://wa.me/971504096028">{isAr ? "تواصل عبر واتساب" : "Contact us on WhatsApp"}</a>
+      </section>
+
       <ContactOfficeSection
         isArabic={isAr}
         title={isAr ? "بيانات المكتب" : "Office details"}
@@ -141,7 +147,7 @@ export default async function ContactPage({
           className="h-[250px] w-full sm:h-[320px] md:h-[380px]"
         />
       </section>
-    </div>
+    </main>
     </>
   );
 }

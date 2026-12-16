@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ServiceInformationSection from "@/components/ServiceInformationSection";
+import ServiceFaqSection from "@/components/ServiceFaqSection";
+import { additionalServiceContent } from "@/lib/additional-service-content";
 import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
 import { ServicePageSeo } from "@/lib/with-service-seo";
-import { translations, Locale } from "@/lib/translations";
+import { Locale } from "@/lib/translations";
 import { isValidLocale } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -108,11 +111,12 @@ export default async function ProfessionalServicesPage({
   };
 
   const pageContent = content[lang];
+  const additional = additionalServiceContent["professional-services"][lang];
 
   return (
     <>
-      <ServicePageSeo locale={lang} path="/professional-services" copy={PAGE_SEO.professionalServices} />
-    <div className="w-full bg-gradient-to-b from-gray-50 to-white">
+      <ServicePageSeo locale={lang} path="/professional-services" copy={PAGE_SEO.professionalServices} faqs={additional.faqs} />
+    <main className="w-full bg-gradient-to-b from-gray-50 to-white" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       {/* Hero Section */}
       <section className="relative w-full overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="absolute inset-0 opacity-10">
@@ -210,12 +214,14 @@ export default async function ProfessionalServicesPage({
         </div>
       </section>
 
+      <ServiceInformationSection isArabic={lang === "ar"} eyebrow={additional.eyebrow} title={additional.title} items={additional.items} />
+      <ServiceFaqSection isArabic={lang === "ar"} items={additional.faqs} />
       {/* Get In Touch CTA Section */}
       <section className="relative w-full h-[450px] overflow-hidden">
         {/* Background Image */}
         <Image
           src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&h=450&fit=crop"
-          alt="Get in touch"
+          alt=""
           fill
           className="object-cover"
         />
@@ -244,7 +250,7 @@ export default async function ProfessionalServicesPage({
           </div>
         </div>
       </section>
-    </div>
+    </main>
     </>
   );
 }

@@ -14,52 +14,63 @@ export type PageSeoCopy = {
 };
 
 export const PAGE_SEO = {
-  home: {
+   home: {
     en: {
-      title: 'Almahy Legal Services | Corporate & Legal Law Dubai',
+      title:
+        'Almahy Legal Services | Legal Consultants in Dubai, UAE',
       description:
-        'Legal consultation, corporate & notary services, accounting, second passport programs, and expert reports in Dubai, UAE. Trusted legal advisors since 1987.',
+        "Dubai legal consultants with 15+ years' experience: litigation, company formation, notary, accounting and expert reports. Arabic and English.",
     },
     ar: {
-      title: 'الماحي للخدمات القانونية | استشارات قانونية دبي',
+      title:
+        'الماحي للخدمات القانونية | مستشار قانوني في دبي',
       description:
-        'استشارات قانونية، خدمات شركات وتوثيق، محاسبة، جواز سفر ثانٍ، وتقارير خبراء في دبي والإمارات. خبرة قانونية موثوقة منذ 1987.',
+        'مكتب استشارات قانونية في دبي بخبرة تزيد عن 15 عامًا: قضايا، تأسيس شركات، كاتب عدل، محاسبة وتقارير خبرة. احجز استشارتك الآن.',
     },
   },
+
   about: {
     en: {
-      title: 'About Us | Almahy Legal Services Dubai',
+      title:
+        'About Almahy Legal Services | 15+ Years in Dubai',
       description:
-        'Meet Almahy Legal Services — 15+ years of legal expertise in Dubai. Our mission, vision, global network, and team serving UAE and international clients.',
+        'Meet our legal consultants, lawyers and advisors serving individuals and companies across the UAE.',
     },
     ar: {
-      title: 'من نحن | الماحي للخدمات القانونية دبي',
+      title:
+        'عن الماحي للخدمات القانونية | أكثر من 15 عامًا في دبي',
       description:
-        'تعرف على الماحي للخدمات القانونية — أكثر من 15 عامًا من الخبرة في دبي. رسالتنا ورؤيتنا وشبكتنا العالمية وفريقنا في الإمارات.',
+        'تعرف على فريق المستشارين القانونيين والمحامين والخبراء لدينا، لخدمة الأفراد والشركات في جميع أنحاء الإمارات.',
     },
   },
+
   services: {
     en: {
-      title: 'Our Services | Almahy Legal Services UAE',
+      title:
+        'Legal, Corporate and Notary Services in Dubai | Almahy',
       description:
-        'Explore Almahy legal, corporate, notary, accounting, second passport, and expert report services for individuals and businesses in Dubai and the UAE.',
+        'Litigation, arbitration, company formation, notary, VAT and accounting, expert reports and second passport advisory in Dubai and across the UAE.',
     },
     ar: {
-      title: 'خدماتنا | الماحي للخدمات القانونية الإمارات',
+      title:
+        'الخدمات القانونية وخدمات الشركات والكاتب العدل في دبي | الماحي',
       description:
-        'استكشف خدمات الماحي القانونية والشركات والتوثيق والمحاسبة والجواز الثاني والتقارير الخبراء للأفراد والشركات في دبي والإمارات.',
+        'التقاضي والتحكيم وتأسيس الشركات والكاتب العدل والضريبة والمحاسبة وتقارير الخبرة واستشارات الجواز الثاني في دبي والإمارات.',
     },
   },
+
   legalServices: {
     en: {
-      title: 'Legal Services Dubai | Litigation & Arbitration',
+      title:
+        'Legal Consultants Dubai | Litigation and Arbitration | Almahy',
       description:
-        'Expert legal services in Dubai — litigation, arbitration, dispute resolution, and regulatory compliance for individuals and businesses across the UAE.',
+        'Civil, commercial, real estate, labour, family and criminal matters. Court representation and arbitration in Dubai. Book a consultation.',
     },
     ar: {
-      title: 'خدمات قانونية دبي | تقاضي وتحكيم',
+      title:
+        'مستشارون قانونيون في دبي | التقاضي والتحكيم | الماحي',
       description:
-        'خدمات قانونية متخصصة في دبي — تقاضي وتحكيم وتسوية نزاعات وامتثال تنظيمي للأفراد والشركات في جميع أنحاء الإمارات.',
+        'القضايا المدنية والتجارية والعقارية والعمالية والأسرية والجزائية. التمثيل أمام المحاكم والتحكيم في دبي. احجز استشارتك.',
     },
   },
   corporateServices: {
@@ -122,16 +133,18 @@ export const PAGE_SEO = {
         'تقارير خبراء قانونية ومالية في دبي — العناية الواجبة والتقييم والتحليل الجنائي وآراء خبراء للنزاعات في الإمارات.',
     },
   },
-  contact: {
+   contact: {
     en: {
-      title: 'Contact Us | Almahy Legal Services Dubai',
+      title:
+        'Contact Almahy Legal Services | Sheikh Zayed Road, Dubai',
       description:
-        'Contact Almahy Legal Services in Dubai for consultations, appointments, and office directions. Phone, email, WhatsApp — DIFC, Sheikh Zayed Road.',
+        'Call +971 4 264 8831 or WhatsApp +971 50 409 6028. Al Saqr Business Tower, Sheikh Zayed Road, Dubai. Sun to Thu, 9 AM to 7 PM.',
     },
     ar: {
-      title: 'تواصل معنا | الماحي للخدمات القانونية دبي',
+      title:
+        'تواصل مع الماحي للخدمات القانونية | شارع الشيخ زايد، دبي',
       description:
-        'تواصل مع الماحي للخدمات القانونية في دبي للاستشارات والمواعيد. هاتف وبريد وواتساب — مركز دبي المالي، شارع الشيخ زayed.',
+        'اتصل على 97142648831+ أو واتساب 971504096028+. برج الصقر للأعمال، شارع الشيخ زايد، دبي. من الأحد إلى الخميس، 9 صباحًا إلى 7 مساءً.',
     },
   },
   blogs: {

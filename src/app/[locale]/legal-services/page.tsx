@@ -1,3 +1,6 @@
+import ServiceFaqSection from '@/components/ServiceFaqSection';
+import ServiceInformationSection from '@/components/ServiceInformationSection';
+import { serviceSeoContent } from '@/lib/service-seo-content';
 import type { Metadata } from 'next';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
 import { ServicePageSeo } from '@/lib/with-service-seo';
@@ -128,10 +131,12 @@ export default async function LegalServicesPage({
     ? `${legalAreas.length} مجالات ممارسة عبر التقاضي والاستشارات والامتثال في الإمارات.`
     : `${legalAreas.length} practice areas across litigation, advisory, and compliance in the UAE.`;
 
+  const additionalContent = serviceSeoContent["legal-services"][lang];
+
   return (
     <>
-      <ServicePageSeo locale={lang} path="/legal-services" copy={PAGE_SEO.legalServices} />
-    <div className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
+      <ServicePageSeo locale={lang} path="/legal-services" copy={PAGE_SEO.legalServices} faqs={additionalContent.faqs} />
+    <main className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
       <LegalServicesHero locale={lang} copy={copy} />
 
       <LegalPracticeNav areas={legalAreas} isArabic={isArabic} />
@@ -159,13 +164,15 @@ export default async function LegalServicesPage({
         isArabic={isArabic}
       />
 
+      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
+      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
       <LegalServicesCta
         locale={lang}
         copy={copy}
         contactLabel={isArabic ? 'تواصل معنا' : 'Contact Us'}
         isArabic={isArabic}
       />
-    </div>
+    </main>
     </>
   );
 }

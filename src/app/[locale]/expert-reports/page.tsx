@@ -1,3 +1,6 @@
+import ServiceFaqSection from '@/components/ServiceFaqSection';
+import ServiceInformationSection from '@/components/ServiceInformationSection';
+import { serviceSeoContent } from '@/lib/service-seo-content';
 import type { Metadata } from 'next';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
 import { ServicePageSeo } from '@/lib/with-service-seo';
@@ -83,7 +86,7 @@ export default async function ExpertReportsPage({
       cta: 'For expert reports, forensic analysis, or legal opinions, contact our team today.',
     },
     ar: {
-      heroTitle: 'تقارير مالية وقانونية خبرة',
+      heroTitle: 'تقارير الخبرة المالية والقانونية',
       heroDesc: 'تقارير مهنية قائمة على الأدلة لدعم القضايا القانونية والتحكيم والنزاعات التجارية.',
       servicesTitle: 'خدماتنا المتخصصة',
       servicesDesc:
@@ -121,10 +124,12 @@ export default async function ExpertReportsPage({
   // Hero highlight labels reuse the first three deliverables — no new copy invented.
   const heroHighlights = c.deliverList.slice(0, 3);
 
+  const additionalContent = serviceSeoContent["expert-reports"][lang];
+
   return (
     <>
-      <ServicePageSeo locale={lang} path="/expert-reports" copy={PAGE_SEO.expertReports} />
-    <div
+      <ServicePageSeo locale={lang} path="/expert-reports" copy={PAGE_SEO.expertReports} faqs={additionalContent.faqs} />
+    <main
       className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
       dir={isArabic ? 'rtl' : 'ltr'}
       lang={lang}
@@ -162,8 +167,10 @@ export default async function ExpertReportsPage({
         items={c.whyList}
       />
 
+      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
+      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
       <ExpertReportsInlineCta text={c.cta} />
-    </div>
+    </main>
     </>
   );
 }
