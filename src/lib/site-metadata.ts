@@ -16,10 +16,8 @@ export type PageSeoCopy = {
 export const PAGE_SEO = {
    home: {
     en: {
-      title:
-        'Almahy Legal Services | Legal Consultants in Dubai, UAE',
-      description:
-        "Dubai legal consultants with 15+ years' experience: litigation, company formation, notary, accounting and expert reports. Arabic and English.",
+      title: "Leading Legal Consultants Company since 1987 | Trusted Corporate & Law Services",
+      description: "Get legal advice & corporate services as notary services, accounting, second passport programs, expert reports to individuals & businesses in Dubai, UAE. Consult best legal advisors today.",
     },
     ar: {
       title:
@@ -31,10 +29,8 @@ export const PAGE_SEO = {
 
   about: {
     en: {
-      title:
-        'About Almahy Legal Services | 15+ Years in Dubai',
-      description:
-        'Meet our legal consultants, lawyers and advisors serving individuals and companies across the UAE.',
+      title: "About Almahy Legal Services | Dubai Legal Consultants",
+      description: "Meet Almahy’s legal consultants and corporate advisors in Dubai with professional 15+ years of legal expertise and services for individuals and businesses. Discover our approach for global network, and team serving UAE and international clients.",
     },
     ar: {
       title:
@@ -61,10 +57,8 @@ export const PAGE_SEO = {
 
   legalServices: {
     en: {
-      title:
-        'Legal Consultants Dubai | Litigation and Arbitration | Almahy',
-      description:
-        'Civil, commercial, real estate, labour, family and criminal matters. Court representation and arbitration in Dubai. Book a consultation.',
+      title: "Legal Consultancy Services | Litigation, Arbitration, Edisclosure Advisory Dubai",
+      description: "Get expert commercial legal advisory and consultancy services in dubai such as litigation, arbitration, real estate, labor, insurance, dispute resolution, debt collection and regulatory compliance across the UAE.",
     },
     ar: {
       title:
@@ -75,9 +69,8 @@ export const PAGE_SEO = {
   },
   corporateServices: {
     en: {
-      title: 'Corporate Services Dubai | Business Law UAE',
-      description:
-        'Corporate legal services in Dubai — company formation, contracts, M&A, governance, and commercial advisory for UAE and international businesses.',
+      title: "Corporate Compliance, Company Formation & Business Setup Services Dubai",
+      description: "Get business setup support in Dubai, including company registration, commercial licence applications, business structuring and corporate compliance for UAE and international businesses.",
     },
     ar: {
       title: 'خدمات الشركات دبي | قانون الأعمال الإمارات',
@@ -87,9 +80,8 @@ export const PAGE_SEO = {
   },
   accountingServices: {
     en: {
-      title: 'Accounting Services Dubai | VAT & Bookkeeping UAE',
-      description:
-        'Professional accounting and bookkeeping in Dubai — VAT compliance, financial reporting, payroll, and tax advisory for UAE businesses.',
+      title: "Accounting, Tax compliance Services  VAT & Bookkeeping  Dubai, UAE",
+      description: "Get professional accounting and bookkeeping for SMEs in Dubai with VAT returns, bookkeeping, tax filing, compliance, advisory and financial reporting. Contact expert finance consultants today.",
     },
     ar: {
       title: 'خدمات محاسبة دبي | ضريبة القيمة المضافة الإمارات',
@@ -99,9 +91,8 @@ export const PAGE_SEO = {
   },
   notaryServices: {
     en: {
-      title: 'Notary Public Services Dubai | Document Attestation',
-      description:
-        'Notary public services in Dubai — document notarization, power of attorney, certified attestations, and legal document authentication in the UAE.',
+      title: "Notary Public Services, Legal Document Attestation & Power of Attorny Dubai",
+      description: "Get authentic legal document notarisation, attestation and legal documentation preparation services in Dubai, UAE, including power of attorney preparation. Contact Almahy today to get expert support.",
     },
     ar: {
       title: 'خدمات التوثيق دبي | تصديق المستندات الإمارات',
@@ -111,9 +102,8 @@ export const PAGE_SEO = {
   },
   secondPassport: {
     en: {
-      title: 'Second Passport Programs | Citizenship by Investment',
-      description:
-        'Second passport and citizenship by investment guidance — Caribbean and Turkey CBI programs, eligibility, timelines, and expert advisory from Dubai.',
+      title: "Second Passport Programs | Citizenship by Investment in Dubai",
+      description: "Get second passport and citizenship by investment guidance for Caribbean and Turkey CBI programs applications, eligibility, timelines, and expert advisory UAE residents in Dubai.",
     },
     ar: {
       title: 'برامج الجواز الثاني | جنسية عبر الاستثمار',
@@ -123,9 +113,8 @@ export const PAGE_SEO = {
   },
   expertReports: {
     en: {
-      title: 'Expert Reports Dubai | Legal & Financial Analysis',
-      description:
-        'Expert legal and financial reports in Dubai — due diligence, valuation, forensic analysis, and court-ready expert opinions for UAE disputes.',
+      title: "Financial & Legal Expert Reporting Analysis Services Dubai",
+      description: "Get expert legal and financial reports as due diligence, valuation, forensic accounting, business valuations, financial analysis and litigation support services for commercial and legal disputes in Dubai, UAE.",
     },
     ar: {
       title: 'تقارير خبراء دبي | تحليل قانوني ومالي',
@@ -135,10 +124,8 @@ export const PAGE_SEO = {
   },
    contact: {
     en: {
-      title:
-        'Contact Almahy Legal Services | Sheikh Zayed Road, Dubai',
-      description:
-        'Call +971 4 264 8831 or WhatsApp +971 50 409 6028. Al Saqr Business Tower, Sheikh Zayed Road, Dubai. Sun to Thu, 9 AM to 7 PM.',
+      title: "Contact Almahy Legal Services | Dubai Consultation",
+      description: "Contact Almahy Legal Services in Dubai for business consultations and appointments. Visit at Al Saqr Business Tower, Sheikh Zayed Road, Dubai. Call on +971 4 264 8831 or WhatsApp +971 50 409 6028.",
     },
     ar: {
       title:
@@ -149,9 +136,8 @@ export const PAGE_SEO = {
   },
   blogs: {
     en: {
-      title: 'Legal Blog & Insights | Almahy UAE Updates',
-      description:
-        'Legal insights and UAE regulatory updates from Almahy — expert articles on corporate law, tax, immigration, and business compliance in Dubai.',
+      title: "UAE Legal Blog & Business Insights | Almahy UAE Updates",
+      description: "Read Almahy’s regulatory insights on UAE Corporate laws, commercial disputes, company formation, taxation, immigration and business compliance. Explore practical legal guides and articles.",
     },
     ar: {
       title: 'مدونة قانونية | أخبار وتحديثات الماحي الإمارات',

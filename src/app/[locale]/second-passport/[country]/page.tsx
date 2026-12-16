@@ -978,6 +978,29 @@ export function generateStaticParams() {
   ];
 }
 
+const countrySeoEn = {
+  "antigua-barbuda": {
+    title: "Antigua & Barbuda Citizenship by Investment | Almahy Second Passport",
+    description: "Explore Antigua and Barbuda’s second passport programme from Dubai. Almahy guides UAE residents on investment options, family eligibility and applications.",
+  },
+  "st-kitts-nevis": {
+    title: "St. Kitts & Nevis Citizenship by Investment | Almahy Second Passport",
+    description: "Explore St. Kitts and Nevis citizenship by investment with Almahy in Dubai. Get guidance on eligibility, investment options and the application process.",
+  },
+  "saint-lucia": {
+    title: "Saint Lucia Citizenship by Investment | Almahy Second Passport",
+    description: "Explore the Saint Lucia second passport programme from the UAE. Almahy guides you on investment options, eligibility, documents and application steps.",
+  },
+  dominica: {
+    title: "Dominica Citizenship by Investment | Almahy Second Passport",
+    description: "Explore Dominica’s second passport programme with Almahy in Dubai. Learn about investment options, eligibility, documents and the application process.",
+  },
+  turkiye: {
+    title: "Türkiye Citizenship by Investment | Almahy Second Passport",
+    description: "Explore Turkish citizenship by investment from Dubai. Almahy guides you on real estate investment options, eligibility, documents and application steps.",
+  },
+} as const satisfies Record<CountrySlug, { title: string; description: string }>;
+
 export async function generateMetadata({
   params,
 }: {
@@ -993,12 +1016,14 @@ export async function generateMetadata({
     title:
       lang === "ar"
         ? `${content.title} | الماحي للجواز الثاني`
-        : `${content.title} | Almahy Second Passport`,
-    description: content.subtitle.slice(0, 160),
+        : countrySeoEn[countryKey].title,
+    description:
+      lang === "ar"
+        ? content.subtitle.slice(0, 160)
+        : countrySeoEn[countryKey].description,
     alternates: buildAlternates(lang, path),
   };
 }
-
 export default async function SecondPassportCountryPage({
   params,
 }: {

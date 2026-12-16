@@ -13,10 +13,21 @@ const seo = {
   ar: { title: 'الأخبار القانونية', description: 'تابع آخر المستجدات القانونية والتنظيمية في الإمارات من الماحي.' },
 };
 
-export async function generateMetadata({ params }: Props) {
-  return buildPageMetadata((await params).locale === 'ar' ? 'ar' : 'en', '/legal-news', seo);
-}
 
+export async function generateMetadata({ params }: Props) {
+  const lang = (await params).locale === 'ar' ? 'ar' : 'en';
+
+  const metadataSeo = {
+    ...seo,
+    en: {
+      title: 'UAE Legal News & Regulatory Updates | Almahy',
+      description:
+        'Follow legal news from Almahy in Dubai, including UAE law changes, regulatory updates and legal developments relevant to individuals and businesses.',
+    },
+  };
+
+  return buildPageMetadata(lang, '/legal-news', metadataSeo);
+}
 export default async function LegalNewsPage({ params }: Props) {
   const lang = (await params).locale === 'ar' ? 'ar' : 'en';
   const isRTL = lang === 'ar';
@@ -25,7 +36,7 @@ export default async function LegalNewsPage({ params }: Props) {
 
   return (
     <main className="min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
-      <BlogsHero isRTL={isRTL} bannerUrl="/assets/banner/blogs-hero.jpg" bannerAlt={title}
+      <BlogsHero isRTL={isRTL} bannerUrl="/assets/banner/blogs-hero.webp" bannerAlt={title}
         eyebrow={isRTL ? 'المستجدات القانونية' : 'Legal Updates'} title={title} subtitle={seo[lang].description} />
       <section className="border-t border-[#B38D42]/10 bg-[#F1EFF0]">
         <div className="mx-auto max-w-[1250px] px-4 pb-20 pt-10 md:px-8 md:pb-24 md:pt-12">
