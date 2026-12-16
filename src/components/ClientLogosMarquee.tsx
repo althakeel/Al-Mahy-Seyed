@@ -84,7 +84,7 @@ function LogoCard({
           width={150}
           height={56}
           sizes={LOGO_SIZES}
-          className="max-h-14 w-auto max-w-[150px] object-contain"
+          className="h-auto w-auto max-h-14 max-w-[150px] object-contain"
           onError={() => setImgSrc("/assets/logos/fallback.png")}
         />
       </div>

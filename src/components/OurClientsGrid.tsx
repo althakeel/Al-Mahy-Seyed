@@ -82,7 +82,7 @@ export default function OurClientsGrid() {
                 width={220}
                 height={120}
                 sizes="(max-width: 639px) 45vw, (max-width: 767px) 30vw, (max-width: 1023px) 22vw, 16vw"
-                className="h-full max-h-[76px] w-full object-contain"
+                className="h-auto w-auto max-h-[76px] max-w-full object-contain"
               />
             </li>
           ))}
