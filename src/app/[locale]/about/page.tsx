@@ -37,7 +37,7 @@ export default async function AboutPage({
     { value: "15+", label: lang === "en" ? "Years Experience" : "سنوات خبرة" },
     { value: "5000+", label: lang === "en" ? "Clients" : "عملاء" },
     { value: "50+", label: lang === "en" ? "Professionals" : "محترفون" },
-    { value: "All", label: lang === "en" ? "Emirates Covered" : "جميع الإمارات" },
+    { value: isAr ? "الكل" : "All", label: lang === "en" ? "Emirates Covered" : "جميع الإمارات" },
   ];
 
   const whyChooseCards = [
@@ -107,10 +107,10 @@ export default async function AboutPage({
 
       <AboutIntroSection
         isArabic={isAr}
-        eyebrow={isAr ? "مرحبا بكم في شركة المحاماة" : "ABOUT ALMAHY LEGAL SERVICES"}
+        eyebrow={isAr ? "مرحباً بكم في الماحي للخدمات القانونية" : "ABOUT ALMAHY LEGAL SERVICES"}
         title={
           isAr
-            ? "اجعل امتثالك الضريبي نقطة البداية لنمو عمل"
+            ? "مستشارون قانونيون موثوقون للشركات والأفراد في جميع أنحاء الإمارات"
             : "Trusted Legal Advisors for Businesses and Individuals Across the UAE"
         }
         paragraph1={t.aboutDesc1}

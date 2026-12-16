@@ -82,7 +82,7 @@ export default function OfficeSolutionsSection({
               <thead className="sticky top-0 z-10 bg-[#160A0A] shadow-[0_2px_0_rgba(179,141,66,0.25)]">
                 <tr>
                   <th className="border-b border-[#B38D42]/25 px-4 py-4 text-left text-xs font-semibold uppercase tracking-[0.12em] text-white/85">
-                    Inclusions
+                    {isArabic ? "الخدمات المشمولة" : "Inclusions"}
                   </th>
                   {packages.map((plan) => (
                     <th
@@ -107,7 +107,7 @@ export default function OfficeSolutionsSection({
                     key={row.en}
                     className={rowIndex % 2 === 0 ? 'bg-[#FBFAF7]' : 'bg-white'}
                   >
-                    <td className="border-b border-[#160A0A]/8 px-4 py-3.5 text-[#160A0A]/85">{row.en}</td>
+                    <td className="border-b border-[#160A0A]/8 px-4 py-3.5 text-[#160A0A]/85">{isArabic ? row.ar : row.en}</td>
                     {planKeys.map((key) => (
                       <td key={key} className="border-b border-l border-[#160A0A]/8 px-4 py-3.5 text-center">
                         <InclusionMark included={row[key]} />

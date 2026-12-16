@@ -28,7 +28,44 @@ export default async function NotaryPublicServicesPage({
 
   const isArabic = lang === "ar";
 
-  const sections = [
+  const sections = isArabic ? [
+  {
+    "title": "خدمات إعداد المستندات القانونية",
+    "paragraphs": [
+      "نساعد الأفراد والشركات في إعداد ومراجعة المستندات القانونية والعقود والإقرارات ومتابعة إجراءات توثيقها للاستخدام المحلي والدولي."
+    ]
+  },
+  {
+    "title": "تصديق المستندات",
+    "paragraphs": [
+      "نساعد في تصديق المستندات الشخصية والتعليمية والتجارية ومستندات الشركات ومتابعة الإجراءات لدى الجهات المختصة داخل الإمارات وخارجها."
+    ]
+  },
+  {
+    "title": "توثيق الوكالات القانونية",
+    "paragraphs": [
+      "نساعد في إعداد الوكالات العامة والخاصة ومتابعة توثيقها للمعاملات العقارية والتجارية والتمثيل القضائي والشؤون الشخصية وفق المتطلبات المطبقة."
+    ]
+  },
+  {
+    "title": "تصديق مستندات الشركات والأعمال",
+    "paragraphs": [
+      "نساعد في تصديق مستندات التأسيس وقرارات مجالس الإدارة والاتفاقيات التجارية وسجلات المساهمين للاستخدام لدى الجهات الحكومية والبنوك والمحاكم والجهات الدولية."
+    ]
+  },
+  {
+    "title": "الإقرارات القانونية",
+    "paragraphs": [
+      "نساعد في إعداد الإقرارات القانونية للأفراد والشركات ومتابعة توثيقها للاستخدام لدى الجهات الحكومية والمحاكم والمؤسسات المالية وفي معاملات الهجرة والأعمال."
+    ]
+  },
+  {
+    "title": "الإنذارات القانونية",
+    "paragraphs": [
+      "نساعد في صياغة الإنذارات القانونية ومتابعة إعلانها بشأن المطالبات المالية والإخلال بالعقود والمنازعات الإيجارية والعمالية والتجارية، بما يوضح الموقف القانوني ويدعم التسوية الودية أو الإجراءات اللاحقة."
+    ]
+  }
+] : [
     {
       title: "Legal Documentation Services",
       paragraphs: [
@@ -75,7 +112,20 @@ export default async function NotaryPublicServicesPage({
     },
   ];
 
-  const wills = [
+  const wills = isArabic ? [
+  {
+    "title": "الوصايا وفق أحكام الشريعة",
+    "desc": "نساعد في صياغة الوصايا وفق مبادئ الميراث الإسلامي ومناقشة التوزيعات الجائزة والوصايا الخيرية وحماية الأسرة."
+  },
+  {
+    "title": "الوصاية وحماية الأسرة",
+    "desc": "نساعد في توثيق ترتيبات رعاية الأطفال وتعيين الأوصياء وفق الإجراءات القانونية المطبقة."
+  },
+  {
+    "title": "إجراءات التركات وإدارتها",
+    "desc": "نساعد منفذي الوصايا والمستفيدين في إجراءات التركات وإدارة الأصول وتوزيعها ومتابعة متطلبات المحاكم."
+  }
+] : [
     {
       title: "Sharia-Compliant Will",
       desc: "Our lawyers draft wills in accordance with Islamic inheritance principles while advising on permissible distributions, charitable bequests, and family protection planning.",
@@ -156,9 +206,9 @@ export default async function NotaryPublicServicesPage({
 
       <section className="max-w-6xl mx-auto px-4 md:px-8 pb-20">
         <div className="rounded-3xl border border-amber-100/20 bg-gradient-to-br from-[#160A0A] via-[#160A0A] to-[#160A0A] p-6 md:p-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-amber-200 mb-3"> Will Drafting </h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-amber-200 mb-3">{isArabic ? "صياغة الوصايا" : "Will Drafting"}</h2>
           <p className="text-slate-300 mb-6">
-            We prepare legally compliant wills tailored to your family, assets, and succession objectives under UAE law, ensuring your final wishes are clearly documented and enforceable.
+            {isArabic ? "نساعد في إعداد الوصايا بما يتناسب مع ظروف الأسرة والأصول وأهداف التخطيط للتركة وفق القواعد القانونية المطبقة." : "We prepare legally compliant wills tailored to your family, assets, and succession objectives under UAE law, ensuring your final wishes are clearly documented and enforceable."}
           </p>
 
           <div className="grid md:grid-cols-2 gap-4">

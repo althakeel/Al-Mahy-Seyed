@@ -275,9 +275,9 @@ export default function Footer({ locale }: { locale: Locale }) {
                 </svg>
               </span>
               <div className="space-y-1">
-                <p>2nd Floor, Al Saqr Business Tower</p>
-                <p>Sheikh Zayed Rd, DIFC</p>
-                <p>Dubai, United Arab Emirates</p>
+                <p>{lang === "ar" ? "الطابق الثاني، برج الصقر للأعمال" : "2nd Floor, Al Saqr Business Tower"}</p>
+                <p>{lang === "ar" ? "شارع الشيخ زايد، مركز دبي المالي العالمي" : "Sheikh Zayed Rd, DIFC"}</p>
+                <p>{lang === "ar" ? "دبي، الإمارات العربية المتحدة" : "Dubai, United Arab Emirates"}</p>
               </div>
             </div>
           </div>
@@ -318,7 +318,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                 type="submit"
                 disabled={newsletterStatus === 'sending'}
                 className="flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-full bg-[#B38D42] text-white shadow-lg shadow-[#B38D42]/30 transition hover:bg-[#9A7635] focus:outline-none focus:ring-2 focus:ring-[#B38D42] focus:ring-offset-2 focus:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60"
-                aria-label="Subscribe"
+                aria-label={isRTL ? "اشترك في النشرة البريدية" : "Subscribe"}
               >
                 {newsletterStatus === 'sending' ? (
                   <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -355,7 +355,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
         <div className="relative mt-12 flex w-full flex-col items-center gap-5 border-t border-white/10 pt-8 pb-2 text-center text-sm text-white/60 max-lg:px-2 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pe-24 lg:text-start">
           <Link href={`/${lang}`} className="mx-auto flex shrink-0 cursor-pointer items-center justify-center lg:mx-0">
-            <Image src={Logo} alt="Almahy Legal Services" className="h-10 w-auto" />
+            <Image src={Logo} alt={isRTL ? "الماحي للخدمات القانونية" : "Almahy Legal Services"} className="h-10 w-auto" />
           </Link>
 
           <p className="w-full max-w-md text-center lg:flex-1">{t.footerText}</p>
@@ -383,7 +383,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               </Link>
               <Link
                 href={getLocalizedPathname(currentPath, 'ar')}
-                aria-label="Switch to Arabic"
+                aria-label={isRTL ? "التبديل إلى العربية" : "Switch to Arabic"}
                 aria-current={lang === 'ar' ? 'true' : undefined}
                 className={`cursor-pointer rounded px-2 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
                   lang === 'ar' ? 'bg-[#B38D42] text-white' : 'bg-white/10 text-white hover:bg-white/20'

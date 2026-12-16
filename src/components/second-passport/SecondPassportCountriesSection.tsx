@@ -55,7 +55,7 @@ function CountryCard({
       <div className={`relative overflow-hidden ${featured ? 'aspect-[16/10] md:aspect-[21/10]' : 'aspect-[16/10]'}`}>
         <Image
           src={country.image}
-          alt={country.name}
+          alt={isArabic ? ({"Antigua & Barbuda":"أنتيغوا وبربودا","Dominica":"دومينيكا","Saint Lucia":"سانت لوسيا","St. Kitts & Nevis":"سانت كيتس ونيفيس","Türkiye":"تركيا"} as Record<string, string>)[country.name] ?? country.name : country.name}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
@@ -76,7 +76,7 @@ function CountryCard({
           {isArabic ? country.metaAr : country.metaEn}
         </p>
         <h3 className="mt-2 text-xl font-bold text-[#160A0A] transition-colors group-hover:text-[#9A7635] md:text-2xl">
-          {country.name}
+          {isArabic ? ({"Antigua & Barbuda":"أنتيغوا وبربودا","Dominica":"دومينيكا","Saint Lucia":"سانت لوسيا","St. Kitts & Nevis":"سانت كيتس ونيفيس","Türkiye":"تركيا"} as Record<string, string>)[country.name] ?? country.name : country.name}
         </h3>
         <div className="mt-2 h-px w-10 bg-[#B38D42]/45" aria-hidden="true" />
         <p className="mt-3 flex-1 text-sm leading-7 text-[#160A0A]/70 md:text-[15px]">

@@ -29,11 +29,11 @@ export default async function TermsPage({
       sections: [
         {
           title: "1. Introduction",
-          content: "Welcome to Almahy Legal Services Accounting (\"Company\", \"we\", \"our\", \"us\"). These Terms and Conditions (\"Terms\") govern your use of our website alamhy.com and the services we provide. By accessing our website and using our services, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use our website or services."
+          content: "Welcome to Almahy Legal Services (\"Company\", \"we\", \"our\", \"us\"). These Terms and Conditions (\"Terms\") govern your use of our website almahy.com and the services we provide. By accessing our website and using our services, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must not use our website or services."
         },
         {
           title: "2. Services",
-          content: "Almahy Legal Services Accounting provides professional accounting, tax, auditing, and consulting services. The specific scope and terms of each service engagement will be defined in a separate service agreement or engagement letter. Our services are subject to applicable laws and professional standards in the United Arab Emirates."
+          content: "Almahy Legal Services provides professional accounting, tax, auditing, and consulting services. The specific scope and terms of each service engagement will be defined in a separate service agreement or engagement letter. Our services are subject to applicable laws and professional standards in the United Arab Emirates."
         },
         {
           title: "3. Professional Relationship",
@@ -49,11 +49,11 @@ export default async function TermsPage({
         },
         {
           title: "6. Intellectual Property",
-          content: "All content on this website, including text, graphics, logos, images, and software, is the property of Almahy Legal Services Accounting or its licensors and is protected by UAE and international copyright laws. You may not reproduce, distribute, or create derivative works without our express written permission."
+          content: "All content on this website, including text, graphics, logos, images, and software, is the property of Almahy Legal Services or its licensors and is protected by UAE and international copyright laws. You may not reproduce, distribute, or create derivative works without our express written permission."
         },
         {
           title: "7. Limitation of Liability",
-          content: "To the fullest extent permitted by UAE law, Almahy Legal Services Accounting shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services. Our total liability shall not exceed the fees paid for the specific service giving rise to the claim."
+          content: "To the fullest extent permitted by UAE law, Almahy Legal Services shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services. Our total liability shall not exceed the fees paid for the specific service giving rise to the claim."
         },
         {
           title: "8. User Obligations",
@@ -77,7 +77,7 @@ export default async function TermsPage({
         },
         {
           title: "13. Professional Standards",
-          content: "Almahy Legal Services Accounting operates in accordance with International Financial Reporting Standards (IFRS), International Standards on Auditing (ISA), and all applicable UAE regulations including Federal Tax Authority requirements and Ministry of Economy guidelines."
+          content: "Almahy Legal Services operates in accordance with International Financial Reporting Standards (IFRS), International Standards on Auditing (ISA), and all applicable UAE regulations including Federal Tax Authority requirements and Ministry of Economy guidelines."
         },
         {
           title: "14. Data Retention",
@@ -85,7 +85,7 @@ export default async function TermsPage({
         },
         {
           title: "15. Contact Information",
-          content: "If you have any questions about these Terms and Conditions, please contact us at: Almahy Legal Services Accounting, Dubai, United Arab Emirates. Phone: +971 4 264 8831. Email: info@alamhy.com"
+          content: "If you have any questions about these Terms and Conditions, please contact us at: Almahy Legal Services, Dubai, United Arab Emirates. Phone: +971 4 264 8831. Email: info@almahy.com"
         }
       ]
     },
@@ -95,11 +95,11 @@ export default async function TermsPage({
       sections: [
         {
           title: "1. المقدمة",
-          content: "مرحبًا بك في الخليج ستار للمحاسبة (\"الشركة\"، \"نحن\"، \"خاصتنا\"). تحكم هذه الشروط والأحكام (\"الشروط\") استخدامك لموقعنا alamhy.com والخدمات التي نقدمها. من خلال الوصول إلى موقعنا واستخدام خدماتنا، فإنك توافق على الالتزام بهذه الشروط. إذا كنت لا توافق على أي جزء من هذه الشروط، فيجب عليك عدم استخدام موقعنا أو خدماتنا."
+          content: "مرحبًا بك في الماحي للخدمات القانونية (\"الشركة\"، \"نحن\"، \"خاصتنا\"). تحكم هذه الشروط والأحكام (\"الشروط\") استخدامك لموقعنا almahy.com والخدمات التي نقدمها. من خلال الوصول إلى موقعنا واستخدام خدماتنا، فإنك توافق على الالتزام بهذه الشروط. إذا كنت لا توافق على أي جزء من هذه الشروط، فيجب عليك عدم استخدام موقعنا أو خدماتنا."
         },
         {
           title: "2. الخدمات",
-          content: "تقدم الخليج ستار للمحاسبة خدمات محاسبية وضريبية وتدقيق واستشارات احترافية. سيتم تحديد النطاق والشروط المحددة لكل خدمة في اتفاقية خدمة منفصلة أو خطاب تعاقد. تخضع خدماتنا للقوانين واللوائح المهنية المعمول بها في دولة الإمارات العربية المتحدة."
+          content: "تقدم الماحي للخدمات القانونية خدمات محاسبية وضريبية وتدقيق واستشارات احترافية. سيتم تحديد النطاق والشروط المحددة لكل خدمة في اتفاقية خدمة منفصلة أو خطاب تعاقد. تخضع خدماتنا للقوانين واللوائح المهنية المعمول بها في دولة الإمارات العربية المتحدة."
         },
         {
           title: "3. العلاقة المهنية",
@@ -115,11 +115,11 @@ export default async function TermsPage({
         },
         {
           title: "6. الملكية الفكرية",
-          content: "جميع المحتويات الموجودة على هذا الموقع، بما في ذلك النصوص والرسومات والشعارات والصور والبرامج، هي ملك لـ الخليج ستار للمحاسبة أو مرخصيها ومحمية بموجب قوانين حقوق النشر في دولة الإمارات والقوانين الدولية. لا يجوز لك إعادة إنتاج أو توزيع أو إنشاء أعمال مشتقة دون إذن كتابي صريح منا."
+          content: "جميع المحتويات الموجودة على هذا الموقع، بما في ذلك النصوص والرسومات والشعارات والصور والبرامج، هي ملك لـ الماحي للخدمات القانونية أو مرخصيها ومحمية بموجب قوانين حقوق النشر في دولة الإمارات والقوانين الدولية. لا يجوز لك إعادة إنتاج أو توزيع أو إنشاء أعمال مشتقة دون إذن كتابي صريح منا."
         },
         {
           title: "7. تحديد المسؤولية",
-          content: "إلى أقصى حد يسمح به قانون دولة الإمارات، لن تكون الخليج ستار للمحاسبة مسؤولة عن أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية أو عقابية ناشئة عن استخدامك لموقعنا أو خدماتنا. لن تتجاوز مسؤوليتنا الإجمالية الرسوم المدفوعة للخدمة المحددة التي أدت إلى المطالبة."
+          content: "إلى أقصى حد يسمح به قانون دولة الإمارات، لن تكون الماحي للخدمات القانونية مسؤولة عن أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية أو عقابية ناشئة عن استخدامك لموقعنا أو خدماتنا. لن تتجاوز مسؤوليتنا الإجمالية الرسوم المدفوعة للخدمة المحددة التي أدت إلى المطالبة."
         },
         {
           title: "8. التزامات المستخدم",
@@ -143,7 +143,7 @@ export default async function TermsPage({
         },
         {
           title: "13. المعايير المهنية",
-          content: "تعمل الخليج ستار للمحاسبة وفقًا للمعايير الدولية لإعداد التقارير المالية (IFRS) والمعايير الدولية للتدقيق (ISA) وجميع لوائح دولة الإمارات المعمول بها بما في ذلك متطلبات الهيئة الاتحادية للضرائب وإرشادات وزارة الاقتصاد."
+          content: "تعمل الماحي للخدمات القانونية وفقًا للمعايير الدولية لإعداد التقارير المالية (IFRS) والمعايير الدولية للتدقيق (ISA) وجميع لوائح دولة الإمارات المعمول بها بما في ذلك متطلبات الهيئة الاتحادية للضرائب وإرشادات وزارة الاقتصاد."
         },
         {
           title: "14. الاحتفاظ بالبيانات",
@@ -151,7 +151,7 @@ export default async function TermsPage({
         },
         {
           title: "15. معلومات الاتصال",
-          content: "إذا كان لديك أي أسئلة حول هذه الشروط والأحكام، يرجى الاتصال بنا على: الخليج ستار للمحاسبة، دبي، الإمارات العربية المتحدة. الهاتف: 8831 264 4 971+. البريد الإلكتروني: info@alamhy.com"
+          content: "إذا كان لديك أي أسئلة حول هذه الشروط والأحكام، يرجى الاتصال بنا على: الماحي للخدمات القانونية، دبي، الإمارات العربية المتحدة. الهاتف: 8831 264 4 971+. البريد الإلكتروني: info@almahy.com"
         }
       ]
     }

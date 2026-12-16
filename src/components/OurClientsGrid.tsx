@@ -1,3 +1,5 @@
+"use client";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { newClientLogos } from "../assets/logos/new-client-logos";
 
@@ -47,6 +49,7 @@ const clientLogos = [
 ];
 
 export default function OurClientsGrid() {
+  const isArabic = usePathname()?.split("/")[1] === "ar";
   return (
     <section
       id="our-clients"
@@ -56,13 +59,13 @@ export default function OurClientsGrid() {
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#B38D42]">
-            OUR CLIENTS
+            {isArabic ? "عملاؤنا" : "OUR CLIENTS"}
           </p>
           <h2
             id="our-clients-heading"
             className="mt-3 text-2xl font-bold leading-tight text-[#160A0A] sm:text-3xl"
           >
-            Trusted by Leading Organizations
+            {isArabic ? "ثقة المؤسسات الرائدة" : "Trusted by Leading Organizations"}
           </h2>
         </header>
 

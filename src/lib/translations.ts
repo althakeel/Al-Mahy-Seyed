@@ -185,7 +185,7 @@ export const translations = {
     hoursWeekend: "الجمعة - السبت: مغلق",
     
     // Footer
-    footerText: "© 2026 Almahy Legal Services. جميع الحقوق محفوظة.",
+    footerText: "© 2026 الماحي للخدمات القانونية. جميع الحقوق محفوظة.",
     footerOurAddress: "عنواننا",
     footerConnectWithUs: "تواصل معنا",
     footerNewsletter: "نشرتنا الإخبارية",
@@ -205,7 +205,7 @@ export const translations = {
     footerFeature3Desc: "في الأمور المؤسسية والقانونية",
     // About Section (for AboutSectionWithVideo)
     aboutTestimonial:
-      "قدمت ماهي للاستشارات القانونية دعماً وخبرة استثنائية، ووجهتنا عبر مسائل قانونية معقدة باحترافية وكفاءة. كان التزامهم ومعرفتهم invaluable لنجاحنا. نوصي بهم بشدة!",
+      "قدمت الماحي للخدمات القانونية دعماً وخبرة استثنائية، ووجهتنا عبر مسائل قانونية معقدة باحترافية وكفاءة. كان لالتزامهم ومعرفتهم دور بالغ الأهمية في نجاحنا. نوصي بهم بشدة!",
     aboutUsLabel: "من نحن",
     aboutHeadline: "نحن دعاة للعدالة والحق",
     aboutHeadlineLine1: "نحن دعاة",

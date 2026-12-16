@@ -31,7 +31,7 @@ export default async function PrivacyPage({
       sections: [
         {
           title: "1. Introduction",
-          content: "Almahy Legal Services Accounting (\"we\", \"our\", \"us\") is committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website alamhy.com or use our professional services. We comply with the UAE Data Protection Laws and international privacy standards."
+          content: "Almahy Legal Services (\"we\", \"our\", \"us\") is committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website almahy.com or use our professional services. We comply with the UAE Data Protection Laws and international privacy standards."
         },
         {
           title: "2. Information We Collect",
@@ -59,7 +59,7 @@ export default async function PrivacyPage({
         },
         {
           title: "8. Your Privacy Rights",
-          content: "You have the right to: Access your personal information we hold; Correct inaccurate or incomplete information; Request deletion of your information (subject to legal obligations); Object to processing of your information; Request restriction of processing; Data portability (receive your data in a structured format); Withdraw consent for marketing communications; Lodge a complaint with relevant authorities. To exercise these rights, contact us at info@alamhy.com."
+          content: "You have the right to: Access your personal information we hold; Correct inaccurate or incomplete information; Request deletion of your information (subject to legal obligations); Object to processing of your information; Request restriction of processing; Data portability (receive your data in a structured format); Withdraw consent for marketing communications; Lodge a complaint with relevant authorities. To exercise these rights, contact us at info@almahy.com."
         },
         {
           title: "9. Cookies and Tracking Technologies",
@@ -79,7 +79,7 @@ export default async function PrivacyPage({
         },
         {
           title: "13. Marketing Communications",
-          content: "We may send you marketing communications about our services, industry updates, and relevant information. You can opt-out at any time by: Clicking the 'unsubscribe' link in emails; Contacting us at info@alamhy.com; Updating your communication preferences. We will process opt-out requests within 10 business days."
+          content: "We may send you marketing communications about our services, industry updates, and relevant information. You can opt-out at any time by: Clicking the 'unsubscribe' link in emails; Contacting us at info@almahy.com; Updating your communication preferences. We will process opt-out requests within 10 business days."
         },
         {
           title: "14. Changes to Privacy Policy",
@@ -87,7 +87,7 @@ export default async function PrivacyPage({
         },
         {
           title: "15. Contact Information",
-          content: "If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at: Almahy Legal Services Accounting, Dubai, United Arab Emirates. Phone: +971 4 264 8831. Email: info@alamhy.com. We will respond to your inquiry within 30 days."
+          content: "If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at: Almahy Legal Services, Dubai, United Arab Emirates. Phone: +971 4 264 8831. Email: info@almahy.com. We will respond to your inquiry within 30 days."
         }
       ]
     },
@@ -97,7 +97,7 @@ export default async function PrivacyPage({
       sections: [
         {
           title: "1. المقدمة",
-          content: "تلتزم الخليج ستار للمحاسبة (\"نحن\"، \"خاصتنا\") بحماية خصوصيتك ومعلوماتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمع واستخدام والكشف عن وحماية معلوماتك عند زيارة موقعنا alamhy.com أو استخدام خدماتنا المهنية. نحن نلتزم بقوانين حماية البيانات في دولة الإمارات والمعايير الدولية للخصوصية."
+          content: "تلتزم الماحي للخدمات القانونية (\"نحن\"، \"خاصتنا\") بحماية خصوصيتك ومعلوماتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمع واستخدام والكشف عن وحماية معلوماتك عند زيارة موقعنا almahy.com أو استخدام خدماتنا المهنية. نحن نلتزم بقوانين حماية البيانات في دولة الإمارات والمعايير الدولية للخصوصية."
         },
         {
           title: "2. المعلومات التي نجمعها",
@@ -125,7 +125,7 @@ export default async function PrivacyPage({
         },
         {
           title: "8. حقوق الخصوصية الخاصة بك",
-          content: "لديك الحق في: الوصول إلى معلوماتك الشخصية التي نحتفظ بها؛ تصحيح المعلومات غير الدقيقة أو غير الكاملة؛ طلب حذف معلوماتك (مع مراعاة الالتزامات القانونية)؛ الاعتراض على معالجة معلوماتك؛ طلب تقييد المعالجة؛ إمكانية نقل البيانات (استلام بياناتك بتنسيق منظم)؛ سحب الموافقة على الاتصالات التسويقية؛ تقديم شكوى إلى السلطات ذات الصلة. لممارسة هذه الحقوق، اتصل بنا على info@alamhy.com."
+          content: "لديك الحق في: الوصول إلى معلوماتك الشخصية التي نحتفظ بها؛ تصحيح المعلومات غير الدقيقة أو غير الكاملة؛ طلب حذف معلوماتك (مع مراعاة الالتزامات القانونية)؛ الاعتراض على معالجة معلوماتك؛ طلب تقييد المعالجة؛ إمكانية نقل البيانات (استلام بياناتك بتنسيق منظم)؛ سحب الموافقة على الاتصالات التسويقية؛ تقديم شكوى إلى السلطات ذات الصلة. لممارسة هذه الحقوق، اتصل بنا على info@almahy.com."
         },
         {
           title: "9. ملفات تعريف الارتباط وتقنيات التتبع",
@@ -145,7 +145,7 @@ export default async function PrivacyPage({
         },
         {
           title: "13. الاتصالات التسويقية",
-          content: "قد نرسل لك اتصالات تسويقية حول خدماتنا وتحديثات الصناعة والمعلومات ذات الصلة. يمكنك إلغاء الاشتراك في أي وقت عن طريق: النقر على رابط 'إلغاء الاشتراك' في رسائل البريد الإلكتروني؛ الاتصال بنا على info@alamhy.com؛ تحديث تفضيلات الاتصال الخاصة بك. سنعالج طلبات إلغاء الاشتراك في غضون 10 أيام عمل."
+          content: "قد نرسل لك اتصالات تسويقية حول خدماتنا وتحديثات الصناعة والمعلومات ذات الصلة. يمكنك إلغاء الاشتراك في أي وقت عن طريق: النقر على رابط 'إلغاء الاشتراك' في رسائل البريد الإلكتروني؛ الاتصال بنا على info@almahy.com؛ تحديث تفضيلات الاتصال الخاصة بك. سنعالج طلبات إلغاء الاشتراك في غضون 10 أيام عمل."
         },
         {
           title: "14. التغييرات على سياسة الخصوصية",
@@ -153,7 +153,7 @@ export default async function PrivacyPage({
         },
         {
           title: "15. معلومات الاتصال",
-          content: "إذا كان لديك أسئلة أو مخاوف أو طلبات بشأن سياسة الخصوصية هذه أو ممارسات البيانات الخاصة بنا، يرجى الاتصال بنا على: الخليج ستار للمحاسبة، دبي، الإمارات العربية المتحدة. الهاتف: 8831 264 4 971+. البريد الإلكتروني: info@alamhy.com. سنرد على استفسارك في غضون 30 يومًا."
+          content: "إذا كان لديك أسئلة أو مخاوف أو طلبات بشأن سياسة الخصوصية هذه أو ممارسات البيانات الخاصة بنا، يرجى الاتصال بنا على: الماحي للخدمات القانونية، دبي، الإمارات العربية المتحدة. الهاتف: 8831 264 4 971+. البريد الإلكتروني: info@almahy.com. سنرد على استفسارك في غضون 30 يومًا."
         }
       ]
     }

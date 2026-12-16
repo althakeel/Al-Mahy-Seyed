@@ -111,7 +111,7 @@ export default function WhatsappBottomChat() {
               />
               <div className="leading-tight">
                 <p className="text-sm font-semibold">{isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}</p>
-                <p className="text-[11px] text-white/85">online</p>
+                <p className="text-[11px] text-white/85">{isArabic ? "متصل الآن" : "online"}</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
