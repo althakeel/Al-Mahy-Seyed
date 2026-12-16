@@ -15,19 +15,19 @@ import ExpertReportsInlineCta from '@/components/expert-reports/ExpertReportsInl
 
 const galleryImages = [
   {
-    src: 'https://images.unsplash.com/photo-1556740772-1a741367b93e?auto=format&fit=crop&w=600&q=80',
+    src: '/assets/bannerSlider/hero-team-presentation.png',
     alt: 'Financial Analysis',
   },
   {
-    src: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80',
+    src: '/assets/bannerSlider/hero-team-presentation.png',
     alt: 'Legal Expert',
   },
   {
-    src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80',
+    src: '/assets/bannerSlider/hero-team-presentation.png',
     alt: 'Forensic Accounting',
   },
   {
-    src: 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80',
+    src: '/assets/bannerSlider/hero-team-presentation.png',
     alt: 'Arbitration',
   },
 ];

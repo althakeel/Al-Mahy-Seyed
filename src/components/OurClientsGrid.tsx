@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { newClientLogos } from "../assets/logos/new-client-logos";
+import { existingClientLogoNames } from "../assets/logos/existing-client-logo-names";
 
 const existingClientLogos = [
   "040031_4e4c054a279d43dbbb2e32def9e72924mv2-768x274.png",
@@ -43,7 +44,7 @@ const existingClientLogos = [
 const clientLogos = [
   ...existingClientLogos.map((logo) => ({
     src: `/assets/logos/${logo}`,
-    alt: logo.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+    alt: existingClientLogoNames[logo] ?? "",
   })),
   ...newClientLogos,
 ];

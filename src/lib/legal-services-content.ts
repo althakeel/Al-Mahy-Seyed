@@ -8,21 +8,21 @@ export type LegalArea = {
 };
 
 const images = {
-  arbitration: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=700&fit=crop',
-  bankruptcy: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=700&fit=crop',
-  civil: 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&h=700&fit=crop',
-  competition: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=700&fit=crop',
-  criminal: 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&h=700&fit=crop',
-  realEstate: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=1200&h=700&fit=crop',
-  maritime: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?w=1200&h=700&fit=crop',
-  family: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&h=700&fit=crop',
-  insurance: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=700&fit=crop',
-  ip: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&h=700&fit=crop',
-  employment: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=700&fit=crop',
-  injury: 'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?w=1200&h=700&fit=crop',
-  wills: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&h=700&fit=crop',
-  corporate: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&h=700&fit=crop',
-  licensing: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=700&fit=crop',
+  arbitration: '/assets/bannerSlider/hero-office-collaboration.png',
+  bankruptcy: '/assets/services/legal-team-v6.webp',
+  civil: '/assets/services/legal-team-v6.webp',
+  competition: '/assets/bannerSlider/hero-office-collaboration.png',
+  criminal: '/assets/services/legal-team-v6.webp',
+  realEstate: '/assets/services/legal-team-v6.webp',
+  maritime: '/assets/services/legal-team-v6.webp',
+  family: '/assets/services/legal-team-v6.webp',
+  insurance: '/assets/services/legal-team-v6.webp',
+  ip: '/assets/services/legal-team-v6.webp',
+  employment: '/assets/bannerSlider/hero-office-collaboration.png',
+  injury: '/assets/services/legal-team-v6.webp',
+  wills: '/assets/services/legal-team-v6.webp',
+  corporate: '/assets/services/corporate-team.webp',
+  licensing: '/assets/services/corporate-team.webp',
 };
 
 const legalAreasEn: LegalArea[] = [

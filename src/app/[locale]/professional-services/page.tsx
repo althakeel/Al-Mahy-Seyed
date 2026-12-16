@@ -220,7 +220,7 @@ export default async function ProfessionalServicesPage({
       <section className="relative w-full h-[450px] overflow-hidden">
         {/* Background Image */}
         <Image
-          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&h=450&fit=crop"
+          src="/assets/bannerSlider/hero-office-meeting.png"
           alt=""
           fill
           className="object-cover"

@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useState, type CSSProperties } from "react";
 import { Locale } from "@/lib/translations";
 import { newClientLogos } from "../assets/logos/new-client-logos";
+import { existingClientLogoNames } from "../assets/logos/existing-client-logo-names";
 
 interface ClientLogosMarqueeProps {
   locale: Locale;
@@ -132,7 +133,7 @@ export default function ClientLogosMarquee({ locale }: ClientLogosMarqueeProps) 
               <LogoCard
                 key={`primary-${logo}`}
                 src={`/assets/logos/${logo}`}
-                alt={logo.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
+                alt={existingClientLogoNames[logo] ?? ""}
                 delayMs={(index % 10) * 320}
               />
             ))}
@@ -140,7 +141,7 @@ export default function ClientLogosMarquee({ locale }: ClientLogosMarqueeProps) 
               <LogoCard
                 key={`duplicate-${logo}`}
                 src={`/assets/logos/${logo}`}
-                alt={logo.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}
+                alt={existingClientLogoNames[logo] ?? ""}
                 delayMs={(index % 10) * 320}
                 duplicate
               />

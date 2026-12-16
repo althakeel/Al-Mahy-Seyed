@@ -24,6 +24,8 @@ type NewsItem = {
 
 function getSafeImageUrl(imageUrl?: string): string {
   if (!imageUrl) return defaultImage;
+  if (imageUrl.startsWith('/assets/services/')) return imageUrl;
+  if (imageUrl.startsWith('/assets/bannerSlider/')) return imageUrl;
   if (imageUrl.startsWith('https://images.unsplash.com/')) return imageUrl;
   return defaultImage;
 }

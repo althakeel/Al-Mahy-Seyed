@@ -32,7 +32,7 @@ export default function AccountingCtaSection({
     <section className="relative overflow-hidden bg-[#100B0B] py-12 text-white md:py-14">
       <div className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=1600&h=700&fit=crop"
+          src="/assets/bannerSlider/hero-office-meeting.png"
           alt=""
           fill
           className="object-cover opacity-30"

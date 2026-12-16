@@ -100,8 +100,8 @@ export const newClientLogos = [
   { src: blueTree, alt: "Blue Tree Clinic" },
   { src: contra, alt: "Contra" },
   { src: iTech, alt: "iTech Distribution" },
-  { src: images, alt: "Client" },
-  { src: logoLight, alt: "Client" },
+  { src: images, alt: "CV Auto" },
+  { src: logoLight, alt: "UEB3" },
   { src: metra, alt: "Metra" },
   { src: orion, alt: "Orion" },
 ];
