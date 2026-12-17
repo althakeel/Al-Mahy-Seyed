@@ -24,6 +24,13 @@ const buildOrganizationReference = (locale: Locale) => ({
   '@id': getOrganizationId(),
   name: getBusinessName(locale),
   url: `${getSiteUrl()}/en`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS_INFO.streetAddress,
+    addressLocality: BUSINESS_INFO.addressLocality,
+    addressRegion: BUSINESS_INFO.addressRegion,
+    addressCountry: BUSINESS_INFO.addressCountry,
+  },
 });
 
 // ========================================
@@ -51,10 +58,10 @@ export const buildLocalBusinessSchema = (locale: Locale) => {
     ],
 
     url: `${baseUrl}/en`, 
-    logo: `${baseUrl}/assets/almahylogo.jpeg`,
+    logo: `${baseUrl}/assets/almahylogo.webp`,
 
       image: [
-        `${baseUrl}/images/contact/reception.png`,
+        `${baseUrl}/images/contact/reception.webp`,
       ], 
       
 

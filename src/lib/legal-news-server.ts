@@ -1,6 +1,7 @@
 
 import { MongoServerError } from 'mongodb';
 import { cache } from 'react';
+import { unstable_cache, revalidateTag } from 'next/cache';
 import { randomUUID } from 'node:crypto';
 
 import { getMongoDb } from '@/lib/mongodb';
@@ -30,7 +31,7 @@ const collection = async () =>
 
 const published = { status: 'published' } as const;
 
-export async function listLegalNews({
+async function queryLegalNews({
   manage = false,
   limit,
   oldest = false,
@@ -60,6 +61,46 @@ export async function listLegalNews({
   return limit
     ? cursor.limit(limit).toArray()
     : cursor.toArray();
+}
+
+const LEGAL_NEWS_CACHE_TAG = 'legal-news-public';
+
+const getCachedPublicLegalNews = unstable_cache(
+  async (limit?: number, oldest = false) =>
+    queryLegalNews({
+      manage: false,
+      limit,
+      oldest,
+    }),
+  ['legal-news-public-v1'],
+  {
+    revalidate: 300,
+    tags: [LEGAL_NEWS_CACHE_TAG],
+  }
+);
+
+export async function listLegalNews({
+  manage = false,
+  limit,
+  oldest = false,
+}: {
+  manage?: boolean;
+  limit?: number;
+  oldest?: boolean;
+} = {}) {
+  if (manage) {
+    return queryLegalNews({
+      manage: true,
+      limit,
+      oldest,
+    });
+  }
+
+  return getCachedPublicLegalNews(limit, oldest);
+}
+
+function invalidateLegalNewsCache() {
+  revalidateTag(LEGAL_NEWS_CACHE_TAG, { expire: 0 });
 }
 
 export const getPublishedLegalNews = cache(
@@ -340,6 +381,7 @@ export async function saveLegalNews(
       }
     }
 
+    invalidateLegalNewsCache();
     return article;
   } catch (error) {
     if (
@@ -369,4 +411,6 @@ export async function deleteLegalNews(
       404
     );
   }
+
+  invalidateLegalNewsCache();
 }
