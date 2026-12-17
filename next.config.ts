@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  async headers() {
+    return [
+      {
+        source: '/sitemap.xsl',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/xsl; charset=utf-8',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
