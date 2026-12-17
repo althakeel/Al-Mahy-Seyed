@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
@@ -12,11 +12,16 @@ import { getLocaleDirection, isValidLocale } from "@/lib/utils";
 
 const gtmId = "GTM-M72VD7D9";
 
-const montserrat = Montserrat({
+const montserrat = localFont({
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
+  src: [
+    { path: "./fonts/montserrat-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/montserrat-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/montserrat-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/montserrat-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/montserrat-800.woff2", weight: "800", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
