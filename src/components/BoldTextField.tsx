@@ -352,6 +352,71 @@ const toEmbedUrl = (url: string): string | null => {
   return null;
 };
 
+/** Normalize public article markup without changing stored content. */
+const normalizeArticleHtml = (html: string): string => {
+  const fragment = DOMPurify.sanitize(html, {
+    ADD_TAGS: ['iframe'],
+    ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'scrolling', 'src', 'target', 'rel'],
+    RETURN_DOM_FRAGMENT: true,
+  });
+
+  fragment.querySelectorAll('h1').forEach((heading) => {
+    const replacement = heading.ownerDocument.createElement('h2');
+
+    Array.from(heading.attributes).forEach((attribute) => {
+      replacement.setAttribute(attribute.name, attribute.value);
+    });
+
+    while (heading.firstChild) {
+      replacement.appendChild(heading.firstChild);
+    }
+
+    heading.replaceWith(replacement);
+  });
+
+  fragment.querySelectorAll('a').forEach((anchor) => {
+    const href = anchor.getAttribute('href')?.trim() || '';
+
+    const hasText = Boolean(
+      anchor.textContent?.replace(/[\u200B-\u200D\uFEFF]/g, '').trim()
+    );
+
+    const hasMedia = Boolean(
+      anchor.querySelector('img, svg, video, picture')
+    );
+
+    if (!hasText && !hasMedia) {
+      anchor.replaceWith(...Array.from(anchor.childNodes));
+      return;
+    }
+
+    try {
+      const url = new URL(href, 'https://www.almahy.com');
+      const internal =
+        ['http:', 'https:'].includes(url.protocol) &&
+        ['almahy.com', 'www.almahy.com'].includes(url.hostname);
+
+      if (internal) {
+        const rel = (anchor.getAttribute('rel') || '')
+          .split(/\s+/)
+          .filter((token) => token && token.toLowerCase() !== 'nofollow');
+
+        if (rel.length) {
+          anchor.setAttribute('rel', rel.join(' '));
+        } else {
+          anchor.removeAttribute('rel');
+        }
+      }
+    } catch {
+      // Preserve sanitized links with unrecognized destinations.
+    }
+  });
+
+  const wrapper = fragment.ownerDocument.createElement('div');
+  wrapper.appendChild(fragment);
+  return sanitizeHtml(wrapper.innerHTML);
+};
+
 /** Renders HTML (from the new editor) or markdown (legacy posts). */
 export function FormattedText({
   text,
@@ -368,7 +433,7 @@ export function FormattedText({
     return (
       <div
         className={`blog-html-content ${compact ? 'blog-html-compact' : ''} ${className || ''}`}
-        dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }}
+        dangerouslySetInnerHTML={{ __html: normalizeArticleHtml(text) }}
       />
     );
   }
@@ -379,7 +444,7 @@ export function FormattedText({
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h1 className={`font-bold text-[#160A0A] ${compact ? 'mb-2 text-xl' : 'mb-4 text-3xl'}`}>{children}</h1>
+            <h2 className={`font-bold text-[#160A0A] ${compact ? 'mb-2 text-xl' : 'mb-4 text-3xl'}`}>{children}</h2>
           ),
           h2: ({ children }) => (
             <h2 className={`font-bold text-[#160A0A] ${compact ? 'mb-2 text-lg' : 'mb-3 text-2xl'}`}>{children}</h2>

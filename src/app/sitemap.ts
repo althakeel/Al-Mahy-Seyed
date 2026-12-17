@@ -1,5 +1,6 @@
 
 import type { MetadataRoute } from 'next';
+import { SHOW_PRICING } from '@/lib/feature-flags';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
 import {
   getSiteUrl,
@@ -135,13 +136,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pricing and service packages
 
-  entries.push(
-    ...createLocalizedEntries(
-      baseUrl,
-      '/pricing-table',
-      0.8,
-    ),
-  );
+  if (SHOW_PRICING) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        '/pricing-table',
+        0.8,
+      ),
+    );
+  }
 
   // ======================================
   // 3. BLOGS

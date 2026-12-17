@@ -453,19 +453,19 @@ export default async function CorporateServicesPage({
           title: 'مستجدات في قوانين تأسيس الشركات والامتثال المؤسسي في الإمارات',
           image: newsFallbackImages[0],
           date: '3 يوليو 2026',
-          url: 'https://u.ae/ar-ae/information-and-services/business',
+          url: 'https://u.ae/ar/information-and-services/business',
         },
         {
           title: 'تطورات تنظيمية تؤثر على التراخيص والتوسع التجاري للشركات',
           image: newsFallbackImages[1],
           date: '28 يونيو 2026',
-          url: 'https://u.ae/ar-ae/information-and-services/business',
+          url: 'https://u.ae/ar/information-and-services/business',
         },
         {
           title: 'آخر التحديثات حول الهجرة الاستثمارية وتأشيرات رواد الأعمال',
           image: newsFallbackImages[2],
           date: '21 يونيو 2026',
-          url: 'https://u.ae/ar-ae/information-and-services/visa-and-emirates-id',
+          url: 'https://u.ae/ar/information-and-services/visa-and-emirates-id',
         },
       ]
     : [
@@ -549,7 +549,7 @@ export default async function CorporateServicesPage({
         viewAllLabel={isArabic ? 'عرض جميع تحديثات الشركات' : 'View all corporate updates'}
         viewAllUrl={
           isArabic
-            ? 'https://u.ae/ar-ae/information-and-services/business'
+            ? 'https://u.ae/ar/information-and-services/business'
             : 'https://u.ae/en/information-and-services/business'
         }
         readMoreLabel={isArabic ? 'اقرأ المزيد' : 'Read more'}
