@@ -147,12 +147,11 @@ function StatCard({ number, label, icon, isArabic = false }: StatProps) {
     const inViewOnMount = el.getBoundingClientRect().top < window.innerHeight * 0.92;
     if (inViewOnMount) return;
 
-    // Below the fold: reset before the user scrolls here so they see the count-up, not a flash of 0 on load.
-    setCount(0);
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || hasAnimatedRef.current) return;
+        if (hasAnimatedRef.current) return;
+        setCount(0);
+        if (!entry.isIntersecting) return;
         hasAnimatedRef.current = true;
 
         const duration = 2000;
@@ -239,7 +238,7 @@ export default function Stats({ locale }: { locale: Locale }) {
     },
     ar: {
       badge: 'إنجازاتنا',
-      title: 'نعيش ونعمل عالمياً',
+      title: 'سجلّ إنجازاتنا',
       stats: [
         { number: '15+', label: 'سنوات من الخبرة', icon: 'landmark' },
         { number: '5000+', label: 'قضية فازت بها', icon: 'award' },
@@ -293,6 +292,9 @@ export default function Stats({ locale }: { locale: Locale }) {
             <span className="h-px w-10 bg-[#B38D42]" aria-hidden="true" />
           </div>
           <h2 className="mt-5 text-3xl font-bold text-[#160A0A] md:text-4xl">{pageContent.title}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-[#160A0A]/75">
+            {isArabic ? 'يعكس عملنا قيمنا. ونعتز بثقة عملائنا وبما نقدّمه لهم من خدمات.' : 'Our work reflects our values. We take pride in the trust our clients place in us and the work we do for them.'}
+          </p>
         </div>
 
         {/* Stats grid */}

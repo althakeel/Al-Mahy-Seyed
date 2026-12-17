@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -8,15 +9,15 @@ const GOLD = "#B38D42";
 interface AboutSectionCopy {
   aboutTestimonial: string;
   aboutUsLabel: string;
-  aboutHeadlineLine1: string;
-  aboutHeadlineLine2: string;
+  aboutHeadline: string;
+  discover: string;
   aboutYearsStat: string;
   aboutYearsLabel: string;
   aboutTrustedLine1: string;
   aboutTrustedLine2: string;
   aboutTrustedLine3: string;
   aboutTrustedLine4: string;
-  aboutDescription: string;
+  aboutDescription: string[];
 }
 
 interface AboutSectionWithVideoProps {
@@ -205,15 +206,17 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
               className="max-w-[480px] text-[clamp(28px,3.2vw,42px)] font-normal leading-[1.12] text-[#160A0A]"
               style={{ fontFamily: "Georgia, serif" }}
             >
-              <span className="block">{t.aboutHeadlineLine1}</span>
-              <span className="block">{t.aboutHeadlineLine2}</span>
+              {t.aboutHeadline}
             </h2>
 
             <div className={`my-6 h-px w-full max-w-[480px] bg-[#B38D42]/55 ${isRTL ? "mr-0 ml-auto" : ""}`} aria-hidden="true" />
 
-            <p className="max-w-[480px] text-[15px] leading-[1.85] text-[#160A0A]/80 md:text-[16px]">
-              {t.aboutDescription}
-            </p>
+            {t.aboutDescription.map(text => (
+              <p key={text} className="mb-4 max-w-[480px] text-[15px] leading-[1.85] text-[#160A0A]/80 md:text-[16px]">{text}</p>
+            ))}
+            <Link href={isRTL ? "/ar/about" : "/en/about"} className="inline-flex rounded-md bg-[#B38D42] px-6 py-4 text-sm font-semibold text-white hover:bg-[#9A7635]">
+              {t.discover}
+            </Link>
           </div>
         </div>
       </div>

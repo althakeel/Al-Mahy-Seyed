@@ -1,4 +1,7 @@
-"use client";
+import { homepageContent } from "@/lib/homepage-content";
+import { FeatureIcon } from "./ServiceShowcaseBlock";
+import WhyChooseAlmahy from "./WhyChooseAlmahy";
+import HomeBlogs from "./HomeBlogs";
 
 import Link from "next/link";
 import { translations, Locale } from "@/lib/translations";
@@ -32,9 +35,8 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
   const t = translations[lang];
 
   const heroSlides = getHeroSlides(lang);
-  const currentSlide = heroSlides[0];
-  const headlineLines = currentSlide.headline;
-
+  const copy = homepageContent[lang];
+  const [profession, location] = copy.headline.split(" in ");
   const yearsCount = "15+";
 
   const heroOverlayGradient = isRTL
@@ -60,62 +62,57 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
               <div className={`mb-5 flex items-center gap-3 ${isRTL ? "flex-row-reverse justify-end" : ""}`}>
                 <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">
-                  {isRTL ? "دَع المحكمة لنا" : "Leave Court To Us"}
+                  {copy.tagline}
                 </p>
               </div>
 
               <h1
-                className="max-w-[620px] font-semibold leading-[1.08] text-white"
+                className="max-w-[740px] text-[clamp(30px,3.6vw,48px)] font-semibold leading-[1.08] text-white lg:text-[48px]"
                 style={{
                   fontFamily: "Georgia, serif",
-                  fontSize: "clamp(30px, 3.6vw, 54px)",
                 }}
               >
-                {headlineLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-                {currentSlide.headlineLine3Prefix || currentSlide.headlineLine3Gold ? (
-                  <span className="block">
-                    {currentSlide.headlineLine3Prefix ? <span>{currentSlide.headlineLine3Prefix}</span> : null}
-                    {currentSlide.headlineLine3Gold ? (
-                      <span className="text-[#B38D42]">{currentSlide.headlineLine3Gold}</span>
-                    ) : null}
-                  </span>
-                ) : null}
+                {isRTL || !location ? copy.headline : (
+                  <>{profession}{" "}<span className="xl:block">in {location}</span></>
+                )}
               </h1>
 
               <div className={`mt-5 h-px max-w-[620px] bg-[rgba(179,141,66,0.35)] ${isRTL ? "mr-0 ml-auto" : ""}`} aria-hidden="true" />
 
               <p className="mt-5 max-w-[580px] text-[15px] leading-[1.65] text-[rgba(255,255,255,0.78)] md:text-[16px]">
-                {isRTL
-                  ? "استشارات قانونية وخدمات شركات وتوثيق وحلول متكاملة للأفراد والشركات في جميع أنحاء الإمارات."
-                  : "Trusted legal consultation, corporate services, notary support, and practical solutions for individuals and businesses across the UAE."}
+                {copy.intro}
               </p>
 
-              <div className={`mt-8 flex flex-wrap gap-3.5 max-sm:flex-col max-sm:items-stretch ${isRTL ? "justify-end max-sm:items-stretch" : "justify-start"}`}>
+              <div className="mt-8 flex flex-wrap justify-start gap-3.5 max-sm:flex-col max-sm:items-stretch">
                 <Link
-                  href={`/${lang}/services`}
+                  href={`/${lang}/contact`}
                   translate="no"
                   className="notranslate hero-btn-glow-solid inline-flex h-[52px] max-sm:w-full max-sm:justify-center items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
                 >
                   <span translate="no" className="notranslate">
-                    {isRTL ? "اعرف المزيد" : "Learn More"}
+                    {copy.book}
                   </span>
                   <ArrowIcon className={`h-3.5 w-3.5 ${isRTL ? "rotate-180" : ""}`} />
                 </Link>
-                <Link
-                  href={`/${lang}/contact`}
+                <a
+                  href="#services"
                   translate="no"
                   className="notranslate hero-btn-glow-outline inline-flex h-[52px] max-sm:w-full max-sm:justify-center items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
                 >
                   <span translate="no" className="notranslate">
-                    {isRTL ? "تواصل معنا" : "Contact Us"}
+                    {copy.explore}
                   </span>
                   <ArrowIcon className={`h-4 w-4 text-[#B38D42] ${isRTL ? "rotate-180" : ""}`} />
-                </Link>
+                </a>
               </div>
+              <ul className="mt-6 flex flex-wrap gap-4 text-sm text-white">
+                {copy.trust.map(label => (
+                  <li key={label} className="flex items-center gap-2">
+                    <span aria-hidden className="text-[#B38D42]"><FeatureIcon type="shield" /></span>
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Right glass panel */}
@@ -152,21 +149,19 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
         </div>
       </section>
 
-      <ClientLogosMarquee locale={lang} />
-
       <AboutSectionWithVideo
         t={{
           aboutTestimonial: t.aboutTestimonial,
           aboutUsLabel: t.aboutUsLabel,
-          aboutHeadlineLine1: t.aboutHeadlineLine1,
-          aboutHeadlineLine2: t.aboutHeadlineLine2,
+          aboutHeadline: copy.about,
           aboutYearsStat: t.aboutYearsStat,
           aboutYearsLabel: t.aboutYearsLabel,
           aboutTrustedLine1: t.aboutTrustedLine1,
           aboutTrustedLine2: t.aboutTrustedLine2,
           aboutTrustedLine3: t.aboutTrustedLine3,
           aboutTrustedLine4: t.aboutTrustedLine4,
-          aboutDescription: t.aboutDescription,
+          aboutDescription: copy.paragraphs,
+          discover: copy.discover,
         }}
         isRTL={isRTL}
       />
@@ -174,9 +169,12 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
       <ServicesSection locale={lang} />
 
       <Stats locale={lang} />
+      <WhyChooseAlmahy locale={lang} />
+      <ClientLogosMarquee locale={lang} />
 
       <GoogleReviews locale={lang} />
 
+      <HomeBlogs locale={lang} />
       {latestNews}
 
       <FAQ locale={lang} />

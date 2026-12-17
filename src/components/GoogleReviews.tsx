@@ -116,9 +116,9 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
 
   const content = {
     en: {
-      title: 'What Our Clients Say',
+      title: 'What Our Clients Say About Almahy',
       subtitle:
-        'Trusted by individuals and businesses across the UAE for professional legal and corporate services.',
+        'Trusted by individuals and businesses across the UAE for their legal consultations, corporate requirements and professional advisory needs.',
       ratingOnGoogle: 'on Google',
       reviewsLabel: 'reviews',
       footerTagline: 'People • Trust • Results',
@@ -126,8 +126,8 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
       verifiedReviewsPrefix: 'Verified reviews from',
     },
     ar: {
-      title: 'ماذا يقول عملاؤنا',
-      subtitle: 'موثوقون من الأفراد والشركات في جميع أنحاء الإمارات للخدمات القانونية والمؤسسية المهنية.',
+      title: 'ماذا يقول عملاؤنا عن الماحي',
+      subtitle: 'يثق بنا الأفراد والشركات في جميع أنحاء الإمارات لتلبية احتياجاتهم من الاستشارات القانونية وخدمات الشركات والاستشارات المهنية.',
       ratingOnGoogle: 'على Google',
       reviewsLabel: 'تقييم',
       footerTagline: 'الناس • الثقة • النتائج',
@@ -184,6 +184,9 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
           <div className="mx-auto mt-4 h-px w-16 bg-[#B38D42]/55" aria-hidden="true" />
 
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#160A0A]/65 md:text-base">
+            {locale === 'ar' ? 'اقرأ ما يقوله عملاؤنا عن تجربتهم مع فريقنا والثقة التي منحوها لنا.' : 'Read what our clients say about their trustable experience with our team.'}
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-base text-[#160A0A]/75">
             {pageContent.subtitle}
           </p>
 

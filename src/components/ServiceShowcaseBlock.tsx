@@ -1,11 +1,9 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Locale } from '@/lib/translations';
 import { ServiceFeature, ServiceShowcaseItem, splitServiceTitle } from '@/lib/services-showcase';
 
-function FeatureIcon({ type }: { type: ServiceFeature['icon'] }) {
+export function FeatureIcon({ type }: { type: ServiceFeature['icon'] }) {
   const className = 'h-5 w-5';
 
   switch (type) {
@@ -72,6 +70,7 @@ interface ServiceShowcaseBlockProps {
   item: ServiceShowcaseItem;
   index: number;
   locale: Locale;
+  cta?: string;
   reversed?: boolean;
 }
 
@@ -79,9 +78,11 @@ export default function ServiceShowcaseBlock({
   item,
   index,
   locale,
+  cta,
   reversed = false,
 }: ServiceShowcaseBlockProps) {
   const isArabic = locale === 'ar';
+  const Heading = cta ? "h3" : "h2";
   const sectionNumber = String(index + 1).padStart(2, '0');
   const { primary, accent } = splitServiceTitle(item.title);
   const imageOnRight = reversed !== isArabic;
@@ -156,7 +157,7 @@ export default function ServiceShowcaseBlock({
               <span className="h-px w-12 bg-[#B38D42]" aria-hidden />
             </div>
 
-            <h2
+            <Heading
               className={`mt-5 text-3xl font-bold uppercase leading-tight tracking-[0.03em] md:text-[2.35rem] ${
                 isArabic ? 'text-right' : ''
               }`}
@@ -169,7 +170,7 @@ export default function ServiceShowcaseBlock({
               ) : (
                 <span className="text-[#160A0A]">{item.title}</span>
               )}
-            </h2>
+            </Heading>
 
             <p
               className={`mt-5 max-w-xl text-base leading-8 text-[#160A0A]/75 ${
@@ -203,7 +204,7 @@ export default function ServiceShowcaseBlock({
                   </div>
                 ))}
 
-                <Link
+                {!cta && <Link
                   href={`/${locale}/${item.slug}`}
                   className={`hero-btn-glow-solid sm:hidden inline-flex h-[48px] w-full cursor-pointer items-center justify-center gap-1.5 self-center rounded-md bg-[#B38D42] px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42] ${
                     isArabic ? 'flex-row-reverse' : ''
@@ -219,16 +220,16 @@ export default function ServiceShowcaseBlock({
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
-                </Link>
+                </Link>}
               </div>
 
               <Link
                 href={`/${locale}/${item.slug}`}
-                className={`hero-btn-glow-solid mt-8 hidden h-[52px] cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42] sm:inline-flex ${
+                className={`hero-btn-glow-solid mt-8 ${cta ? "inline-flex min-h-[52px] max-w-full py-3" : "hidden h-[52px]"} cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42] sm:inline-flex ${
                   isArabic ? 'flex-row-reverse' : ''
                 }`}
               >
-                {isArabic ? 'اعرف المزيد' : 'Learn More'}
+                {cta ?? (isArabic ? 'اعرف المزيد' : 'Learn More')}
                 <svg
                   className={`h-3.5 w-3.5 ${isArabic ? 'rotate-180' : ''}`}
                   fill="none"

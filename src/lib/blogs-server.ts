@@ -196,6 +196,27 @@ export const listBlogSummariesFromMongo = async (): Promise<BlogPost[]> => {
   return normalized;
 };
 
+export const getDevelopmentFallbackUrl = () => {
+  if (process.env.NODE_ENV !== 'development') return null;
+  return process.env.BLOGS_FALLBACK_API_URL?.trim() || null;
+};
+
+export const loadDevelopmentFallbackBlogs = async (): Promise<BlogPost[] | null> => {
+  const fallbackUrl = getDevelopmentFallbackUrl();
+  if (!fallbackUrl) return null;
+
+  try {
+    const response = await fetch(fallbackUrl, { cache: 'no-store' });
+    const result = (await response.json()) as { success?: boolean; blogs?: BlogPost[] };
+    return response.ok && result.success && Array.isArray(result.blogs)
+      ? result.blogs.map(normalizeBlogPost).filter((blog) => isPublicBlogSlug(blog.slug))
+      : null;
+  } catch (error) {
+    console.error('Development blogs fallback failed:', error);
+    return null;
+  }
+};
+
 export const listRecentBlogSummariesFromMongo = async (
   excludeSlug?: string,
   limit = 4,

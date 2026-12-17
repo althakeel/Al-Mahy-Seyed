@@ -4,8 +4,8 @@ import BlogArticleSidebar from '@/components/blogs/BlogArticleSidebar';
 import NewsArticle, { newsBanner } from '@/components/legal-news/NewsArticle';
 import JsonLd from '@/components/structured-data/JsonLd';
 import { getBlogLocalizedField } from '@/lib/blogs';
-import { newsTitle } from '@/lib/legal-news-data';
-import { getPublishedLegalNews, listLegalNews } from '@/lib/legal-news-server';
+import { newsTitle, newsUnavailableMessage } from '@/lib/legal-news-data';
+import { getPublishedLegalNews, listLegalNews, newsUnavailable } from '@/lib/legal-news-server';
 import { buildAlternates, getSiteUrl } from '@/lib/site-metadata';
 import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/structured-data-builders';
 import type { Metadata } from 'next';
@@ -17,7 +17,8 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const lang = locale === 'ar' ? 'ar' : 'en';
-  const news = await getPublishedLegalNews(slug);
+  const news = await getPublishedLegalNews(slug).catch(newsUnavailable);
+  if (news === undefined) return { title: newsTitle(lang) };
   if (!news) return { robots: { index: false, follow: false } };
   const title = getBlogLocalizedField(news, 'title', lang);
   const description = getBlogLocalizedField(news, 'shortDescription', lang).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
@@ -43,9 +44,16 @@ export default async function LegalNewsArticle({ params }: Props) {
   const { locale, slug } = await params;
   const lang = locale === 'ar' ? 'ar' : 'en';
   const isRTL = lang === 'ar';
-  const news = await getPublishedLegalNews(slug);
-  if (!news) notFound();
-  const recent = (await listLegalNews({ limit: 5 })).filter((item) => item.slug !== slug).slice(0, 4);
+  const news = await getPublishedLegalNews(slug).catch(newsUnavailable);
+  if (news === null) notFound();
+  if (news === undefined) return (
+    <main className="mx-auto max-w-[1250px] px-6 py-32" dir={isRTL ? 'rtl' : 'ltr'}>
+      <h1 className="mb-4 text-3xl font-bold">{newsTitle(lang)}</h1>
+      <p role="status">{newsUnavailableMessage(lang)}</p>
+    </main>
+  );
+  const summaries = await listLegalNews({ limit: 5 }).catch(newsUnavailable);
+  const recent = (summaries ?? []).filter((item) => item.slug !== slug).slice(0, 4);
   const title = getBlogLocalizedField(news, 'title', lang);
   const description = getBlogLocalizedField(news, 'shortDescription', lang).replace(/<[^>]*>/g, ' ').trim().slice(0, 155);
   const indexPath = `/${lang}/legal-news`;

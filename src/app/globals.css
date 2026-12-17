@@ -992,3 +992,9 @@ body::-webkit-scrollbar-thumb {
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#services:target) {
+    scroll-behavior: smooth;
+  }
+}

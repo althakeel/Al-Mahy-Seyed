@@ -3,7 +3,7 @@ import { FormattedText } from '@/components/BoldTextField';
 import { BlogPost, getBlogLocalizedField, getBlogLocalizedImage } from '@/lib/blogs';
 import { Locale } from '@/lib/translations';
 
-function ArrowIcon({ className = 'h-3.5 w-3.5', isRTL = false }: { className?: string; isRTL?: boolean }) {
+export function ArrowIcon({ className = 'h-3.5 w-3.5', isRTL = false }: { className?: string; isRTL?: boolean }) {
   return (
     <svg
       className={`${className} ${isRTL ? 'rotate-180' : ''}`}
@@ -38,7 +38,7 @@ export default function BlogArticleCard({
   section = 'blogs',
   categoryLabel,
 }: BlogArticleCardProps) {
-  const cardImage = getBlogLocalizedImage(blog, lang) || (section === 'legal-news' ? '/assets/banner/blogs-hero.jpg' : '');
+  const cardImage = getBlogLocalizedImage(blog, lang) || (section === 'legal-news' ? '/assets/banner/blogs-hero.webp' : '');
   const cardTitle = getBlogLocalizedField(blog, 'title', lang);
   const cardShortDescription = getBlogLocalizedField(blog, 'shortDescription', lang);
   const href = `/${locale}/${section}/${blog.slug}`;

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import type { LegalNews } from '@/lib/legal-news-data';
+import { newsUnavailableMessage, type LegalNews } from '@/lib/legal-news-data';
 import type { Locale } from '@/lib/translations';
 
 // News is fetched after mount. Keep the card's rich-text editor and jsdom out of homepage SSR.
@@ -11,17 +11,23 @@ const NewsCard = dynamic(() => import('@/components/legal-news/NewsCard'), { ssr
 
 export default function LatestLegalNews({ locale }: { locale: Locale }) {
   const [news, setNews] = useState<LegalNews[]>([]);
+  const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       const response = await fetch('/api/legal-news?latest=1', { signal: controller.signal });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('News unavailable');
       const result = await response.json();
       if (!controller.signal.aborted && Array.isArray(result.data)) setNews(result.data);
     }
-    void load().catch(() => {});
+    void load().catch(() => {
+      if (!controller.signal.aborted) setUnavailable(true);
+    });
     return () => controller.abort();
   }, []);
+  if (unavailable) return (
+    <p role="status" className="bg-[#F1EFF0] px-4 py-6 text-center">{newsUnavailableMessage(locale)}</p>
+  );
   if (!news.length) return null;
   const ar = locale === 'ar';
   return (

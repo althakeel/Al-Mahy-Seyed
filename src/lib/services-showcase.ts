@@ -15,10 +15,10 @@ export type ServiceShowcaseItem = {
 };
 
 const serviceImages: Record<string, string> = {
-  'legal-services': '/assets/services/legal-services-team.jpg',
+  'legal-services': '/assets/services/legal-services-team.webp',
   'corporate-services': '/assets/services/corporate-team.webp',
   'notary-public-services': '/assets/services/notory.webp',
-  'accounting-services': '/assets/services/accounting.jpg',
+  'accounting-services': '/assets/services/from-jpg/accounting.webp',
   'second-passport': '/assets/services/passport.webp',
   'expert-reports': '/assets/services/reports.webp',
 };

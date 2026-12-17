@@ -4,33 +4,13 @@ import {
   listBlogSummariesFromMongo,
   listBlogsFromMongo,
   isPublicBlogSlug,
-  normalizeBlogPost,
+  getDevelopmentFallbackUrl,
+  loadDevelopmentFallbackBlogs,
   saveBlogToMongo,
 } from '@/lib/blogs-server';
 
 const PUBLIC_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
-};
-
-const getDevelopmentFallbackUrl = () => {
-  if (process.env.NODE_ENV !== 'development') return null;
-  return process.env.BLOGS_FALLBACK_API_URL?.trim() || null;
-};
-
-const loadDevelopmentFallbackBlogs = async (): Promise<BlogPost[] | null> => {
-  const fallbackUrl = getDevelopmentFallbackUrl();
-  if (!fallbackUrl) return null;
-
-  try {
-    const response = await fetch(fallbackUrl, { cache: 'no-store' });
-    const result = (await response.json()) as { success?: boolean; blogs?: BlogPost[] };
-    return response.ok && result.success && Array.isArray(result.blogs)
-      ? result.blogs.map(normalizeBlogPost).filter((blog) => isPublicBlogSlug(blog.slug))
-      : null;
-  } catch (error) {
-    console.error('Development blogs fallback failed:', error);
-    return null;
-  }
 };
 
 const saveBlogViaDevelopmentFallback = async (

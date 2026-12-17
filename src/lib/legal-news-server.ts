@@ -96,7 +96,34 @@ export async function listLegalNews({
     });
   }
 
-  return getCachedPublicLegalNews(limit, oldest);
+  return publicRead(
+    () => getCachedPublicLegalNews(limit, oldest),
+    fallback => fallback.publicNewsList(limit, oldest)
+  );
+}
+
+async function publicRead<T>(
+  query: () => Promise<T>,
+  recover: (fallback: typeof import('./legal-news-public-fallback')) => Promise<T>
+): Promise<T> {
+  try {
+    return await query();
+  } catch {
+    if (process.env.NODE_ENV === 'development') {
+      try {
+        return await recover(await import('./legal-news-public-fallback'));
+      } catch {
+        console.warn('Public Legal News fallback unavailable.');
+      }
+    }
+    throw new NewsError('Legal News is temporarily unavailable.', 503);
+  }
+}
+
+// Only null means a confirmed missing article. Undefined means a temporary outage.
+export function newsUnavailable(error: unknown): undefined {
+  if (error instanceof NewsError && error.status === 503) return undefined;
+  throw error;
 }
 
 function invalidateLegalNewsCache() {
@@ -104,10 +131,12 @@ function invalidateLegalNewsCache() {
 }
 
 export const getPublishedLegalNews = cache(
-  async (slug: string) =>
-    (await collection()).findOne(
-      { ...published, slug },
-      { projection: { _id: 0 } }
+  async (slug: string) => publicRead<LegalNews | null>(
+      async () => (await collection()).findOne(
+        { ...published, slug },
+        { projection: { _id: 0 } }
+      ),
+      fallback => fallback.publicNewsArticle(slug)
     )
 );
 
