@@ -21,16 +21,6 @@ export async function GET() {
       `    <loc>${escapeXml(entry.url)}</loc>`,
     ];
 
-    const languages = entry.alternates?.languages ?? {};
-
-    for (const [language, href] of Object.entries(languages)) {
-      if (!href) continue;
-
-      lines.push(
-        `    <xhtml:link rel="alternate" hreflang="${escapeXml(language)}" href="${escapeXml(href)}" />`
-      );
-    }
-
     if (entry.lastModified) {
       const date = new Date(entry.lastModified);
 
@@ -43,13 +33,13 @@ export async function GET() {
 
     if (entry.changeFrequency) {
       lines.push(
-        `    <changefreq>${escapeXml(entry.changeFrequency)}</changefreq>`
+        `    <changefreq>${entry.changeFrequency}</changefreq>`
       );
     }
 
     if (entry.priority !== undefined) {
       lines.push(
-        `    <priority>${entry.priority.toFixed(1)}</priority>`
+        `    <priority>${entry.priority}</priority>`
       );
     }
 
@@ -60,8 +50,7 @@ export async function GET() {
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urls,
     '</urlset>',
   ].join('\n');
@@ -69,7 +58,6 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'X-Content-Type-Options': 'nosniff',
     },
   });
 }
