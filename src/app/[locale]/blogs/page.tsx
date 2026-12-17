@@ -1,52 +1,45 @@
-"use client";
+export const dynamic = 'force-dynamic';
 
 import BlogsArticleGrid from '@/components/blogs/BlogsArticleGrid';
 import BlogsExploreCard from '@/components/blogs/BlogsExploreCard';
 import BlogsHero from '@/components/blogs/BlogsHero';
-import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'next/navigation';
+
+
 import { Locale } from '@/lib/translations';
 import {
-  BlogPost,
-  loadBlogsFromServer,
-  loadBlogsPageBannerConfigFromServer,
-} from '@/lib/blogs';
+  listBlogSummariesFromMongo,
+  loadBlogsPageBannerConfigFromMongo,
+} from '@/lib/blogs-server';
 
 /** Static hero image — same on first paint and after data load (no API swap flash). */
 const BLOGS_HERO_BANNER = '/assets/banner/blogs-hero.jpg';
 
-export default function BlogsPage() {
-  const params = useParams();
-  const locale = (params?.locale as string) || 'en';
+export default async function BlogsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const lang: Locale = locale === 'ar' ? 'ar' : 'en';
   const isRTL = lang === 'ar';
-  const [blogs, setBlogs] = useState<BlogPost[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [bannerCardTitle, setBannerCardTitle] = useState('');
-  const [bannerCardSub, setBannerCardSub] = useState('');
 
-  useEffect(() => {
-    const loadServerData = async () => {
-      setIsLoading(true);
-      try {
-        const [serverBlogs, bannerConfig] = await Promise.all([
-          loadBlogsFromServer(),
-          loadBlogsPageBannerConfigFromServer(),
-        ]);
+  const [blogs, bannerConfig] = await Promise.all([
+    listBlogSummariesFromMongo(),
+    loadBlogsPageBannerConfigFromMongo().catch(() => ({
+      bannerUrl: '',
+      card: { titleEn: '', titleAr: '', subEn: '', subAr: '' },
+    })),
+  ]);
 
-        setBlogs(serverBlogs);
-        setBannerCardTitle(lang === 'ar' ? bannerConfig.card.titleAr : bannerConfig.card.titleEn);
-        setBannerCardSub(lang === 'ar' ? bannerConfig.card.subAr : bannerConfig.card.subEn);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const isLoading = false;
+  const bannerCardTitle = lang === 'ar'
+    ? bannerConfig.card.titleAr
+    : bannerConfig.card.titleEn;
+  const bannerCardSub = lang === 'ar'
+    ? bannerConfig.card.subAr
+    : bannerConfig.card.subEn;
 
-    void loadServerData();
-  }, [lang]);
-
-  const tx = useMemo(
-    () => ({
+  const tx = {
       label: lang === 'ar' ? 'رؤى قانونية' : 'Legal Insights',
       exploreTitle: lang === 'ar' ? 'استكشف المقالات' : 'Explore Articles',
       exploreSub:
@@ -62,16 +55,10 @@ export default function BlogsPage() {
           ? 'مقالات قانونية حديثة من فريقنا.'
           : 'Stay informed with expert legal articles, UAE regulatory updates, court decisions, and practical guidance for individuals, businesses, and investors.',
       viewAll: lang === 'ar' ? 'عرض الكل' : 'View All',
-    }),
-    [lang],
-  );
+  };
 
-  const orderedBlogs = useMemo(
-    () =>
-      [...blogs].sort((first, second) =>
-        second.date.localeCompare(first.date) || second.createdAt - first.createdAt
-      ),
-    [blogs],
+  const orderedBlogs = [...blogs].sort((first, second) =>
+    second.date.localeCompare(first.date) || second.createdAt - first.createdAt
   );
 
   return (

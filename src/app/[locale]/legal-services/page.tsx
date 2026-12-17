@@ -94,17 +94,17 @@ export default async function LegalServicesPage({
         {
           title: 'تحديثات قانونية في الإمارات حول التحكيم التجاري وتسوية المنازعات',
           image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=700&fit=crop',
-          url: 'https://u.ae/ar-ae/information-and-services/justice-safety-and-the-law',
+          url: 'https://u.ae/ar/information-and-services/justice-safety-and-the-law',
         },
         {
           title: 'أحدث المستجدات التنظيمية في الحوكمة والامتثال للشركات',
           image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=700&fit=crop',
-          url: 'https://u.ae/ar-ae/information-and-services/business',
+          url: 'https://u.ae/ar/information-and-services/business',
         },
         {
           title: 'تطورات في قضايا العمل والأسرة والعقود المدنية في دولة الإمارات',
           image: 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&h=700&fit=crop',
-          url: 'https://u.ae/ar-ae/information-and-services/justice-safety-and-the-law',
+          url: 'https://u.ae/ar/information-and-services/justice-safety-and-the-law',
         },
       ]
     : [
