@@ -213,6 +213,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     { href: `/${lang}/services`, label: t.ourServices },
     { href: `/${lang}/blogs`, label: t.blogs },
     { href: `/${lang}/legal-news`, label: isRTL ? 'الأخبار القانونية' : 'Legal News' },
+    { href: `/${lang}/court-fees-calculator`, label: isRTL ? 'حاسبة رسوم المحاكم' : 'Court Fee Calculator' },
     { href: `/${lang}/contact`, label: t.contactUs },
   ];
 

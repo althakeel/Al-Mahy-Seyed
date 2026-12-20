@@ -1256,6 +1256,12 @@ export default function Dashboard() {
           >
             {newsLabel}
           </button>
+          <Link
+            href={`/${locale}/dashboard/fee-calculator`}
+            className="block w-full rounded-xl px-4 py-3 font-semibold text-left text-white/80 transition-colors hover:bg-white/10"
+          >
+            {locale === 'ar' ? 'حاسبة أتعاب المكتب' : 'Office Fee Calculator'}
+          </Link>
           {accessRole === 'admin' ? (
             <button
               type="button"
@@ -1325,6 +1331,12 @@ export default function Dashboard() {
           >
             {newsLabel}
           </button>
+          <Link
+            href={`/${locale}/dashboard/fee-calculator`}
+            className="rounded-xl bg-white px-4 py-2.5 font-semibold text-[#0E1A2B] transition-colors"
+          >
+            {locale === 'ar' ? 'حاسبة الأتعاب' : 'Fee Calculator'}
+          </Link>
           {accessRole === 'admin' ? (
             <button
               type="button"
