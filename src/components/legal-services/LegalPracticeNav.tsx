@@ -37,7 +37,7 @@ export default function LegalPracticeNav({ areas, isArabic }: LegalPracticeNavPr
   }, [areas]);
 
   return (
-    <section className="sticky top-0 z-30 border-b border-[#B38D42]/15 bg-[#F1EFF0]/95 backdrop-blur-md">
+    <section className="sticky top-0 z-30 border-b border-[#B38D42]/15 bg-[#F7F4EE]/95 backdrop-blur-md">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div
           className={`flex gap-2 overflow-x-auto py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
@@ -54,7 +54,7 @@ export default function LegalPracticeNav({ areas, isArabic }: LegalPracticeNavPr
                 className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 ${
                   isActive
                     ? 'border-[#B38D42] bg-[#B38D42] text-white shadow-[0_4px_14px_rgba(179,141,66,0.35)]'
-                    : 'border-transparent bg-white/70 text-[#160A0A]/65 hover:border-[#B38D42]/35 hover:bg-white hover:text-[#B38D42]'
+                    : 'border-transparent bg-white/70 text-[#0E1A2B]/65 hover:border-[#B38D42]/35 hover:bg-white hover:text-[#B38D42]'
                 }`}
               >
                 {area.title}

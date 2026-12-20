@@ -37,7 +37,7 @@ export default function AccountingServicesHero({
   contactLabel,
 }: AccountingServicesHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
+    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#0A1422] pt-24 text-white md:pt-28">
       <div className="absolute inset-0">
         <Image
           src={photo?.src ?? ACCOUNTING_HERO_BG}
@@ -48,10 +48,10 @@ export default function AccountingServicesHero({
           sizes="(max-width: 1920px) 100vw, 1920px"
         />
         <div
-          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/92 via-[#100B0B]/72 to-[#100B0B]/20`}
+          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/92 via-[#0A1422]/72 to-[#0A1422]/20`}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100B0B]/70 via-transparent to-[#100B0B]/25" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1422]/70 via-transparent to-[#0A1422]/25" aria-hidden="true" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-10 md:px-8 md:pb-12">
@@ -63,7 +63,7 @@ export default function AccountingServicesHero({
 
           <h1
             className="text-3xl font-bold leading-[1.08] text-white md:text-4xl lg:text-[2.85rem]"
-            style={{ fontFamily: 'Georgia, serif', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+            style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
           >
             {title}
           </h1>

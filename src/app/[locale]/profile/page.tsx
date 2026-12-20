@@ -200,7 +200,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(222,59,52,0.18),_transparent_32%),linear-gradient(180deg,#0b1220_0%,#111827_55%,#0f172a_100%)] px-4 py-10 md:py-16">
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(179,141,66,0.18),_transparent_32%),linear-gradient(180deg,#0b1220_0%,#111827_55%,#0f172a_100%)] px-4 py-10 md:py-16">
       <div className="mx-auto w-full max-w-3xl rounded-[2rem] border border-white/10 bg-white/[0.05] p-6 shadow-[0_28px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl md:p-10" dir={isArabic ? 'rtl' : 'ltr'}>
         <div className="mb-8 flex flex-col gap-3 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -209,7 +209,7 @@ export default function ProfilePage() {
           </div>
           <Link
             href={`/${locale}/dashboard`}
-            className="inline-flex w-fit items-center justify-center rounded-full border border-[#DE3B34]/40 bg-[#DE3B34]/10 px-5 py-2.5 text-sm font-semibold text-[#FFD7D4] transition-colors hover:bg-[#DE3B34]/20"
+            className="inline-flex w-fit items-center justify-center rounded-full border border-[#B38D42]/40 bg-[#B38D42]/10 px-5 py-2.5 text-sm font-semibold text-[#FFD7D4] transition-colors hover:bg-[#B38D42]/20"
           >
             {t.backToDashboard}
           </Link>
@@ -236,7 +236,7 @@ export default function ProfilePage() {
                   value={displayName}
                   onChange={(event) => setDisplayName(event.target.value)}
                   placeholder={isArabic ? 'اسم العرض' : 'Display name'}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#B38D42]"
                 />
               </div>
 
@@ -244,7 +244,7 @@ export default function ProfilePage() {
                 type="button"
                 disabled={loading}
                 onClick={() => void saveDisplayName()}
-                className="inline-flex rounded-xl bg-[#DE3B34] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#9B0F09] disabled:opacity-60"
+                className="inline-flex rounded-xl bg-[#B38D42] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#7A5C28] disabled:opacity-60"
               >
                 {t.saveProfile}
               </button>
@@ -260,7 +260,7 @@ export default function ProfilePage() {
                   type="password"
                   value={currentPassword}
                   onChange={(event) => setCurrentPassword(event.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#B38D42]"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function ProfilePage() {
                   type="password"
                   value={newPassword}
                   onChange={(event) => setNewPassword(event.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#B38D42]"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function ProfilePage() {
                   type="password"
                   value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-white/15 bg-slate-900/80 px-4 py-3 text-slate-100 outline-none transition-colors focus:border-[#B38D42]"
                 />
               </div>
 

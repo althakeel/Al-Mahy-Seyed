@@ -143,7 +143,7 @@ export default function SearchResultsClient({
     t.type[type as keyof typeof t.type] ?? type;
 
   return (
-    <main className="min-h-screen bg-[#100B0B]" dir={isRTL ? 'rtl' : 'ltr'}>
+    <main className="min-h-screen bg-[#0A1422]" dir={isRTL ? 'rtl' : 'ltr'}>
       <section className="border-b border-[#B38D42]/15 pt-28 pb-8 md:pt-32 md:pb-10">
         <div className="mx-auto max-w-[1250px] px-4 md:px-8">
           <div className={`mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -151,7 +151,7 @@ export default function SearchResultsClient({
               <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">{t.eyebrow}</p>
             </div>
-            <h1 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: 'Georgia, serif' }}>
+            <h1 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: 'var(--font-heading)' }}>
               {t.title}
             </h1>
           </div>
@@ -170,7 +170,7 @@ export default function SearchResultsClient({
                     key={term}
                     type="button"
                     onClick={() => handlePopularClick(term)}
-                    className="cursor-pointer rounded-full border border-[#B38D42]/25 bg-[#160A0A] px-4 py-2 text-sm text-white/85 transition hover:border-[#B38D42]/45 hover:bg-[#B38D42]/10"
+                    className="cursor-pointer rounded-full border border-[#B38D42]/25 bg-[#0E1A2B] px-4 py-2 text-sm text-white/85 transition hover:border-[#B38D42]/45 hover:bg-[#B38D42]/10"
                   >
                     {term}
                   </button>

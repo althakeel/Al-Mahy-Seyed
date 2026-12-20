@@ -21,7 +21,7 @@ export default function ServiceFaqSection({
             {isArabic ? 'الأسئلة الشائعة' : 'FAQ'}
           </p>
 
-          <h2 className="mt-3 text-3xl font-bold text-[#160A0A] md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold text-[#0E1A2B] md:text-4xl">
             {isArabic
               ? 'الأسئلة المتكررة'
               : 'Frequently Asked Questions'}
@@ -38,7 +38,7 @@ export default function ServiceFaqSection({
               className="group overflow-hidden rounded-[14px] border border-[#B38D42]/20 bg-white open:border-[#B38D42]/50"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                <span className="font-semibold text-[#160A0A]">
+                <span className="font-semibold text-[#0E1A2B]">
                   {item.question}
                 </span>
 
@@ -51,7 +51,7 @@ export default function ServiceFaqSection({
               </summary>
 
               <div className="border-t border-[#B38D42]/15 px-5 py-4">
-                <p className="text-[15px] leading-8 text-[#160A0A]/75">
+                <p className="text-[15px] leading-8 text-[#0E1A2B]/75">
                   {item.answer}
                 </p>
               </div>

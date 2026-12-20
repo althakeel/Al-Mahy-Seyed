@@ -19,14 +19,14 @@ export default function LegalFeaturedPractice({
   isArabic,
 }: LegalFeaturedPracticeProps) {
   return (
-    <section id={featured.id} className="scroll-mt-28 bg-[#F1EFF0] py-12 md:py-14">
+    <section id={featured.id} className="scroll-mt-28 bg-[#F7F4EE] py-12 md:py-14">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
-        <div className="overflow-hidden rounded-[22px] border border-[#B38D42]/30 bg-white shadow-[0_18px_40px_rgba(20,15,7,0.08)]">
+        <div className="overflow-hidden rounded-[22px] border border-[#B38D42]/30 bg-white shadow-[0_18px_40px_rgba(14,26,43,0.08)]">
           <div className="grid lg:grid-cols-2">
             <div className="relative min-h-[280px] lg:min-h-[460px]">
               <Image src={imageUrl} alt={featured.title} fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 50vw" />
               <div
-                className={`absolute top-5 ${isArabic ? 'right-5' : 'left-5'} flex h-14 w-14 items-center justify-center rounded-full border border-[#B38D42]/50 bg-[#100B0B]/75 text-lg font-bold text-[#B38D42] backdrop-blur-sm`}
+                className={`absolute top-5 ${isArabic ? 'right-5' : 'left-5'} flex h-14 w-14 items-center justify-center rounded-full border border-[#B38D42]/50 bg-[#0A1422]/75 text-lg font-bold text-[#B38D42] backdrop-blur-sm`}
                 aria-hidden="true"
               >
                 01
@@ -38,11 +38,11 @@ export default function LegalFeaturedPractice({
                 <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">{copy.expertiseLabel}</p>
               </div>
-              <h2 className="text-2xl font-bold leading-tight text-[#160A0A] md:text-3xl lg:text-4xl">{copy.expertiseTitle}</h2>
-              <p className="mt-4 text-[15px] leading-8 text-[#160A0A]/75">{copy.expertiseDescription}</p>
+              <h2 className="text-2xl font-bold leading-tight text-[#0E1A2B] md:text-3xl lg:text-4xl">{copy.expertiseTitle}</h2>
+              <p className="mt-4 text-[15px] leading-8 text-[#0E1A2B]/75">{copy.expertiseDescription}</p>
               <div className="mt-6 space-y-3 border-t border-[#B38D42]/20 pt-6">
                 {featured.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-sm leading-7 text-[#160A0A]/70">
+                  <p key={paragraph} className="text-sm leading-7 text-[#0E1A2B]/70">
                     {paragraph}
                   </p>
                 ))}

@@ -23,7 +23,7 @@ export default function NewsArticle({ news, lang }: { news: LegalNews; lang: Loc
         bannerImage={newsBanner(news, lang)}
       />
       <div dir={contentRTL ? 'rtl' : 'ltr'} className={`blog-article-prose mt-10 md:mt-12 ${contentRTL ? 'text-right' : 'text-left'}`}>
-        <FormattedText text={getBlogLocalizedField(news, 'content', lang)} className="max-w-[680px] text-[16px] leading-[1.85] text-[#160A0A]/85" />
+        <FormattedText text={getBlogLocalizedField(news, 'content', lang)} className="max-w-[680px] text-[16px] leading-[1.85] text-[#0E1A2B]/85" />
       </div>
     </div>
   );

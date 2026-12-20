@@ -10,7 +10,7 @@ export default function ExpertReportsWhySection({
   items,
 }: ExpertReportsWhySectionProps) {
   return (
-    <section className="bg-[#100B0B] py-10 text-white md:py-12">
+    <section className="bg-[#0A1422] py-10 text-white md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className={`mb-7 ${isArabic ? 'text-right' : 'text-left'}`}>
           <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}>
@@ -23,7 +23,7 @@ export default function ExpertReportsWhySection({
           {items.map((item, index) => (
             <article
               key={item}
-              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#160A0A]/70 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#0E1A2B]/70 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
             >
               <span
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#B38D42]/50 bg-[#B38D42]/12 text-sm font-bold text-[#B38D42] transition-colors group-hover:bg-[#B38D42] group-hover:text-white ${

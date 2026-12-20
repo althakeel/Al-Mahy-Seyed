@@ -96,7 +96,7 @@ export default function ServicesNavigation({ locale, pathname, mobile = false, o
   const active = pathname === prefix + '/services' || services.some(([slug]) =>
     pathname === prefix + '/' + slug || pathname?.startsWith(prefix + '/' + slug + '/'));
   const focus = 'focus-visible:outline-2 focus-visible:outline-[#E8D5A8] focus-visible:-outline-offset-2';
-  const surface = 'rounded-2xl border border-[#B38D42]/40 bg-[#1A0D0D] p-2 shadow-xl';
+  const surface = 'rounded-2xl border border-[#B38D42]/40 bg-[#111E31] p-2 shadow-xl';
   const scroll = 'overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#B38D42_transparent]';
   const item = `flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[#B38D42]/15 hover:text-[#E8D5A8] motion-safe:transition-colors aria-[current=page]:text-[#E8D5A8] ${focus}`;
   const link = (slug: string, label: string, extra = '') => {

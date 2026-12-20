@@ -20,7 +20,7 @@ export default function SecondPassportCtaSection({
   ctaLabel,
 }: SecondPassportCtaSectionProps) {
   return (
-    <section className="border-t border-[#B38D42]/15 bg-[#100B0B] py-10 text-center text-white md:py-12">
+    <section className="border-t border-[#B38D42]/15 bg-[#0A1422] py-10 text-center text-white md:py-12">
       <div className="mx-auto max-w-3xl px-4 md:px-8">
         <h2 className="text-3xl font-bold md:text-4xl">{title}</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-white/70 md:text-[15px]">{description}</p>

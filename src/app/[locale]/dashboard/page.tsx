@@ -1172,7 +1172,7 @@ export default function Dashboard() {
 
   if (loading && !effectiveUser?.email) {
     return (
-      <div className="min-h-screen bg-[#F1EFF0]">
+      <div className="min-h-screen bg-[#F7F4EE]">
         <div className="flex justify-center items-center h-screen">
           <div className="text-xl text-gray-600">{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</div>
         </div>
@@ -1182,9 +1182,9 @@ export default function Dashboard() {
 
   if (accessDenied) {
     return (
-      <div className="min-h-screen bg-[#F1EFF0] px-5 py-24">
+      <div className="min-h-screen bg-[#F7F4EE] px-5 py-24">
         <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-sm">
-          <h1 className="mb-3 text-3xl font-bold text-[#160A0A]">
+          <h1 className="mb-3 text-3xl font-bold text-[#0E1A2B]">
             {locale === 'ar' ? 'الوصول مرفوض' : 'Access Denied'}
           </h1>
           <p className="mb-4 text-slate-600">
@@ -1192,24 +1192,24 @@ export default function Dashboard() {
               ? 'هذا البريد الإلكتروني لا يملك صلاحية دخول لوحة المدونة بعد. يلزم موافقة البريد الإداري الرئيسي أولاً.'
               : 'This email does not have dashboard access yet. The primary admin must approve it first.'}
           </p>
-          <p className="mb-4 rounded-xl border border-[#CECDCB] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
+          <p className="mb-4 rounded-xl border border-[#DDD6C8] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
             {locale === 'ar'
               ? `أنت مسجل الدخول بواسطة: ${effectiveUser?.email || 'غير معروف'}`
               : `Signed in as: ${effectiveUser?.email || 'Unknown'}`}
           </p>
-          <p className="mb-6 rounded-xl border border-[#CECDCB] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
+          <p className="mb-6 rounded-xl border border-[#DDD6C8] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
             {locale === 'ar'
               ? `البريد الإداري الرئيسي: ${primaryAdminEmail || 'غير محدد'}`
               : `Primary admin email: ${primaryAdminEmail || 'Not configured'}`}
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href={`/${locale}/login`} className="rounded-xl bg-[#DE3B34] px-5 py-3 font-semibold text-white hover:bg-[#9B0F09] transition-colors">
+            <Link href={`/${locale}/login`} className="rounded-xl bg-[#B38D42] px-5 py-3 font-semibold text-white hover:bg-[#7A5C28] transition-colors">
               {locale === 'ar' ? 'العودة لتسجيل الدخول' : 'Back to Login'}
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-xl border border-[#CECDCB] px-5 py-3 font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+              className="rounded-xl border border-[#DDD6C8] px-5 py-3 font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
             >
               {locale === 'ar' ? 'تسجيل الخروج' : 'Logout'}
             </button>
@@ -1220,8 +1220,8 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1EFF0]" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-      <aside className="hidden md:fixed md:inset-y-0 md:left-0 md:w-72 md:flex md:flex-col bg-[#160A0A] text-white p-6 pt-24">
+    <div className="min-h-screen bg-[#F7F4EE]" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      <aside className="hidden md:fixed md:inset-y-0 md:left-0 md:w-72 md:flex md:flex-col bg-[#0E1A2B] text-white p-6 pt-24">
         <div className="mb-10">
           <Image src={Logo} alt="Almahy Logo" width={150} height={56} className="object-contain" />
         </div>
@@ -1231,7 +1231,7 @@ export default function Dashboard() {
             type="button"
             onClick={() => setActiveSection('dashboard')}
             className={`w-full rounded-xl px-4 py-3 font-semibold text-left transition-colors ${
-              activeSection === 'dashboard' ? 'bg-[#DE3B34] text-white' : 'text-white/80 hover:bg-white/10'
+              activeSection === 'dashboard' ? 'bg-[#B38D42] text-white' : 'text-white/80 hover:bg-white/10'
             }`}
           >
             {locale === 'ar' ? 'لوحة التحكم' : 'Dashboard'}
@@ -1241,7 +1241,7 @@ export default function Dashboard() {
               type="button"
               onClick={() => setActiveSection('blogs')}
               className={`w-full rounded-xl px-4 py-3 font-semibold text-left transition-colors ${
-                activeSection === 'blogs' ? 'bg-[#DE3B34] text-white' : 'text-white/80 hover:bg-white/10'
+                activeSection === 'blogs' ? 'bg-[#B38D42] text-white' : 'text-white/80 hover:bg-white/10'
               }`}
             >
               {locale === 'ar' ? 'إدارة المدونة' : 'Blogs'}
@@ -1251,7 +1251,7 @@ export default function Dashboard() {
             type="button"
             onClick={openLegalNews}
             className={`w-full rounded-xl px-4 py-3 font-semibold text-left transition-colors ${
-              activeSection === 'legal-news' ? 'bg-[#DE3B34] text-white' : 'text-white/80 hover:bg-white/10'
+              activeSection === 'legal-news' ? 'bg-[#B38D42] text-white' : 'text-white/80 hover:bg-white/10'
             }`}
           >
             {newsLabel}
@@ -1261,7 +1261,7 @@ export default function Dashboard() {
               type="button"
               onClick={() => setActiveSection('access')}
               className={`w-full rounded-xl px-4 py-3 font-semibold text-left transition-colors ${
-                activeSection === 'access' ? 'bg-[#DE3B34] text-white' : 'text-white/80 hover:bg-white/10'
+                activeSection === 'access' ? 'bg-[#B38D42] text-white' : 'text-white/80 hover:bg-white/10'
               }`}
             >
               {locale === 'ar' ? 'إدارة المستخدمين' : 'Users Access'}
@@ -1289,7 +1289,7 @@ export default function Dashboard() {
           <Image src={Logo} alt="Almahy Logo" width={120} height={45} className="object-contain" />
           <button
             onClick={handleLogout}
-            className="rounded-lg bg-[#DE3B34] px-3 py-2 text-sm font-semibold text-white"
+            className="rounded-lg bg-[#B38D42] px-3 py-2 text-sm font-semibold text-white"
           >
             {locale === 'ar' ? 'خروج' : 'Logout'}
           </button>
@@ -1300,7 +1300,7 @@ export default function Dashboard() {
             type="button"
             onClick={() => setActiveSection('dashboard')}
             className={`rounded-xl px-4 py-2.5 font-semibold transition-colors ${
-              activeSection === 'dashboard' ? 'bg-[#DE3B34] text-white' : 'bg-white text-[#160A0A]'
+              activeSection === 'dashboard' ? 'bg-[#B38D42] text-white' : 'bg-white text-[#0E1A2B]'
             }`}
           >
             {locale === 'ar' ? 'لوحة التحكم' : 'Dashboard'}
@@ -1310,7 +1310,7 @@ export default function Dashboard() {
               type="button"
               onClick={() => setActiveSection('blogs')}
               className={`rounded-xl px-4 py-2.5 font-semibold transition-colors ${
-                activeSection === 'blogs' ? 'bg-[#DE3B34] text-white' : 'bg-white text-[#160A0A]'
+                activeSection === 'blogs' ? 'bg-[#B38D42] text-white' : 'bg-white text-[#0E1A2B]'
               }`}
             >
               {locale === 'ar' ? 'المدونة' : 'Blogs'}
@@ -1320,7 +1320,7 @@ export default function Dashboard() {
             type="button"
             onClick={openLegalNews}
             className={`rounded-xl px-4 py-2.5 font-semibold transition-colors ${
-              activeSection === 'legal-news' ? 'bg-[#DE3B34] text-white' : 'bg-white text-[#160A0A]'
+              activeSection === 'legal-news' ? 'bg-[#B38D42] text-white' : 'bg-white text-[#0E1A2B]'
             }`}
           >
             {newsLabel}
@@ -1330,7 +1330,7 @@ export default function Dashboard() {
               type="button"
               onClick={() => setActiveSection('access')}
               className={`rounded-xl px-4 py-2.5 font-semibold transition-colors ${
-                activeSection === 'access' ? 'bg-[#DE3B34] text-white' : 'bg-white text-[#160A0A]'
+                activeSection === 'access' ? 'bg-[#B38D42] text-white' : 'bg-white text-[#0E1A2B]'
               }`}
             >
               {locale === 'ar' ? 'المستخدمون' : 'Users'}
@@ -1340,7 +1340,7 @@ export default function Dashboard() {
 
         {activeSection === 'dashboard' ? (
           <div className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#160A0A] mb-2">
+            <h1 className="text-3xl md:text-4xl font-bold text-[#0E1A2B] mb-2">
               {locale === 'ar' ? 'مرحبا بعودتك' : 'Welcome Back'}
             </h1>
             <p className="text-slate-600 mb-8">
@@ -1350,8 +1350,8 @@ export default function Dashboard() {
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <section className="rounded-xl border border-[#CECDCB] p-5">
-                <h2 className="text-lg font-semibold text-[#160A0A] mb-2">
+              <section className="rounded-xl border border-[#DDD6C8] p-5">
+                <h2 className="text-lg font-semibold text-[#0E1A2B] mb-2">
                   {locale === 'ar' ? 'ملخص الحساب' : 'Account Summary'}
                 </h2>
                 <p className="text-slate-600 text-sm">
@@ -1361,8 +1361,8 @@ export default function Dashboard() {
                 </p>
               </section>
 
-              <section className="rounded-xl border border-[#CECDCB] p-5">
-                <h2 className="text-lg font-semibold text-[#160A0A] mb-2">
+              <section className="rounded-xl border border-[#DDD6C8] p-5">
+                <h2 className="text-lg font-semibold text-[#0E1A2B] mb-2">
                   {locale === 'ar' ? 'الوصول السريع' : 'Quick Access'}
                 </h2>
                 <p className="text-slate-600 text-sm">
@@ -1378,7 +1378,7 @@ export default function Dashboard() {
             <LegalNewsManager key={effectiveUser.uid} user={effectiveUser} locale={locale === 'ar' ? 'ar' : 'en'} />
           ) : (
             <section className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
-              <h2 className="mb-2 text-2xl font-bold text-[#160A0A]">{newsLabel}</h2>
+              <h2 className="mb-2 text-2xl font-bold text-[#0E1A2B]">{newsLabel}</h2>
               <p role={newsAccessStatus === 'error' ? 'alert' : 'status'} className="text-sm text-slate-600">
                 {newsAccessStatus === 'denied'
                   ? (locale === 'ar' ? 'اطلب من المسؤول الرئيسي منحك صلاحية الأخبار القانونية.' : 'Ask the primary administrator to grant you Legal News access.')
@@ -1387,7 +1387,7 @@ export default function Dashboard() {
                     : (locale === 'ar' ? 'جارٍ التحقق من الصلاحية…' : 'Checking access…')}
               </p>
               {newsAccessStatus && (
-                <button type="button" onClick={openLegalNews} className="mt-4 text-sm font-semibold text-[#DE3B34]">
+                <button type="button" onClick={openLegalNews} className="mt-4 text-sm font-semibold text-[#B38D42]">
                   {locale === 'ar' ? 'إعادة التحقق' : 'Check access again'}
                 </button>
               )}
@@ -1396,7 +1396,7 @@ export default function Dashboard() {
         ) : activeSection === 'access' ? (
           <div className="space-y-5">
             <section className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
-              <h1 className="mb-2 text-2xl md:text-3xl font-bold text-[#160A0A]">
+              <h1 className="mb-2 text-2xl md:text-3xl font-bold text-[#0E1A2B]">
                 {locale === 'ar' ? 'إدارة صلاحيات لوحة التحكم' : 'Admin Panel Access'}
               </h1>
               <p className="mb-6 text-sm text-slate-600">
@@ -1412,27 +1412,27 @@ export default function Dashboard() {
                     value={inviteEmail}
                     onChange={(event) => setInviteEmail(event.target.value)}
                     placeholder={locale === 'ar' ? 'أدخل البريد الإلكتروني للموافقة عليه' : 'Enter an email to approve'}
-                    className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                   />
                   <input
                     type="text"
                     value={inviteUsername}
                     onChange={(event) => setInviteUsername(event.target.value)}
                     placeholder={locale === 'ar' ? 'اسم المستخدم (مطلوب للموافقة)' : 'Username (required for approval)'}
-                    className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                   />
                   <input
                     type="password"
                     value={invitePassword}
                     onChange={(event) => setInvitePassword(event.target.value)}
                     placeholder={locale === 'ar' ? 'كلمة المرور (مطلوبة للموافقة)' : 'Password (required for approval)'}
-                    className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                   />
                 </div>
                 <select
                   value={permissionPreset}
                   onChange={(event) => setPermissionPreset(event.target.value as 'all' | 'blogs')}
-                  className="rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                  className="rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                 >
                   <option value="all">{locale === 'ar' ? 'وصول كامل' : 'Full Access'}</option>
                   <option value="blogs">{locale === 'ar' ? 'المدونة فقط' : 'Blogs Only'}</option>
@@ -1441,7 +1441,7 @@ export default function Dashboard() {
                   type="button"
                   disabled={isAccessActionLoading}
                   onClick={() => void handleSendInvitation()}
-                  className="rounded-xl border border-[#CECDCB] bg-white px-6 py-3 font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors disabled:opacity-60"
+                  className="rounded-xl border border-[#DDD6C8] bg-white px-6 py-3 font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors disabled:opacity-60"
                 >
                   {locale === 'ar' ? 'إرسال دعوة' : 'Send Invitation'}
                 </button>
@@ -1449,7 +1449,7 @@ export default function Dashboard() {
                   type="button"
                   disabled={isAccessActionLoading}
                   onClick={() => void handleApproveAccess()}
-                  className="rounded-xl bg-[#DE3B34] px-6 py-3 font-semibold text-white hover:bg-[#9B0F09] transition-colors"
+                  className="rounded-xl bg-[#B38D42] px-6 py-3 font-semibold text-white hover:bg-[#7A5C28] transition-colors"
                 >
                   {isAccessActionLoading
                     ? locale === 'ar'
@@ -1467,7 +1467,7 @@ export default function Dashboard() {
                 </p>
               ) : null}
 
-              <div className="mt-6 rounded-xl border border-[#CECDCB] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
+              <div className="mt-6 rounded-xl border border-[#DDD6C8] bg-[#F8F7F7] px-4 py-3 text-sm text-slate-600">
                 {locale === 'ar'
                   ? `البريد الإداري الرئيسي الحالي: ${primaryAdminEmail || 'غير محدد'}`
                   : `Current primary admin email: ${primaryAdminEmail || 'Not configured'}`}
@@ -1476,13 +1476,13 @@ export default function Dashboard() {
 
             <section className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
               <div className="mb-5 flex items-center justify-between gap-4">
-                <h2 className="text-xl font-bold text-[#160A0A]">
+                <h2 className="text-xl font-bold text-[#0E1A2B]">
                   {locale === 'ar' ? 'المستخدمون المصرح لهم' : 'Authorized Users'}
                 </h2>
                 <button
                   type="button"
                   onClick={() => void loadAccessUsers()}
-                  className="text-sm font-semibold text-[#DE3B34] hover:text-[#9B0F09]"
+                  className="text-sm font-semibold text-[#B38D42] hover:text-[#7A5C28]"
                 >
                   {locale === 'ar' ? 'تحديث القائمة' : 'Refresh List'}
                 </button>
@@ -1495,9 +1495,9 @@ export default function Dashboard() {
               ) : (
                 <div className="space-y-3">
                   {accessUsers.map((accessUser) => (
-                    <article key={accessUser.email} className="flex flex-col gap-3 rounded-xl border border-[#CECDCB] p-4 md:flex-row md:items-center md:justify-between">
+                    <article key={accessUser.email} className="flex flex-col gap-3 rounded-xl border border-[#DDD6C8] p-4 md:flex-row md:items-center md:justify-between">
                       <div>
-                        <p className="font-semibold text-[#160A0A]">{accessUser.email}</p>
+                        <p className="font-semibold text-[#0E1A2B]">{accessUser.email}</p>
                         <p className="mt-1 text-xs text-slate-500">
                           {locale === 'ar'
                             ? `اسم المستخدم: ${accessUser.username || '-'}`
@@ -1522,7 +1522,7 @@ export default function Dashboard() {
                       <div className="flex flex-wrap items-center gap-2">
                         {isPrimaryAdmin && accessUser.status === 'active' && accessUser.permissions?.dashboard && normalizeEmail(accessUser.email) !== primaryAdminEmail && (
                           <button type="button" disabled={isAccessActionLoading} onClick={() => void toggleLegalNewsAccess(accessUser)}
-                            className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold hover:bg-[#F1EFF0] disabled:opacity-50">
+                            className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold hover:bg-[#F7F4EE] disabled:opacity-50">
                             {accessUser.permissions.legalNews
                               ? (locale === 'ar' ? 'إلغاء إذن الأخبار القانونية' : 'Revoke Legal News')
                               : (locale === 'ar' ? 'منح إذن الأخبار القانونية' : 'Grant Legal News')}
@@ -1548,7 +1548,7 @@ export default function Dashboard() {
                             </button>
                           </>
                         ) : (
-                          <span className="rounded-lg bg-[#F1EFF0] px-3 py-2 text-xs font-semibold text-slate-600">
+                          <span className="rounded-lg bg-[#F7F4EE] px-3 py-2 text-xs font-semibold text-slate-600">
                             {locale === 'ar' ? 'الإدارة الرئيسية' : 'Primary Admin'}
                           </span>
                         )}
@@ -1562,7 +1562,7 @@ export default function Dashboard() {
         ) : (
           <div className="space-y-5">
             <section className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
-              <h1 className="text-2xl md:text-3xl font-bold text-[#160A0A] mb-4">
+              <h1 className="text-2xl md:text-3xl font-bold text-[#0E1A2B] mb-4">
                 {locale === 'ar' ? 'بانر صفحة المدونة' : 'Blogs Page Banner'}
               </h1>
               <p className="text-sm text-slate-600 mb-4">
@@ -1576,7 +1576,7 @@ export default function Dashboard() {
                 accept="image/*"
                 onChange={handlePageBannerUpload}
                 disabled={isUploadingPageBanner}
-                className="w-full md:w-auto rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] disabled:opacity-60"
+                className="w-full md:w-auto rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] disabled:opacity-60"
               />
 
               {isUploadingPageBanner ? (
@@ -1586,15 +1586,15 @@ export default function Dashboard() {
               ) : null}
 
               {blogsPageBanner ? (
-                <div className="mt-4 rounded-xl border border-[#CECDCB] p-2 w-fit">
+                <div className="mt-4 rounded-xl border border-[#DDD6C8] p-2 w-fit">
                   <p className="mb-1 text-xs text-slate-500">{locale === 'ar' ? 'معاينة بانر الصفحة' : 'Blogs page banner preview'}</p>
                   <img src={blogsPageBanner} alt="Blogs page banner preview" className="h-[150px] w-[320px] rounded-lg object-cover" />
                 </div>
               ) : null}
 
               {/* Banner card text */}
-              <div className="mt-6 border-t border-[#CECDCB] pt-5">
-                <p className="text-sm font-semibold text-[#160A0A] mb-3">
+              <div className="mt-6 border-t border-[#DDD6C8] pt-5">
+                <p className="text-sm font-semibold text-[#0E1A2B] mb-3">
                   {locale === 'ar' ? 'نص البطاقة على البانر' : 'Banner Card Text'}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1605,7 +1605,7 @@ export default function Dashboard() {
                       value={bannerCardTitleEn}
                       onChange={(e) => setBannerCardTitleEn(e.target.value)}
                       placeholder="e.g. Legal Blog"
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] text-sm"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] text-sm"
                     />
                   </div>
                   <div>
@@ -1616,7 +1616,7 @@ export default function Dashboard() {
                       onChange={(e) => setBannerCardTitleAr(e.target.value)}
                       placeholder="مثال: المدونة القانونية"
                       dir="rtl"
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] text-sm"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] text-sm"
                     />
                   </div>
                   <div>
@@ -1626,7 +1626,7 @@ export default function Dashboard() {
                       value={bannerCardSubEn}
                       onChange={(e) => setBannerCardSubEn(e.target.value)}
                       placeholder="e.g. Latest legal articles from our team."
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] text-sm"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] text-sm"
                     />
                   </div>
                   <div>
@@ -1637,7 +1637,7 @@ export default function Dashboard() {
                       onChange={(e) => setBannerCardSubAr(e.target.value)}
                       placeholder="مثال: مقالات قانونية حديثة من فريقنا."
                       dir="rtl"
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] text-sm"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] text-sm"
                     />
                   </div>
                 </div>
@@ -1662,7 +1662,7 @@ export default function Dashboard() {
                       setBlogFeedback({ type: 'error', message: locale === 'ar' ? 'تعذر حفظ النص على الخادم.' : 'Failed to save card text to server.' });
                     }
                   }}
-                  className="mt-3 rounded-xl bg-[#DE3B34] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9B0F09] transition-colors"
+                  className="mt-3 rounded-xl bg-[#B38D42] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7A5C28] transition-colors"
                 >
                   {locale === 'ar' ? 'حفظ النص' : 'Save Card Text'}
                 </button>
@@ -1671,7 +1671,7 @@ export default function Dashboard() {
 
             <section className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
               <div className="mb-6 flex items-center justify-between gap-4">
-                <h1 className="text-2xl md:text-3xl font-bold text-[#160A0A]">
+                <h1 className="text-2xl md:text-3xl font-bold text-[#0E1A2B]">
                   {editingBlogId
                     ? locale === 'ar'
                       ? 'تعديل المقالة'
@@ -1685,7 +1685,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={resetBlogForm}
-                    className="rounded-xl border border-[#CECDCB] px-4 py-2 text-sm font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                    className="rounded-xl border border-[#DDD6C8] px-4 py-2 text-sm font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                   >
                     {locale === 'ar' ? 'إلغاء' : 'Cancel'}
                   </button>
@@ -1693,7 +1693,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={resetBlogForm}
-                    className="rounded-xl border border-[#CECDCB] px-4 py-2 text-sm font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                    className="rounded-xl border border-[#DDD6C8] px-4 py-2 text-sm font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                   >
                     {locale === 'ar' ? 'إغلاق' : 'Close'}
                   </button>
@@ -1701,7 +1701,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setIsCreateBlogFormOpen(true)}
-                    className="rounded-xl bg-[#DE3B34] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9B0F09] transition-colors"
+                    className="rounded-xl bg-[#B38D42] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7A5C28] transition-colors"
                   >
                     {locale === 'ar' ? 'فتح نموذج إنشاء المقالة' : 'Open Create Blog Form'}
                   </button>
@@ -1715,7 +1715,7 @@ export default function Dashboard() {
                   placeholder={locale === 'ar' ? 'عنوان المقالة' : 'Blog title'}
                   value={blogTitle}
                   onChange={(event) => setBlogTitle(event.target.value)}
-                  className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                 />
 
                 <input
@@ -1724,7 +1724,7 @@ export default function Dashboard() {
                   value={blogTitleAr}
                   onChange={(event) => setBlogTitleAr(event.target.value)}
                   dir="rtl"
-                  className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                  className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1732,7 +1732,7 @@ export default function Dashboard() {
                     type="date"
                     value={blogDate}
                     onChange={(event) => setBlogDate(event.target.value)}
-                    className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#DE3B34]"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-slate-900 outline-none focus:border-[#B38D42]"
                   />
                   <div>
                     <p className="mb-1 text-xs font-semibold text-slate-600">
@@ -1743,7 +1743,7 @@ export default function Dashboard() {
                       accept="image/*"
                       onChange={(event) => handleImageUpload(event, 'card')}
                       disabled={isUploadingImage}
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -1755,7 +1755,7 @@ export default function Dashboard() {
                       accept="image/*"
                       onChange={(event) => handleImageUpload(event, 'banner')}
                       disabled={isUploadingBannerImage}
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -1770,7 +1770,7 @@ export default function Dashboard() {
                       accept="image/*"
                       onChange={(event) => handleImageUpload(event, 'cardAr')}
                       disabled={isUploadingImageAr}
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] disabled:opacity-60"
                     />
                   </div>
                   <div>
@@ -1782,7 +1782,7 @@ export default function Dashboard() {
                       accept="image/*"
                       onChange={(event) => handleImageUpload(event, 'bannerAr')}
                       disabled={isUploadingBannerImageAr}
-                      className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#DE3B34] disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-2.5 text-slate-900 outline-none focus:border-[#B38D42] disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -1814,7 +1814,7 @@ export default function Dashboard() {
                 {blogImage || blogBannerImage || blogImageAr || blogBannerImageAr ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {blogImage ? (
-                      <div className="rounded-xl border border-[#CECDCB] p-2 w-fit">
+                      <div className="rounded-xl border border-[#DDD6C8] p-2 w-fit">
                         <p className="mb-1 text-xs text-slate-500">{locale === 'ar' ? 'معاينة صورة البطاقة' : 'Card preview'}</p>
                         <img src={blogImage} alt="Blog card preview" className="h-[140px] w-[220px] rounded-lg object-cover" />
                         <button
@@ -1828,7 +1828,7 @@ export default function Dashboard() {
                       </div>
                     ) : null}
                     {blogBannerImage ? (
-                      <div className="rounded-xl border border-[#CECDCB] p-2 w-fit">
+                      <div className="rounded-xl border border-[#DDD6C8] p-2 w-fit">
                         <p className="mb-1 text-xs text-slate-500">{locale === 'ar' ? 'معاينة صورة البانر' : 'Banner preview'}</p>
                         <img src={blogBannerImage} alt="Blog banner preview" className="h-[140px] w-[260px] rounded-lg object-cover" />
                         <button
@@ -1842,7 +1842,7 @@ export default function Dashboard() {
                       </div>
                     ) : null}
                     {blogImageAr ? (
-                      <div className="rounded-xl border border-[#CECDCB] p-2 w-fit">
+                      <div className="rounded-xl border border-[#DDD6C8] p-2 w-fit">
                         <p className="mb-1 text-xs text-slate-500">{locale === 'ar' ? 'معاينة صورة البطاقة العربية' : 'Arabic card preview'}</p>
                         <img src={blogImageAr} alt="Blog Arabic card preview" className="h-[140px] w-[220px] rounded-lg object-cover" />
                         <button
@@ -1856,7 +1856,7 @@ export default function Dashboard() {
                       </div>
                     ) : null}
                     {blogBannerImageAr ? (
-                      <div className="rounded-xl border border-[#CECDCB] p-2 w-fit">
+                      <div className="rounded-xl border border-[#DDD6C8] p-2 w-fit">
                         <p className="mb-1 text-xs text-slate-500">{locale === 'ar' ? 'معاينة صورة البانر العربية' : 'Arabic banner preview'}</p>
                         <img src={blogBannerImageAr} alt="Blog Arabic banner preview" className="h-[140px] w-[260px] rounded-lg object-cover" />
                         <button
@@ -1918,7 +1918,7 @@ export default function Dashboard() {
 
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#DE3B34] px-6 py-3 font-semibold text-white hover:bg-[#9B0F09] transition-colors"
+                  className="rounded-xl bg-[#B38D42] px-6 py-3 font-semibold text-white hover:bg-[#7A5C28] transition-colors"
                 >
                   {editingBlogId
                     ? locale === 'ar'
@@ -1933,14 +1933,14 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={resetBlogForm}
-                    className="ml-3 rounded-xl border border-[#CECDCB] px-6 py-3 font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                    className="ml-3 rounded-xl border border-[#DDD6C8] px-6 py-3 font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                   >
                     {locale === 'ar' ? 'إلغاء' : 'Cancel'}
                   </button>
                 ) : null}
                 </form>
               ) : (
-                <div className="rounded-2xl border border-dashed border-[#CECDCB] bg-[#F8F7F7] p-6">
+                <div className="rounded-2xl border border-dashed border-[#DDD6C8] bg-[#F8F7F7] p-6">
                   <p className="text-sm text-slate-600">
                     {locale === 'ar'
                       ? 'اضغط على زر فتح نموذج إنشاء المقالة لإظهار النموذج.'
@@ -1949,7 +1949,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setIsCreateBlogFormOpen(true)}
-                    className="mt-4 rounded-xl bg-[#DE3B34] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9B0F09] transition-colors"
+                    className="mt-4 rounded-xl bg-[#B38D42] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7A5C28] transition-colors"
                   >
                     {locale === 'ar' ? 'فتح النموذج' : 'Open Form'}
                   </button>
@@ -1959,7 +1959,7 @@ export default function Dashboard() {
 
             <section className="rounded-2xl bg-white p-6 md:p-8 shadow-sm">
               <div className="flex items-center justify-between gap-4 mb-5">
-                <h2 className="text-xl font-bold text-[#160A0A]">
+                <h2 className="text-xl font-bold text-[#0E1A2B]">
                   {locale === 'ar' ? 'المقالات المنشورة' : 'Published Blogs'}
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1967,7 +1967,7 @@ export default function Dashboard() {
                     value={blogSortOrder}
                     onChange={(event) => setBlogSortOrder(event.target.value as 'newest' | 'oldest')}
                     aria-label={locale === 'ar' ? 'ترتيب المقالات' : 'Sort blogs'}
-                    className="rounded-lg border border-[#CECDCB] bg-white px-3 py-2 text-xs font-semibold text-[#160A0A] outline-none focus:border-[#DE3B34]"
+                    className="rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-xs font-semibold text-[#0E1A2B] outline-none focus:border-[#B38D42]"
                   >
                     <option value="newest">{locale === 'ar' ? 'الأحدث أولاً' : 'Newest First'}</option>
                     <option value="oldest">{locale === 'ar' ? 'الأقدم أولاً' : 'Oldest First'}</option>
@@ -1975,7 +1975,7 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setIsCreateBlogFormOpen(true)}
-                    className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                    className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                   >
                     {locale === 'ar' ? 'فتح نموذج إنشاء المقالة' : 'Open Create Blog Form'}
                   </button>
@@ -1983,7 +1983,7 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => void handleAddKhaleejBlogs()}
                     disabled={isAddingKhaleejBlogs}
-                    className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors disabled:opacity-60"
+                    className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors disabled:opacity-60"
                   >
                     {isAddingKhaleejBlogs
                       ? locale === 'ar'
@@ -1997,7 +1997,7 @@ export default function Dashboard() {
                     type="button"
                     onClick={() => void handleRefreshDuplicateAutoImages()}
                     disabled={isRefreshingAutoImages}
-                    className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors disabled:opacity-60"
+                    className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors disabled:opacity-60"
                   >
                     {isRefreshingAutoImages
                       ? locale === 'ar'
@@ -2010,11 +2010,11 @@ export default function Dashboard() {
                   <button
                     type="button"
                     onClick={() => void loadPublishedBlogs(true)}
-                    className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                    className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                   >
                     {locale === 'ar' ? 'تحديث قائمة المقالات' : 'Refresh Blogs List'}
                   </button>
-                  <Link href={`/${locale}/blogs`} className="text-sm font-semibold text-[#DE3B34] hover:text-[#9B0F09]">
+                  <Link href={`/${locale}/blogs`} className="text-sm font-semibold text-[#B38D42] hover:text-[#7A5C28]">
                     {locale === 'ar' ? 'عرض صفحة المدونة' : 'View Blogs Page'}
                   </Link>
                 </div>
@@ -2027,14 +2027,14 @@ export default function Dashboard() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {displayedBlogs.map((blog) => (
-                    <article key={blog.id} className="rounded-xl border border-[#CECDCB] p-4">
+                    <article key={blog.id} className="rounded-xl border border-[#DDD6C8] p-4">
                       <div className="mb-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div className="overflow-hidden rounded-lg border border-[#CECDCB]">
-                          <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-[#F1EFF0] text-slate-600">
+                        <div className="overflow-hidden rounded-lg border border-[#DDD6C8]">
+                          <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-[#F7F4EE] text-slate-600">
                             {locale === 'ar' ? 'بانر' : 'Banner'}
                           </p>
                           {!blog.bannerImage ? (
-                            <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-amber-50 text-amber-700 border-t border-[#CECDCB]">
+                            <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-amber-50 text-amber-700 border-t border-[#DDD6C8]">
                               {locale === 'ar' ? 'بانر غير مخصص' : 'Missing Banner'}
                             </p>
                           ) : null}
@@ -2044,8 +2044,8 @@ export default function Dashboard() {
                             className="h-28 w-full object-cover"
                           />
                         </div>
-                        <div className="overflow-hidden rounded-lg border border-[#CECDCB]">
-                          <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-[#F1EFF0] text-slate-600">
+                        <div className="overflow-hidden rounded-lg border border-[#DDD6C8]">
+                          <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wide bg-[#F7F4EE] text-slate-600">
                             {locale === 'ar' ? 'البطاقة' : 'Card'}
                           </p>
                           <img
@@ -2056,7 +2056,7 @@ export default function Dashboard() {
                         </div>
                       </div>
                       <p className="text-xs text-slate-500 mb-1">{blog.date}</p>
-                      <h3 className="text-lg font-semibold text-[#160A0A] mb-2 line-clamp-2">
+                      <h3 className="text-lg font-semibold text-[#0E1A2B] mb-2 line-clamp-2">
                         {locale === 'ar' ? blog.titleAr || blog.title : blog.title}
                       </h3>
                       <p className="text-sm text-slate-600 line-clamp-2">
@@ -2068,7 +2068,7 @@ export default function Dashboard() {
                           type="button"
                           onClick={() => void handleRefreshSingleBlogImage(blog)}
                           disabled={refreshingBlogId === blog.id}
-                          className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors disabled:opacity-60"
+                          className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors disabled:opacity-60"
                         >
                           {refreshingBlogId === blog.id
                             ? locale === 'ar'
@@ -2081,7 +2081,7 @@ export default function Dashboard() {
                         <button
                           type="button"
                           onClick={() => handleEditBlog(blog)}
-                          className="rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors"
+                          className="rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors"
                         >
                           {locale === 'ar' ? 'تعديل' : 'Edit'}
                         </button>

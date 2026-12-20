@@ -130,7 +130,7 @@ export default async function ExpertReportsPage({
     <>
       <ServicePageSeo locale={lang} path="/expert-reports" copy={PAGE_SEO.expertReports} faqs={additionalContent.faqs} />
     <main
-      className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
+      className={`min-h-screen bg-white text-[#0E1A2B] ${isArabic ? 'text-right' : 'text-left'}`}
       dir={isArabic ? 'rtl' : 'ltr'}
       lang={lang}
     >

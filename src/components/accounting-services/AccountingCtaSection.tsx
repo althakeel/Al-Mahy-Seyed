@@ -31,7 +31,7 @@ export default function AccountingCtaSection({
   contactLabel,
 }: AccountingCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-[#100B0B] py-12 text-white md:py-14">
+    <section className="relative overflow-hidden bg-[#0A1422] py-12 text-white md:py-14">
       <div className="absolute inset-0">
         <Image
           src="/assets/bannerSlider/hero-office-meeting.png"
@@ -40,9 +40,9 @@ export default function AccountingCtaSection({
           className="object-cover opacity-30"
           sizes="(max-width: 1920px) 100vw, 1920px"
         />
-        <div className="absolute inset-0 bg-[#100B0B]/75" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[#0A1422]/75" aria-hidden="true" />
         <div
-          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B] via-[#100B0B]/85 to-[#100B0B]/45`}
+          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422] via-[#0A1422]/85 to-[#0A1422]/45`}
           aria-hidden="true"
         />
       </div>

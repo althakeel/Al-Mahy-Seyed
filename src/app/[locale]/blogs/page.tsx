@@ -72,7 +72,7 @@ export default async function BlogsPage({
         subtitle={bannerCardSub || tx.bannerSub}
       />
 
-      <section className="border-t border-[#B38D42]/10 bg-[#F1EFF0]">
+      <section className="border-t border-[#B38D42]/10 bg-[#F7F4EE]">
         <div className="mx-auto max-w-[1250px] px-4 pb-20 pt-10 md:px-8 md:pb-24 md:pt-12">
         {!isLoading && blogs.length > 0 ? (
           <BlogsExploreCard
@@ -87,7 +87,7 @@ export default async function BlogsPage({
         ) : null}
 
         {!isLoading && blogs.length === 0 ? (
-          <p className={`text-sm text-[#160A0A]/50 ${isRTL ? 'text-right' : 'text-left'}`}>{tx.noBlogs}</p>
+          <p className={`text-sm text-[#0E1A2B]/50 ${isRTL ? 'text-right' : 'text-left'}`}>{tx.noBlogs}</p>
         ) : null}
 
         <BlogsArticleGrid

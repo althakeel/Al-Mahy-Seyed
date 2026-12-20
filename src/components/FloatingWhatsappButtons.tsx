@@ -45,7 +45,7 @@ export default function FloatingWhatsappButtons() {
             <span className={`flex h-9 w-9 items-center justify-center bg-white/12 ${isArabic ? 'rounded-[0_4px_4px_0]' : 'rounded-[4px_0_0_4px]'}`}>
               <WhatsappIcon />
             </span>
-            <span className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 whitespace-nowrap bg-[#160A0A] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:flex group-hover:opacity-100 group-focus-visible:flex group-focus-visible:opacity-100 ${isArabic ? 'left-[calc(100%+12px)] rounded-[0_5px_5px_0]' : 'right-[calc(100%+12px)] rounded-[5px_0_0_5px]'}`}>
+            <span className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 whitespace-nowrap bg-[#0E1A2B] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:flex group-hover:opacity-100 group-focus-visible:flex group-focus-visible:opacity-100 ${isArabic ? 'left-[calc(100%+12px)] rounded-[0_5px_5px_0]' : 'right-[calc(100%+12px)] rounded-[5px_0_0_5px]'}`}>
               {item.label}
             </span>
           </a>

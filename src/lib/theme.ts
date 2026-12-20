@@ -1,18 +1,18 @@
 /** Brand colors — burgundy/red (site-wide). */
 export const theme = {
-  dark: '#160A0A',
-  darkDeep: '#120A0A',
-  primary: '#DE3B34',
-  primaryHover: '#c73731',
-  primaryDark: '#9B0F09',
-  accent: '#F0716B',
-  accentSoft: '#FFB6B6',
-  muted: '#CECDCB',
-  surface: '#F1EFF0',
-  navBorder: '#6C2B27',
-  navSurface: '#170C0C',
-  navHover: '#241212',
-  navText: '#F0D4D2',
+  dark: '#0E1A2B',
+  darkDeep: '#0A1422',
+  primary: '#B38D42',
+  primaryHover: '#9A7635',
+  primaryDark: '#7A5C28',
+  accent: '#C9A24B',
+  accentSoft: '#E8D5A8',
+  muted: '#DDD6C8',
+  surface: '#F7F4EE',
+  navBorder: '#2B3B55',
+  navSurface: '#0E1A2B',
+  navHover: '#18273D',
+  navText: '#E9E2D3',
 } as const;
 
 /** Green accent — used only in Stats & Reviews sections. */

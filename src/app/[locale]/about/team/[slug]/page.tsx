@@ -36,7 +36,7 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-600 bg-gray-800 text-gray-300 transition hover:border-[#DE3B34] hover:bg-[#DE3B34] hover:text-white"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-600 bg-gray-800 text-gray-300 transition hover:border-[#B38D42] hover:bg-[#B38D42] hover:text-white"
     >
       {children}
     </a>
@@ -81,7 +81,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
             <span className="mx-2">/</span>
             <span className="text-gray-200">{name}</span>
           </p>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#DE3B34" }}>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#B38D42" }}>
             {isArabic ? "فريقنا" : "Our Team"}
           </p>
           <h1 className={`mb-3 text-4xl font-extrabold tracking-tight text-white drop-shadow-lg md:text-5xl ${isArabic ? "" : "uppercase"}`}>
@@ -90,9 +90,9 @@ export default async function TeamMemberPage({ params }: PageProps) {
           <p className={`text-sm font-semibold tracking-[0.14em] text-gray-300 ${isArabic ? "" : "uppercase"}`}>{position}</p>
           <div className="mt-6 flex justify-center">
             <div className="flex items-center gap-3">
-              <div className="h-1 w-12 rounded" style={{ backgroundColor: "#DE3B34" }} />
-              <div className="h-2 w-2 rounded-full" style={{ backgroundColor: "#DE3B34" }} />
-              <div className="h-1 w-12 rounded" style={{ backgroundColor: "#DE3B34" }} />
+              <div className="h-1 w-12 rounded" style={{ backgroundColor: "#B38D42" }} />
+              <div className="h-2 w-2 rounded-full" style={{ backgroundColor: "#B38D42" }} />
+              <div className="h-1 w-12 rounded" style={{ backgroundColor: "#B38D42" }} />
             </div>
           </div>
         </div>
@@ -103,11 +103,11 @@ export default async function TeamMemberPage({ params }: PageProps) {
             <img src={member.photo} alt={name} className="h-[380px] w-full object-cover object-top" />
             <div className="border-t border-gray-700 px-5 py-5">
               <div className="space-y-2.5 text-sm">
-                <a href={`tel:${phoneHref}`} className="flex items-center gap-2 text-gray-300 transition hover:text-[#DE3B34]">
+                <a href={`tel:${phoneHref}`} className="flex items-center gap-2 text-gray-300 transition hover:text-[#B38D42]">
                   <span>📞</span>
                   <span>{member.phone}</span>
                 </a>
-                <a href={`mailto:${member.email}`} className="flex items-center gap-2 text-gray-300 transition hover:text-[#DE3B34]">
+                <a href={`mailto:${member.email}`} className="flex items-center gap-2 text-gray-300 transition hover:text-[#B38D42]">
                   <span>✉️</span>
                   <span>{member.email}</span>
                 </a>
@@ -142,7 +142,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
 
           <div className="space-y-6">
             <section className="rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 p-6 shadow-2xl md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#DE3B34" }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: "#B38D42" }}>
                 {isArabic ? "سجل القضايا" : "Case Record"}
               </p>
               <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-8">
@@ -150,8 +150,8 @@ export default async function TeamMemberPage({ params }: PageProps) {
                   <p className="text-sm font-medium text-gray-400">{isArabic ? "القضايا التي تولاها" : "Cases Handled"}</p>
                   <p className="mt-1 text-5xl font-black leading-none text-white">{casesHandled}</p>
                 </div>
-                <div className="rounded-xl border border-[#DE3B34]/30 bg-[#DE3B34]/10 px-4 py-3 sm:flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: "#DE3B34" }}>
+                <div className="rounded-xl border border-[#B38D42]/30 bg-[#B38D42]/10 px-4 py-3 sm:flex-1">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: "#B38D42" }}>
                     {isArabic ? "قضايا قيد الإجراء" : "Cases In Process"}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-gray-200">{casesInProgress}</p>
@@ -179,7 +179,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
               <ul className="mt-4 space-y-3">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-7 text-gray-300 md:text-base">
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: "#DE3B34" }} />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: "#B38D42" }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -194,7 +194,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     <div key={`${item.institution}-${item.certificate}`} className="rounded-xl border border-gray-700 bg-gray-800/70 p-4">
                       <p className="text-base font-bold text-white">{item.institution}</p>
                       <p className="mt-2 text-sm leading-7 text-gray-300 md:text-base">{item.certificate}</p>
-                      {item.date ? <p className="mt-2 text-sm font-semibold text-[#DE3B34]">{item.date}</p> : null}
+                      {item.date ? <p className="mt-2 text-sm font-semibold text-[#B38D42]">{item.date}</p> : null}
                     </div>
                   ))}
                 </div>
@@ -214,7 +214,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
 
             <Link
               href={`/${lang}/about`}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 px-8 py-3 text-sm font-bold text-white transition hover:border-[#DE3B34] hover:text-[#DE3B34]"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 px-8 py-3 text-sm font-bold text-white transition hover:border-[#B38D42] hover:text-[#B38D42]"
             >
               {isArabic ? "← العودة إلى الفريق" : "← Back to team"}
             </Link>
@@ -234,7 +234,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
           <Link
             href={`/${lang}/contact`}
             className="inline-block rounded-full px-10 py-4 text-lg font-bold text-gray-900 shadow-lg transition hover:shadow-xl"
-            style={{ backgroundColor: "#DE3B34" }}
+            style={{ backgroundColor: "#B38D42" }}
           >
             {isArabic ? "تواصل معنا" : "CONNECT WITH US!"}
           </Link>

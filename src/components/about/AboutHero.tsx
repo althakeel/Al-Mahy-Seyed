@@ -37,7 +37,7 @@ export default function AboutHero({
   const isArabic = locale === 'ar';
 
   return (
-    <section className="relative flex min-h-[680px] w-full items-center overflow-hidden bg-[#100B0B] md:min-h-[720px]">
+    <section className="relative flex min-h-[680px] w-full items-center overflow-hidden bg-[#0A1422] md:min-h-[720px]">
       <div className="absolute inset-0" aria-hidden="true">
         <Image
           src={HERO_IMAGE}
@@ -48,7 +48,7 @@ export default function AboutHero({
           className="object-cover"
           style={{ objectPosition: isArabic ? 'center' : 'center 32%' }}
         />
-        <div className="absolute inset-0 bg-[#100B0B]/80" />
+        <div className="absolute inset-0 bg-[#0A1422]/80" />
       </div>
 
       <div className="relative z-10 w-full px-4 pb-14 pt-28 md:px-8 md:pb-16 md:pt-32 lg:px-8">
@@ -64,7 +64,7 @@ export default function AboutHero({
 
           <h1
             className="text-4xl font-bold leading-[1.08] text-white md:text-5xl lg:text-[3.35rem]"
-            style={{ fontFamily: 'Georgia, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {title}
           </h1>

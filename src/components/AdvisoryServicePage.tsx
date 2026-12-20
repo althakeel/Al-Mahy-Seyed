@@ -53,7 +53,7 @@ export default function AdvisoryServicePage({
         copy={tax ? PAGE_SEO.taxServices : PAGE_SEO.professionalServices}
         faqs={additional.faqs}
       />
-      <main className="min-h-screen bg-white text-start text-[#160A0A]" lang={lang} dir={isArabic ? 'rtl' : 'ltr'}>
+      <main className="min-h-screen bg-white text-start text-[#0E1A2B]" lang={lang} dir={isArabic ? 'rtl' : 'ltr'}>
         <AccountingServicesHero
           {...actions}
           alignStart

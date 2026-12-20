@@ -26,7 +26,7 @@ export default function PracticeAreaCard({
           reversed ? 'lg:flex-row-reverse' : ''
         }`}
       >
-        <div className="relative w-full shrink-0 overflow-hidden rounded-[18px] border border-[#B38D42]/25 bg-[#160A0A]/5 lg:w-[46%]">
+        <div className="relative w-full shrink-0 overflow-hidden rounded-[18px] border border-[#B38D42]/25 bg-[#0E1A2B]/5 lg:w-[46%]">
           <div className="relative aspect-[16/10]">
             <Image
               src={imageUrl}
@@ -37,7 +37,7 @@ export default function PracticeAreaCard({
             />
           </div>
           <div
-            className={`absolute top-4 ${isArabic ? 'left-4' : 'right-4'} flex min-h-[52px] min-w-[52px] items-center justify-center rounded-xl border border-[#B38D42]/55 bg-[#100B0B]/80 px-3 text-xl font-bold tracking-wide text-[#B38D42] backdrop-blur-sm`}
+            className={`absolute top-4 ${isArabic ? 'left-4' : 'right-4'} flex min-h-[52px] min-w-[52px] items-center justify-center rounded-xl border border-[#B38D42]/55 bg-[#0A1422]/80 px-3 text-xl font-bold tracking-wide text-[#B38D42] backdrop-blur-sm`}
             aria-hidden="true"
           >
             {number}
@@ -45,11 +45,11 @@ export default function PracticeAreaCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-bold text-[#160A0A] md:text-2xl">{area.title}</h3>
+          <h3 className="text-xl font-bold text-[#0E1A2B] md:text-2xl">{area.title}</h3>
           <div className="mt-1 h-px w-12 bg-[#B38D42]/55" aria-hidden="true" />
           <div className="mt-4 space-y-3">
             {area.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-sm leading-7 text-[#160A0A]/72 md:text-[15px]">
+              <p key={paragraph} className="text-sm leading-7 text-[#0E1A2B]/72 md:text-[15px]">
                 {paragraph}
               </p>
             ))}

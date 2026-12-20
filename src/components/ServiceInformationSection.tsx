@@ -28,7 +28,7 @@ export default function ServiceInformationSection({
             {eyebrow}
           </p>
 
-          <h2 className="mt-3 text-3xl font-bold text-[#160A0A] md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold text-[#0E1A2B] md:text-4xl">
             {title}
           </h2>
 
@@ -45,11 +45,11 @@ export default function ServiceInformationSection({
                 {String(index + 1).padStart(2, '0')}
               </span>
 
-              <h3 className="mt-2 text-xl font-bold text-[#160A0A]">
+              <h3 className="mt-2 text-xl font-bold text-[#0E1A2B]">
                 {item.title}
               </h3>
 
-              <p className="mt-3 text-[15px] leading-8 text-[#160A0A]/75">
+              <p className="mt-3 text-[15px] leading-8 text-[#0E1A2B]/75">
                 {item.description}
               </p>
             </article>

@@ -138,7 +138,7 @@ export default async function LegalServicesPage({
   return (
     <>
       <ServicePageSeo locale={lang} path="/legal-services" copy={PAGE_SEO.legalServices} faqs={additionalContent.faqs} />
-    <main className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
+    <main className="min-h-screen bg-white text-[#0E1A2B]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
       <LegalServicesHero locale={lang} copy={copy} />
 
       <LegalPracticeNav areas={legalAreas} isArabic={isArabic} />

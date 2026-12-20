@@ -64,7 +64,7 @@ export default function OurClientsGrid() {
           </p>
           <h2
             id="our-clients-heading"
-            className="mt-3 text-2xl font-bold leading-tight text-[#160A0A] sm:text-3xl"
+            className="mt-3 text-2xl font-bold leading-tight text-[#0E1A2B] sm:text-3xl"
           >
             {isArabic ? "ثقة المؤسسات الرائدة" : "Trusted by Leading Organizations"}
           </h2>
@@ -74,7 +74,7 @@ export default function OurClientsGrid() {
           {clientLogos.map(({ src, alt }) => (
             <li
               key={typeof src === "string" ? src : src.src}
-              className="flex aspect-[5/3] items-center justify-center border border-[#160A0A]/[0.08] bg-white p-4 sm:p-5"
+              className="flex aspect-[5/3] items-center justify-center border border-[#0E1A2B]/[0.08] bg-white p-4 sm:p-5"
             >
               <Image
                 src={src}

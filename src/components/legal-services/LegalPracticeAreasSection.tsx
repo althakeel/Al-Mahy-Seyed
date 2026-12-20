@@ -31,9 +31,9 @@ export default function LegalPracticeAreasSection({
               <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">{badge}</p>
             </div>
-            <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{title}</h2>
+            <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-[#160A0A]/55">{summary}</p>
+          <p className="max-w-md text-sm leading-6 text-[#0E1A2B]/55">{summary}</p>
         </div>
 
         <div className="flex flex-col gap-12 md:gap-14 lg:gap-16">

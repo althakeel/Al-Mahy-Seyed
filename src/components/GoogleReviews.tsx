@@ -177,24 +177,24 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
             <span className="h-px w-12 bg-[#B38D42]/60" aria-hidden="true" />
           </div>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#160A0A] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-bold text-[#0E1A2B] md:text-4xl">
             {pageContent.title}
           </h2>
 
           <div className="mx-auto mt-4 h-px w-16 bg-[#B38D42]/55" aria-hidden="true" />
 
-          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#160A0A]/65 md:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#0E1A2B]/65 md:text-base">
             {locale === 'ar' ? 'اقرأ ما يقوله عملاؤنا عن تجربتهم مع فريقنا والثقة التي منحوها لنا.' : 'Read what our clients say about their trustable experience with our team.'}
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-[#160A0A]/75">
+          <p className="mx-auto mt-3 max-w-2xl text-base text-[#0E1A2B]/75">
             {pageContent.subtitle}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-[#160A0A]/70">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-[#0E1A2B]/70">
             <StarRow />
-            <span className="font-semibold text-[#160A0A]">{reviewsData.rating.toFixed(1)}</span>
+            <span className="font-semibold text-[#0E1A2B]">{reviewsData.rating.toFixed(1)}</span>
             <span>{pageContent.ratingOnGoogle}</span>
-            <span className="text-[#160A0A]/50">
+            <span className="text-[#0E1A2B]/50">
               ({reviewsData.totalReviews} {pageContent.reviewsLabel})
             </span>
           </div>
@@ -230,17 +230,17 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-bold text-[#160A0A]">{review.name}</h3>
+                  <h3 className="truncate text-sm font-bold text-[#0E1A2B]">{review.name}</h3>
                   <div className={`mt-1 ${isArabic ? 'flex justify-end' : ''}`}>
                     <StarRow count={review.rating} size="sm" />
                   </div>
-                  <p className="mt-1 text-[11px] text-[#160A0A]/45">{review.date}</p>
+                  <p className="mt-1 text-[11px] text-[#0E1A2B]/45">{review.date}</p>
                 </div>
               </div>
 
               <p
-                className={`relative mt-4 text-[14px] leading-[1.75] text-[#160A0A]/78 ${isArabic ? 'text-right' : 'text-left'}`}
-                style={{ fontFamily: 'Georgia, serif' }}
+                className={`relative mt-4 text-[14px] leading-[1.75] text-[#0E1A2B]/78 ${isArabic ? 'text-right' : 'text-left'}`}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 {review.text}
               </p>
@@ -269,7 +269,7 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
             <span>{pageContent.viewAllReviews}</span>
             <ExternalLinkIcon />
           </a>
-          <p className={`mt-3 flex items-center gap-1.5 text-sm text-[#160A0A]/55 ${isArabic ? 'flex-row-reverse' : ''}`}>
+          <p className={`mt-3 flex items-center gap-1.5 text-sm text-[#0E1A2B]/55 ${isArabic ? 'flex-row-reverse' : ''}`}>
             <span>{pageContent.verifiedReviewsPrefix}</span>
             <GoogleWordmark />
           </p>

@@ -288,7 +288,7 @@ export default function PricingPackagesCarousel({
         dir={isArabic ? 'rtl' : 'ltr'}
         className="rounded-[20px] bg-[#B38D42]/55 p-px text-white shadow-[0_16px_48px_rgba(4,8,12,0.55)]"
       >
-        <div className="overflow-hidden rounded-[19px] bg-[#160A0A]">
+        <div className="overflow-hidden rounded-[19px] bg-[#0E1A2B]">
           <div
             className="relative overflow-hidden border-b border-[#B38D42]/45 px-5 py-5 text-center text-white"
             style={{ backgroundImage: pkg.headerGradient }}
@@ -308,10 +308,10 @@ export default function PricingPackagesCarousel({
             </p>
             <div className="min-w-[580px] sm:min-w-[640px] lg:min-w-0">
               <div className="grid gap-0 lg:grid-cols-[1.65fr_1.35fr]">
-              <div className="border-b border-[#B38D42]/40 bg-[#100B0B] px-5 py-4 text-center text-sm font-extrabold uppercase tracking-[0.12em] text-[#B38D42] lg:border-e lg:border-[#B38D42]/40">
+              <div className="border-b border-[#B38D42]/40 bg-[#0A1422] px-5 py-4 text-center text-sm font-extrabold uppercase tracking-[0.12em] text-[#B38D42] lg:border-e lg:border-[#B38D42]/40">
                 {caseTypeLabel}
               </div>
-              <div className="grid grid-cols-3 border-b border-[#B38D42]/40 bg-[#100B0B]/80 text-center text-[10px] font-bold uppercase tracking-[0.06em] text-white/90 sm:text-[11px] sm:tracking-[0.08em]">
+              <div className="grid grid-cols-3 border-b border-[#B38D42]/40 bg-[#0A1422]/80 text-center text-[10px] font-bold uppercase tracking-[0.06em] text-white/90 sm:text-[11px] sm:tracking-[0.08em]">
                 <div className="border-e border-[#B38D42]/35">{renderColumnHeader(resolvedColumns[0])}</div>
                 <div className="border-e border-[#B38D42]/35">{renderColumnHeader(resolvedColumns[1])}</div>
                 <div>{renderColumnHeader(resolvedColumns[2])}</div>
@@ -320,7 +320,7 @@ export default function PricingPackagesCarousel({
               {tableRows.map(({ item, index, payment }) => (
                 <div key={item.title} className="contents">
                   <div
-                    className="group/case border-t border-[#B38D42]/35 bg-[#160A0A] px-4 py-3.5 text-white/95 odd:bg-[#100B0B]/55 lg:border-e lg:border-[#B38D42]/35"
+                    className="group/case border-t border-[#B38D42]/35 bg-[#0E1A2B] px-4 py-3.5 text-white/95 odd:bg-[#0A1422]/55 lg:border-e lg:border-[#B38D42]/35"
                     onMouseEnter={() => setHoveredRowKey(`${item.title}-${index}`)}
                     onMouseLeave={() => setHoveredRowKey(null)}
                   >
@@ -348,11 +348,11 @@ export default function PricingPackagesCarousel({
                     ) : null}
                   </div>
                   {noteRowIndex !== false && index === noteRowIndex ? (
-                    <div className="flex min-h-16 items-center justify-center border-t border-[#B38D42]/35 bg-[#100B0B]/40 px-4 py-3 text-center text-[11px] font-semibold leading-5 text-white/85">
+                    <div className="flex min-h-16 items-center justify-center border-t border-[#B38D42]/35 bg-[#0A1422]/40 px-4 py-3 text-center text-[11px] font-semibold leading-5 text-white/85">
                       {pkg.note}
                     </div>
                   ) : payment ? (
-                    <div className="grid grid-cols-3 border-t border-[#B38D42]/35 bg-[#160A0A] text-center text-[12px] font-semibold text-white/90 even:bg-[#100B0B]/35">
+                    <div className="grid grid-cols-3 border-t border-[#B38D42]/35 bg-[#0E1A2B] text-center text-[12px] font-semibold text-white/90 even:bg-[#0A1422]/35">
                       <div className="flex min-h-12 items-center justify-center border-e border-[#B38D42]/35 px-2 py-2">{renderPaymentValue(payment[paymentColumnOrder[0]])}</div>
                       <div className="flex min-h-12 items-center justify-center border-e border-[#B38D42]/35 px-2 py-2">{renderPaymentValue(payment[paymentColumnOrder[1]])}</div>
                       <div className="flex min-h-12 items-center justify-center px-2 py-2">{renderPaymentValue(payment[paymentColumnOrder[2]])}</div>
@@ -388,7 +388,7 @@ export default function PricingPackagesCarousel({
               onClick={goPrev}
               onPointerDown={(event) => event.stopPropagation()}
               aria-label={isArabic ? 'الشريحة السابقة' : 'Previous slide'}
-              className="cursor-pointer rounded-full border border-[#B38D42]/55 bg-[#160A0A]/90 p-2 text-[#B38D42] shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition hover:border-[#B38D42]/75 hover:bg-[#B38D42]/10"
+              className="cursor-pointer rounded-full border border-[#B38D42]/55 bg-[#0E1A2B]/90 p-2 text-[#B38D42] shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition hover:border-[#B38D42]/75 hover:bg-[#B38D42]/10"
             >
               <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12.5 4.5 7 10l5.5 5.5" />
@@ -408,7 +408,7 @@ export default function PricingPackagesCarousel({
               onClick={goNext}
               onPointerDown={(event) => event.stopPropagation()}
               aria-label={isArabic ? 'الشريحة التالية' : 'Next slide'}
-              className="cursor-pointer rounded-full border border-[#B38D42]/55 bg-[#160A0A]/90 p-2 text-[#B38D42] shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition hover:border-[#B38D42]/75 hover:bg-[#B38D42]/10"
+              className="cursor-pointer rounded-full border border-[#B38D42]/55 bg-[#0E1A2B]/90 p-2 text-[#B38D42] shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition hover:border-[#B38D42]/75 hover:bg-[#B38D42]/10"
             >
               <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m7.5 4.5 5.5 5.5-5.5 5.5" />
