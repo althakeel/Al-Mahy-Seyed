@@ -15,19 +15,19 @@ import ExpertReportsInlineCta from '@/components/expert-reports/ExpertReportsInl
 
 const galleryImages = [
   {
-    src: '/assets/bannerSlider/hero-team-presentation.png',
+    src: '/assets/bannerSlider/hero-team-presentation.webp',
     alt: 'Financial Analysis',
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.png',
+    src: '/assets/bannerSlider/hero-team-presentation.webp',
     alt: 'Legal Expert',
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.png',
+    src: '/assets/bannerSlider/hero-team-presentation.webp',
     alt: 'Forensic Accounting',
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.png',
+    src: '/assets/bannerSlider/hero-team-presentation.webp',
     alt: 'Arbitration',
   },
 ];

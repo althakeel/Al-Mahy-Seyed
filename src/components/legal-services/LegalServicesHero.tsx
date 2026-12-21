@@ -9,7 +9,7 @@ function ArrowIcon({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-const LEGAL_SERVICES_HERO_BG = '/assets/banner/legal-services-hero-bg.jpg';
+const LEGAL_SERVICES_HERO_BG = '/assets/banner/legal-services-hero-bg.webp';
 
 interface LegalServicesHeroProps {
   locale: Locale;

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const ACCOUNTING_HERO_BG = '/assets/services/accounting-hero-bg.jpg';
+const ACCOUNTING_HERO_BG = '/assets/services/accounting-hero-bg.webp';
 
 function ArrowIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (

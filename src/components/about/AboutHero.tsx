@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Locale } from '@/lib/translations';
 
-const HERO_IMAGE = '/assets/bannerSlider/hero-team-group-v6.png';
+const HERO_IMAGE = '/assets/bannerSlider/hero-team-group-v6.webp';
 
 function ArrowIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (

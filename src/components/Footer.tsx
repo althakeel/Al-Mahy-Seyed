@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { translations, Locale } from '@/lib/translations';
 import { getLocalizedPathname, resolveLocale } from '@/lib/utils';
-import Logo from '@/assets/logo/logo.png';
+import Logo from '@/assets/logo/logo.webp';
 
 const contactLinks = [
   {
@@ -207,7 +207,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       {/* CTA Section */}
       <section className="relative min-h-[420px] overflow-hidden">
         <Image
-          src="/assets/footer-cta-bg.png"
+          src="/assets/footer-cta-bg.webp"
           alt=""
           fill
           priority={false}

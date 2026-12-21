@@ -8,17 +8,17 @@ export type LegalArea = {
 };
 
 const images = {
-  arbitration: '/assets/bannerSlider/hero-office-collaboration.png',
+  arbitration: '/assets/bannerSlider/hero-office-collaboration.webp',
   bankruptcy: '/assets/services/legal-team-v6.webp',
   civil: '/assets/services/legal-team-v6.webp',
-  competition: '/assets/bannerSlider/hero-office-collaboration.png',
+  competition: '/assets/bannerSlider/hero-office-collaboration.webp',
   criminal: '/assets/services/legal-team-v6.webp',
   realEstate: '/assets/services/legal-team-v6.webp',
   maritime: '/assets/services/legal-team-v6.webp',
   family: '/assets/services/legal-team-v6.webp',
   insurance: '/assets/services/legal-team-v6.webp',
   ip: '/assets/services/legal-team-v6.webp',
-  employment: '/assets/bannerSlider/hero-office-collaboration.png',
+  employment: '/assets/bannerSlider/hero-office-collaboration.webp',
   injury: '/assets/services/legal-team-v6.webp',
   wills: '/assets/services/legal-team-v6.webp',
   corporate: '/assets/services/corporate-team.webp',

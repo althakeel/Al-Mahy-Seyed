@@ -37,11 +37,11 @@ export default function AdvisoryServicePage({
   const actions = { lang, isArabic, contactLabel: isArabic ? 'تواصل معنا' : 'Contact Us' };
   const photo = tax
     ? {
-        src: '/assets/bannerSlider/hero-office-collaboration.png',
+        src: '/assets/bannerSlider/hero-office-collaboration.webp',
         alt: isArabic ? 'فريق الماحي يراجع المستندات في المكتب' : 'Almahy team reviewing documents in the office',
       }
     : {
-        src: '/assets/bannerSlider/hero-team-presentation.png',
+        src: '/assets/bannerSlider/hero-team-presentation.webp',
         alt: isArabic ? 'فريق الماحي يناقش مخطط العمل خلال اجتماع' : 'Almahy team discussing a workflow chart in a meeting',
       };
 

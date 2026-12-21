@@ -31,7 +31,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "أمين كامل",
     roleEn: "Chief Financial Officer",
     roleAr: "المدير المالي",
-    image: "/images/team/amin-kamel.png",
+    image: "/images/team/amin-kamel.webp",
     slug: "amin-kamel",
   },
   {
@@ -49,7 +49,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "ماجد نافع",
     roleEn: "Legal Consultant",
     roleAr: "مستشار قانوني",
-    image: "/images/team/team-02.png",
+    image: "/images/team/team-02.webp",
     slug: "maged-nafea",
   },
   {
@@ -58,7 +58,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "ناصف عبد العال",
     roleEn: "Legal Consultant",
     roleAr: "مستشار قانوني",
-    image: "/images/team/team-08.png",
+    image: "/images/team/team-08.webp",
     slug: "nasef-abdel-aal",
   },
   {
@@ -85,7 +85,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "محمود عبد الفضيل",
     roleEn: "Legal Consultant",
     roleAr: "مستشار قانوني",
-    image: "/images/team/team-10.png",
+    image: "/images/team/team-10.webp",
     slug: "mahmoud-abdel-fadeel",
   },
   {
@@ -112,7 +112,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "عبد الرحمن مطر",
     roleEn: "Legal Advisor",
     roleAr: "مستشار قانوني",
-    image: "/images/team/abdel-rahman-matar.jpg",
+    image: "/images/team/abdel-rahman-matar.webp",
     slug: "abdel-rahman-matar",
   },
   {
@@ -130,7 +130,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "روهيث ساغار م",
     roleEn: "Full Stack Developer",
     roleAr: "مطور برمجيات متكامل",
-    image: "/images/team/ROHI.png",
+    image: "/images/team/ROHI.webp",
     slug: "rohith-sagar-m",
   },
   {
@@ -139,7 +139,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "أمريثا",
     roleEn: "Full Stack Developer",
     roleAr: "مطورة برمجيات متكاملة",
-    image: "/images/team/team-03.png",
+    image: "/images/team/team-03.webp",
     slug: "amritha",
   },
   {
@@ -148,7 +148,7 @@ export const team: TeamMemberCard[] = [
     nameAr: "روكي",
     roleEn: "Customer Support",
     roleAr: "دعم العملاء",
-    image: "/images/team/team-12.png",
+    image: "/images/team/team-12.webp",
     slug: "rocky-cs",
   },
 ];
