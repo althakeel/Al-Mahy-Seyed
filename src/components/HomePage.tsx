@@ -11,6 +11,7 @@ import ServicesSection from "@/components/ServicesSection";
 import GoogleReviews from "@/components/GoogleReviews";
 import Stats from "@/components/Stats";
 import ClientLogosMarquee from "@/components/ClientLogosMarquee";
+import HomeIndustriesStrip from "@/components/industries/HomeIndustriesStrip";
 import AboutSectionWithVideo from "@/components/AboutSectionWithVideo";
 import HeroLegalSearchPanel from "@/components/HeroLegalSearchPanel";
 import HeroBackgroundSlider from "@/components/HeroBackgroundSlider";
@@ -167,6 +168,8 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
       />
 
       <ServicesSection locale={lang} />
+
+      <HomeIndustriesStrip locale={lang} />
 
       <Stats locale={lang} />
       <WhyChooseAlmahy locale={lang} />

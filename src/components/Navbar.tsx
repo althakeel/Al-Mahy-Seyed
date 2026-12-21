@@ -285,6 +285,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
   const navLinks = [
     { href: `/${lang}`, label: t.home, exact: true },
     { href: `/${lang}/services`, label: t.ourServices },
+    { href: `/${lang}/industries`, label: lang === 'ar' ? 'القطاعات' : 'Industries' },
     { href: `/${lang}/pricing-table`, label: t.pricing },
     { href: `/${lang}/blogs`, label: t.blogs },
     { href: `/${lang}/legal-news`, label: lang === 'ar' ? 'الأخبار القانونية' : 'Legal News' },
