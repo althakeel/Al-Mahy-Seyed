@@ -36,8 +36,8 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     path: '',
     titleEn: 'Home',
     titleAr: 'الرئيسية',
-    descriptionEn: 'Almahy Legal Services trusted law firm in Dubai with 15+ years of excellence.',
-    descriptionAr: 'الماحي للخدمات القانونية شركة محاماة موثوقة في دبي بخبرة تزيد عن 15 عامًا.',
+    descriptionEn: 'Almahy Legal Services trusted law firm in Dubai with 25+ years of excellence.',
+    descriptionAr: 'الماحي للخدمات القانونية شركة محاماة موثوقة في دبي بخبرة تزيد عن 25 عامًا.',
     keywords: ['law firm', 'dubai', 'uae', 'legal'],
   },
   {

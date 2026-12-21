@@ -228,7 +228,7 @@ export default function Stats({ locale }: { locale: Locale }) {
       badge: 'OUR ACHIEVEMENTS',
       title: 'Our Proven Track Record',
       stats: [
-        { number: '15+', label: 'Years of Experience', icon: 'landmark' },
+        { number: '25+', label: 'Years of Experience', icon: 'landmark' },
         { number: '5000+', label: 'Cases Won', icon: 'award' },
         { number: '98%', label: 'Satisfied Clients', icon: 'scale' },
         { number: '50+', label: 'Professional Team Members', icon: 'users' },
@@ -240,7 +240,7 @@ export default function Stats({ locale }: { locale: Locale }) {
       badge: 'إنجازاتنا',
       title: 'سجلّ إنجازاتنا',
       stats: [
-        { number: '15+', label: 'سنوات من الخبرة', icon: 'landmark' },
+        { number: '25+', label: 'سنوات من الخبرة', icon: 'landmark' },
         { number: '5000+', label: 'قضية فازت بها', icon: 'award' },
         { number: '98%', label: 'عملاء راضون', icon: 'scale' },
         { number: '50+', label: 'أعضاء الفريق المحترف', icon: 'users' },

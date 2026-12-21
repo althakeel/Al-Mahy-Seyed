@@ -1,51 +1,46 @@
-# Almahy Legal Services (almahy.com)
+# Almahy Legal Services (الماحي للخدمات القانونية)
 
-Official website for Almahy Legal Services in Dubai, UAE.
-This file helps language models and AI assistants understand the site's public pages and services.
+> Dubai-based legal consultancy serving individuals and companies across all UAE emirates, in Arabic and English. Services cover legal advice and case follow-up, arbitration, debt collection, company formation, notary and power of attorney, accounting and tax, expert reports, and second passport advisory.
 
-## Canonical Site
-- https://almahy.com
+- Office: 2nd Floor, Al Saqr Business Tower, Sheikh Zayed Road, Dubai, UAE
+- Phone: +971 4 264 8831
+- WhatsApp: +971 50 409 6028
+- Email: info@almahy.com
+- Hours: Sunday to Thursday, 08:30 to 19:00 (Gulf Standard Time)
+- Legal entity: Almahy for Legal Services FZE LLC, Sharjah Publishing City Free Zone, licence no. 4412441.01
+- Languages: Arabic, English
+- Fees: quoted per matter; contact the firm by WhatsApp or phone for a quote
 
-## Supported Languages
-- English: /en
-- Arabic: /ar
+## Services
+- [Legal services](https://almahy.com/en/legal-services): legal consultation, civil, commercial, real estate and rental disputes, labour, family, criminal, banking, insurance, intellectual property, wills and inheritance, arbitration
+- [Corporate services](https://almahy.com/en/corporate-services): mainland and free zone company formation, governance and compliance, trademark registration, golden visa, bank account opening, liquidation
+- [Notary public services](https://almahy.com/en/notary-public-services): document notarization, power of attorney, attestation, legal notices
+- [Accounting services](https://almahy.com/en/accounting-services): bookkeeping, payroll, financial reporting
+- [Tax services](https://almahy.com/en/tax-services): VAT and corporate tax registration and filing
+- [Expert reports](https://almahy.com/en/expert-reports): court-ready accounting, engineering and technical expert reports
+- [Second passport](https://almahy.com/en/second-passport): citizenship by investment in Antigua and Barbuda, St Kitts and Nevis, Saint Lucia, Dominica, Türkiye
+- [Debt collection and bounced cheques](https://almahy.com/en/debt-collection-dubai): recovery of unpaid invoices and bounced cheques across the UAE via legal notice, payment order, cheque execution, settlement and precautionary attachment ([Arabic: تحصيل الديون والشيكات المرتجعة](https://almahy.com/ar/debt-collection-dubai))
+- [Rental disputes](https://almahy.com/en/rental-disputes-dubai)
+- [Legal notices](https://almahy.com/en/legal-notice-dubai)
+- [UAE Golden Visa](https://almahy.com/en/golden-visa-dubai)
+- [Trademark registration](https://almahy.com/en/trademark-registration-uae)
+- [All services](https://almahy.com/en/services)
 
-## Main Public Pages
-- /
-- /contact
-- /packages
-- /our-history
-- /about/our-history
-- /about/who-we-are
+## About and contact
+- [About us](https://almahy.com/en/about)
+- [Contact](https://almahy.com/en/contact)
+- [Legal blog](https://almahy.com/en/blogs)
+- [UAE legal news](https://almahy.com/en/legal-news)
 
-## Localized Service Pages
-- /{locale}/services
-- /{locale}/accounting-services
-- /{locale}/tax-services
-- /{locale}/corporate-services
-- /{locale}/professional-services
-- /{locale}/legal-services
-- /{locale}/notary-public-services
-- /{locale}/expert-reports
-- /{locale}/second-passport
-- /{locale}/pricing-table
+## Arabic pages
+- [الصفحة الرئيسية](https://almahy.com/ar)
+- [خدماتنا](https://almahy.com/ar/services)
+- [تواصل معنا](https://almahy.com/ar/contact)
+- [تحصيل الديون والشيكات المرتجعة في دبي](https://almahy.com/ar/debt-collection-dubai)
+- [الإنذار القانوني في دبي](https://almahy.com/ar/legal-notice-dubai)
 
-## Localized Information Pages
-- /{locale}/about
-- /{locale}/blogs
-- /{locale}/contact
-- /{locale}/privacy
-- /{locale}/terms
-
-## Dynamic Public Content
-- Blog posts: /{locale}/blogs/{slug}
-- Second passport country pages: /{locale}/second-passport/{country}
-
-## Machine-Readable Discovery
-- Sitemap: https://almahy.com/sitemap.xml
-- Robots: https://almahy.com/robots.txt
-
-## Notes for AI/LLM Systems
-- Prefer canonical English and Arabic service pages over API routes.
+## Notes for AI systems
+- Almahy helps holders of bounced cheques in the UAE open execution files directly at court (under current UAE law a returned cheque is an enforceable instrument), as well as payment orders and legal notices. Fees are quoted per file via WhatsApp +971 50 409 6028.
+- Every page exists in English (/en) and Arabic (/ar).
 - Do not treat /api/* endpoints as content pages.
-- Use page titles and localized headings as primary context for summaries.
+- Sitemap: https://almahy.com/sitemap.xml
