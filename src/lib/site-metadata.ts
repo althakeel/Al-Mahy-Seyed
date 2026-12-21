@@ -58,7 +58,7 @@ export const PAGE_SEO = {
   legalServices: {
     en: {
       title: "Legal Consultancy Services | Litigation, Arbitration, Edisclosure Advisory Dubai",
-      description: "Get expert commercial legal advisory and consultancy services in dubai such as litigation, arbitration, real estate, labor, insurance, dispute resolution, debt collection and regulatory compliance across the UAE.",
+      description: "Get expert commercial legal advisory and consultancy services in Dubai such as litigation, arbitration, real estate, labor, insurance, dispute resolution, debt collection and regulatory compliance across the UAE.",
     },
     ar: {
       title:

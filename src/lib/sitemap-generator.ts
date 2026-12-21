@@ -1,5 +1,7 @@
 
 import type { MetadataRoute } from 'next';
+import { listLegalNews } from '@/lib/legal-news-server';
+import { SHOW_PRICING } from '@/lib/feature-flags';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
 import {
   getSiteUrl,
@@ -135,13 +137,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pricing and service packages
 
-  entries.push(
-    ...createLocalizedEntries(
-      baseUrl,
-      '/pricing-table',
-      0.8,
-    ),
-  );
+  if (SHOW_PRICING) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        '/pricing-table',
+        0.8,
+      ),
+    );
+  }
 
   // ======================================
   // 3. BLOGS
@@ -203,6 +207,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // ======================================
+
+  // Individual published legal news articles
+  try {
+    const news = await listLegalNews();
+
+    for (const article of news) {
+      if (!article.slug || article.status !== 'published') continue;
+
+      const modified = new Date(
+        article.updatedAt || article.createdAt || article.date
+      );
+
+      entries.push(
+        ...createLocalizedEntries(
+          baseUrl,
+          `/legal-news/${encodeURIComponent(article.slug)}`,
+          0.7,
+          Number.isFinite(modified.getTime())
+            ? modified
+            : undefined,
+        ),
+      );
+    }
+  } catch (error) {
+    console.error(
+      'Sitemap legal news loading failed.',
+      error,
+    );
+  }
+
   // 5. WHO ARE WE / ABOUT US
   // ======================================
 

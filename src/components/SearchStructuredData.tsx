@@ -1,23 +1,21 @@
-import Script from 'next/script';
-
-const DEFAULT_SITE_URL = 'https://almahy.com';
-
-const getBaseUrl = () => {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL;
-  return configuredUrl.replace(/\/$/, '');
-};
-
+import JsonLd from '@/components/structured-data/JsonLd';
+import { getSiteUrl } from '@/lib/site-metadata';
+import { getWebsiteId, getOrganizationId } from '@/lib/structured-data-builders';
 interface SearchStructuredDataProps {
   locale: 'en' | 'ar';
 }
 
 export default function SearchStructuredData({ locale }: SearchStructuredDataProps) {
-  const baseUrl = getBaseUrl();
+  const baseUrl = getSiteUrl();
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: locale === 'ar' ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services',
-    url: `${baseUrl}/${locale}`,
+    '@id': getWebsiteId(),
+    name: 'Almahy Legal Services',
+    alternateName: 'Almahy',
+    url: baseUrl + '/',
+    inLanguage: ['en-AE', 'ar-AE'],
+    publisher: { '@id': getOrganizationId() },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -28,11 +26,5 @@ export default function SearchStructuredData({ locale }: SearchStructuredDataPro
     },
   };
 
-  return (
-    <Script
-      id={`search-schema-${locale}`}
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd id={'search-schema-' + locale} data={schema} />;
 }
