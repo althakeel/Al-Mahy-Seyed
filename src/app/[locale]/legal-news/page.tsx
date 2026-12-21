@@ -1,6 +1,7 @@
 import BlogsArticleGrid from '@/components/blogs/BlogsArticleGrid';
 import BlogsExploreCard from '@/components/blogs/BlogsExploreCard';
 import BlogsHero from '@/components/blogs/BlogsHero';
+import LinkedInFeedSection from '@/components/linkedin/LinkedInFeedSection';
 import { newsCategory, newsTitle, newsUnavailableMessage } from '@/lib/legal-news-data';
 import { listLegalNews, newsUnavailable } from '@/lib/legal-news-server';
 import { buildPageMetadata } from '@/lib/site-metadata';
@@ -55,6 +56,7 @@ export default async function LegalNewsPage({ params }: Props) {
             readMoreLabel={isRTL ? 'اقرأ المزيد' : 'Read more'} isLoading={false} />}
         </div>
       </section>
+      <LinkedInFeedSection locale={lang} />
     </main>
   );
 }

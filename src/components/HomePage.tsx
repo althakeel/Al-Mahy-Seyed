@@ -14,6 +14,7 @@ import ClientLogosMarquee from "@/components/ClientLogosMarquee";
 import AboutSectionWithVideo from "@/components/AboutSectionWithVideo";
 import HeroLegalSearchPanel from "@/components/HeroLegalSearchPanel";
 import HeroBackgroundSlider from "@/components/HeroBackgroundSlider";
+import LinkedInFeedSection from "@/components/linkedin/LinkedInFeedSection";
 import { getHeroSlides } from "@/lib/hero-slides";
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -171,6 +172,7 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
 
       <HomeBlogs locale={lang} />
       {latestNews}
+      <LinkedInFeedSection locale={lang} />
 
       <FAQ locale={lang} />
     </div>
