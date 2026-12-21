@@ -51,12 +51,12 @@ export default function ExpertReportsServicesSection({
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           <div className="flex flex-col gap-4 md:gap-6">
             {images.slice(0, 2).map((image) => (
-              <GalleryCard key={image.src} image={image} />
+              <GalleryCard key={image.alt} image={image} />
             ))}
           </div>
           <div className="flex flex-col gap-4 md:gap-6">
             {images.slice(2, 4).map((image) => (
-              <GalleryCard key={image.src} image={image} />
+              <GalleryCard key={image.alt} image={image} />
             ))}
           </div>
         </div>

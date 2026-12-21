@@ -19,7 +19,7 @@ export default function LegalPracticeAreasSection({
   isArabic,
 }: LegalPracticeAreasSectionProps) {
   return (
-    <section id="practice-areas" className="scroll-mt-24 bg-white py-14 md:py-16">
+    <section id="practice-areas" className="scroll-mt-48 bg-white py-14 md:py-16">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div
           className={`mb-10 flex flex-col gap-4 border-b border-[#B38D42]/15 pb-8 md:flex-row md:items-end md:justify-between ${
@@ -33,7 +33,7 @@ export default function LegalPracticeAreasSection({
             </div>
             <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-[#0E1A2B]/55">{summary}</p>
+          <p className="max-w-md text-sm leading-6 text-[#0E1A2B]/75">{summary}</p>
         </div>
 
         <div className="flex flex-col gap-12 md:gap-14 lg:gap-16">

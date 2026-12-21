@@ -1,6 +1,37 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
+import Link from 'next/link';
 import Image from 'next/image';
 import { LegalArea } from '@/lib/legal-services-content';
 
+function linkedText(text: string, ar: boolean) {
+  const links = ar
+    ? [
+        ['استرداد الأصول', 'expert-reports'],
+        ['خدمات قانونية تجارية', 'corporate-services'],
+        ['الرخص التجارية', 'corporate-services'],
+      ]
+    : [
+        ['asset recovery', 'expert-reports'],
+        ['commercial legal services', 'corporate-services'],
+        ['business licenses', 'corporate-services'],
+      ];
+  const match = links.find(([phrase, path]) => (SHOW_CORPORATE_SERVICES || path !== 'corporate-services') && text.includes(phrase));
+  if (!match) return text;
+  const [phrase, path] = match;
+  const [before, after] = text.split(phrase);
+  return (
+    <>
+      {before}
+      <Link
+        className="font-medium text-[#805b1d] underline underline-offset-4"
+        href={(ar ? '/ar/' : '/en/') + path}
+      >
+        {phrase}
+      </Link>
+      {after}
+    </>
+  );
+}
 interface PracticeAreaCardProps {
   area: LegalArea;
   number: string;
@@ -19,8 +50,9 @@ export default function PracticeAreaCard({
   return (
     <article
       id={area.id}
-      className={`practice-area-card group scroll-mt-28 ${isArabic ? 'text-right' : 'text-left'}`}
+      className={`practice-area-card group scroll-mt-48 ${isArabic ? 'text-right' : 'text-left'}`}
     >
+      <span id={area.fragment} className="block scroll-mt-48" />
       <div
         className={`flex flex-col gap-6 lg:items-center lg:gap-10 lg:flex-row ${
           reversed ? 'lg:flex-row-reverse' : ''
@@ -30,7 +62,7 @@ export default function PracticeAreaCard({
           <div className="relative aspect-[16/10]">
             <Image
               src={imageUrl}
-              alt={area.title}
+              alt={isArabic ? 'فريق الماحي في المكتب' : 'Almahy team in the office'}
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               sizes="(max-width: 1024px) 100vw, 46vw"
@@ -50,7 +82,7 @@ export default function PracticeAreaCard({
           <div className="mt-4 space-y-3">
             {area.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-sm leading-7 text-[#0E1A2B]/72 md:text-[15px]">
-                {paragraph}
+                {linkedText(paragraph, isArabic)}
               </p>
             ))}
           </div>

@@ -100,7 +100,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
     <>
       <section className="relative flex min-h-[460px] flex-col overflow-hidden text-white max-md:h-auto sm:min-h-[500px] md:block md:h-[min(560px,calc(100svh-88px))]">
         <Image
-          src="/assets/banner/services-hero-bg.jpg"
+          src="/assets/banner/services-hero-bg.webp"
           alt=""
           fill
           priority

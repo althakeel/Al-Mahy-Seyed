@@ -1,55 +1,64 @@
-import agh from "./AGH-LOGO.png";
-import ahmTourism from "./AHM Tourism.png";
-import azemco from "./AZEMCO \u2013 Al Zarooni.png";
-import abuDhabiHotels from "./Abu Dhabi National Hotels.png";
-import agiomix from "./Agiomix.png";
-import alAmoudi from "./Al Amoudi Business Group.png";
-import alThakeel from "./Al Thakeel General Trading.png";
-import alayeli from "./Alayeli Real Estate LLC.png";
-import bpGamma from "./BP Gamma Medical Supplies and Equipment.png";
-import blackark from "./Blackark.png";
-import dntFoods from "./DNT Foods.png";
-import drPartners from "./DR Partners.png";
-import dermaCare from "./Derma Care International.png";
-import futureSolutions from "./FBS \u2013 Future Solutions.png";
-import giantMigration from "./Giant Migration.png";
-import gulfBeam from "./Gulf Beam Cargo.png";
-import iskander from "./Iskander Gallery.png";
-import jurisera from "./Jurisera.png";
-import kaar from "./Kaar.png";
-import kayan from "./Kayan Management Consultancy.png";
-import liftkom from "./Liftkom.png";
-import webRidge from "./Logo-WebRidge.web.png";
-import meib from "./MEIB \u2013.png";
-import medisure from "./Medisure Medical Supplies.png";
-import megaTechnology from "./Mega Technology.png";
-import nikols from "./Nikols Group.png";
-import nileSoft from "./NileSoft.png";
-import nuvola from "./Nuvola Ladies Salon.png";
-import powerAxes from "./Power Axes.png";
-import powerhouse from "./Powerhouse Real Estate.png";
-import qashio from "./Qashio.png";
-import rahal from "./Rahal Al Deyar Tourism.png";
-import rosmetic from "./Rosmetic Medical Center.png";
-import sedco from "./SEDCO Grain.png";
-import smx from "./SMX.png";
-import stada from "./STADA.png";
-import silverlake from "./Silverlake Apartments.png";
-import starbuzz from "./Starbuzz.png";
-import supremeFx from "./SupremeFX.png";
-import teLink from "./TE Link FZE.png";
-import trxAuto from "./TRX Auto Service.png";
-import timepiece from "./Timepiece 360.png";
-import trendLogistics from "./Trend Logistics.png";
-import monarch from "./[x] Monarch Beauty Salon.png";
-import arreat from "./arreat-logo-vertical.png";
-import blueTree from "./blue-tree-clinic.png";
-import contra from "./contra.web.png";
-import iTech from "./iTech Distribution.png";
-import images from "./images.png";
-import logoLight from "./logo_light.png";
-import metra from "./metra.png";
-import orion from "./orion.png";
+import agh from "./AGH-LOGO.webp";
+import ahmTourism from "./AHM Tourism.webp";
+import azemco from "./AZEMCO \u2013 Al Zarooni.webp";
+import abuDhabiHotels from "./Abu Dhabi National Hotels.webp";
+import agiomix from "./Agiomix.webp";
+import alAmoudi from "./Al Amoudi Business Group.webp";
+import alThakeel from "./Al Thakeel General Trading.webp";
+import alayeli from "./Alayeli Real Estate LLC.webp";
+import bpGamma from "./BP Gamma Medical Supplies and Equipment.webp";
+import blackark from "./Blackark.webp";
+import dntFoods from "./DNT Foods.webp";
+import drPartners from "./DR Partners.webp";
+import dermaCare from "./Derma Care International.webp";
+import futureSolutions from "./FBS \u2013 Future Solutions.webp";
+import giantMigration from "./Giant Migration.webp";
+import gulfBeam from "./Gulf Beam Cargo.webp";
+import iskander from "./Iskander Gallery.webp";
+import jurisera from "./Jurisera.webp";
+import kaar from "./Kaar.webp";
+import kayan from "./Kayan Management Consultancy.webp";
+import liftkom from "./Liftkom.webp";
+import webRidge from "./Logo-WebRidge.web.webp";
+import meib from "./MEIB \u2013.webp";
+import medisure from "./Medisure Medical Supplies.webp";
+import megaTechnology from "./Mega Technology.webp";
+import nikols from "./Nikols Group.webp";
+import nileSoft from "./NileSoft.webp";
+import nuvola from "./Nuvola Ladies Salon.webp";
+import powerAxes from "./Power Axes.webp";
+import powerhouse from "./Powerhouse Real Estate.webp";
+import qashio from "./Qashio.webp";
+import rahal from "./Rahal Al Deyar Tourism.webp";
+import rosmetic from "./Rosmetic Medical Center.webp";
+import sedco from "./SEDCO Grain.webp";
+import smx from "./SMX.webp";
+import stada from "./STADA.webp";
+import silverlake from "./Silverlake Apartments.webp";
+import starbuzz from "./Starbuzz.webp";
+import supremeFx from "./SupremeFX.webp";
+import teLink from "./TE Link FZE.webp";
+import trxAuto from "./TRX Auto Service.webp";
+import timepiece from "./Timepiece 360.webp";
+import trendLogistics from "./Trend Logistics.webp";
+import monarch from "./[x] Monarch Beauty Salon.webp";
+import arreat from "./arreat-logo-vertical.webp";
+import blueTree from "./blue-tree-clinic.webp";
+import contra from "./contra.web.webp";
+import iTech from "./iTech Distribution.webp";
+import images from "./images.webp";
+import logoLight from "./logo_light.webp";
+import metra from "./metra.webp";
+import orion from "./orion.webp";
+
+// Next's optimizer cannot resolve static paths with brackets or Unicode dashes.
+// Serve these lossless WebPs directly using the encoded static media URL.
+export function clientLogoProps(src: string | typeof agh) {
+  if (typeof src !== 'string' && /[\u005B\u005D\u2013]|%5B|%E2%80%93/i.test(src.src)) {
+    return { src: src.src.replaceAll('[', '%5B').replaceAll(']', '%5D'), unoptimized: true };
+  }
+  return { src };
+}
 
 export const newClientLogos = [
   { src: agh, alt: "AGH" },

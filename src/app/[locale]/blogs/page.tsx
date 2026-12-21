@@ -12,7 +12,7 @@ import {
 } from '@/lib/blogs-server';
 
 /** Static hero image — same on first paint and after data load (no API swap flash). */
-const BLOGS_HERO_BANNER = '/assets/banner/blogs-hero.jpg';
+const BLOGS_HERO_BANNER = '/assets/banner/blogs-hero.webp';
 
 export default async function BlogsPage({
   params,

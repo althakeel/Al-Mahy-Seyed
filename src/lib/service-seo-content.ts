@@ -124,81 +124,129 @@ export const serviceSeoContent = {
   "legal-services": {
     "en": {
       "eyebrow": "Our approach",
-      "title": "Legal consultation and case preparation",
+      "title": "How Our Legal Consultation and Case Preparation Process Works",
       "items": [
         {
-          "title": "Initial consultation",
-          "description": "Explain the dispute, your objectives and any upcoming deadlines. The consultation helps identify the relevant issues and possible next steps without promising a particular outcome."
+          "title": "Book a Legal Consultation",
+          "description": "Discuss your legal matter, concerns, objectives and any upcoming deadlines with our legal team. We assess the circumstances, identify key issues and explain the available options, potential risks and possible outcomes."
         },
         {
-          "title": "Documents to prepare",
-          "description": "Bring relevant contracts, notices, correspondence, identity documents and existing court papers. A chronological summary helps the team understand the matter."
+          "title": "Review and Prepare Case Documents",
+          "description": "Our team reviews the relevant contracts, legal notices, correspondence, supporting evidence and existing court documents. We help you understand your legal position and prepare for the appropriate course of action."
         },
         {
-          "title": "Next steps and timing",
-          "description": "The scope and timing depend on the facts, applicable procedures and competent authorities. Representation arrangements are subject to applicable licensing requirements."
+          "title": "Define the Legal Strategy and Next Steps",
+          "description": "We explain the recommended legal strategy, scope of services, procedural requirements and anticipated timelines based on the circumstances of your matter. Where legal representation is required, arrangements are subject to applicable UAE laws, licensing and authorisation requirements."
         }
       ],
       "faqs": [
         {
-          "question": "Can I discuss a commercial dispute?",
-          "answer": "Yes, the legal services cover commercial disputes and related advisory matters."
+          "question": "What legal services does Almahy provide in Dubai?",
+          "answer": "Almahy provides legal consultancy services for individuals, businesses and investors. Our practice areas include commercial law, real estate, family law, employment law, arbitration, dispute resolution and debt recovery across the UAE."
         },
         {
-          "question": "What should I bring?",
-          "answer": "Bring relevant agreements, correspondence and any notices or court documents."
+          "question": "Can I discuss a commercial dispute or business legal matter with Almahy?",
+          "answer": "Yes. We provide commercial legal advice in Dubai for entrepreneurs, SMEs and established businesses. Our team assists with business contracts, commercial disputes, shareholder matters and legal compliance."
         },
         {
-          "question": "Is settlement an option?",
-          "answer": "Settlement may be considered depending on the facts and the parties’ positions."
+          "question": "Do you provide dispute resolution services, and is settlement an option?",
+          "answer": "Yes. We help clients assess options such as negotiation, mediation, settlement and arbitration. The suitable approach depends on the facts of the case and the parties involved."
         },
         {
-          "question": "Can you guarantee a result?",
-          "answer": "No. Outcomes depend on the facts, evidence and decisions of the competent authority."
+          "question": "Can Almahy assist with legal debt collection in Dubai?",
+          "answer": "Yes. Our team reviews unpaid debts, contracts and supporting documents. We help clients understand their legal options for debt recovery."
         },
         {
-          "question": "How can I book?",
-          "answer": "Use the contact page or WhatsApp to discuss your matter and request a quotation."
+          "question": "Do you provide legal advice for personal and family matters?",
+          "answer": "Yes. We offer personal status legal consultations in Dubai for divorce, child custody, inheritance and other family matters. We handle sensitive legal matters with care and discretion."
+        },
+        {
+          "question": "Can Almahy assist with real estate legal matters?",
+          "answer": "Yes. Our real estate legal services cover property contracts, sale agreements, lease disputes and other property-related matters for buyers, investors, landlords and tenants."
+        },
+        {
+          "question": "Do you provide legal support for employment disputes?",
+          "answer": "Yes. We assist employers and employees with employment contracts, unpaid wages, termination, workplace disputes and end-of-service matters."
+        },
+        {
+          "question": "What should I bring to my first legal consultation?",
+          "answer": "Bring relevant agreements, correspondence, notices and any court documents. A brief summary of your matter, including key dates and deadlines, will help our team review your case."
+        },
+        {
+          "question": "How much does a legal consultation cost in Dubai?",
+          "answer": "Consultation fees depend on the nature, scope and complexity of your legal matter. Contact our team to discuss your requirements and request a quotation."
+        },
+        {
+          "question": "Can Almahy guarantee the outcome of a legal case?",
+          "answer": "No. Legal outcomes depend on the facts, evidence, applicable laws and decisions of the competent authorities. Our team provides professional guidance without guaranteeing a specific result."
+        },
+        {
+          "question": "How can I book a legal consultation with Almahy?",
+          "answer": "You can book a consultation through our contact page or reach us by phone, email or WhatsApp. Our team will discuss your requirements and guide you through the next steps."
         }
       ]
     },
     "ar": {
-      "eyebrow": "آلية العمل",
-      "title": "الاستشارة القانونية وتجهيز الملف",
+      "eyebrow": "نهجنا",
+      "title": "كيف تتم الاستشارة القانونية وإعداد القضية؟",
       "items": [
         {
-          "title": "الاستشارة الأولية",
-          "description": "اشرح موضوع النزاع وأهدافك والمواعيد القريبة لتحديد المسائل القانونية والخطوات المحتملة دون ضمان نتيجة معينة."
+          "title": "احجز استشارة قانونية",
+          "description": "ناقش مع فريقنا مسألتك القانونية وما يشغلك وأهدافك والمواعيد النهائية المقبلة. نقيّم الظروف ونحدّد المسائل الأساسية ونشرح الخيارات والمخاطر والنتائج المحتملة."
         },
         {
-          "title": "المستندات المطلوبة",
-          "description": "جهّز العقود والإخطارات والمراسلات ومستندات الهوية وأوراق الدعوى القائمة، مع ملخص زمني للوقائع."
+          "title": "مراجعة مستندات القضية وإعدادها",
+          "description": "نراجع العقود والإنذارات القانونية والمراسلات والأدلة والمستندات القضائية القائمة، ونساعدك على فهم موقفك القانوني والاستعداد للإجراء المناسب."
         },
         {
-          "title": "الخطوات التالية والمدة",
-          "description": "يتوقف نطاق العمل والمدة على الوقائع والإجراءات والجهات المختصة، وتخضع ترتيبات التمثيل القانوني لمتطلبات الترخيص المعمول بها."
+          "title": "تحديد الاستراتيجية القانونية والخطوات التالية",
+          "description": "نوضح الاستراتيجية المقترحة ونطاق الخدمات والمتطلبات الإجرائية والمدد المتوقعة وفق ظروف المسألة. وعند الحاجة إلى تمثيل قانوني، تخضع ترتيباته للقوانين الإماراتية السارية ومتطلبات الترخيص والتفويض."
         }
       ],
       "faqs": [
         {
-          "question": "هل يمكن مناقشة نزاع تجاري؟",
-          "answer": "نعم، تشمل الخدمات القانونية النزاعات التجارية والاستشارات ذات الصلة."
+          "question": "ما الخدمات القانونية التي تقدمها الماحي في دبي؟",
+          "answer": "نقدّم استشارات قانونية للأفراد والشركات والمستثمرين في القانون التجاري والعقارات والأسرة والعمل والتحكيم وتسوية المنازعات وتحصيل الديون في الإمارات."
         },
         {
-          "question": "ماذا أحضر للاستشارة؟",
-          "answer": "أحضر الاتفاقيات والمراسلات والإخطارات وأوراق المحكمة ذات الصلة."
+          "question": "هل يمكنني مناقشة نزاع تجاري أو مسألة قانونية تخص أعمالي مع الماحي؟",
+          "answer": "نعم، نقدّم المشورة التجارية في دبي لرواد الأعمال والمنشآت الصغيرة والمتوسطة والشركات القائمة بشأن العقود والمنازعات التجارية ومسائل المساهمين والامتثال القانوني."
         },
         {
-          "question": "هل التسوية خيار متاح؟",
-          "answer": "يمكن دراسة التسوية بحسب الوقائع ومواقف الأطراف."
+          "question": "هل تقدمون خدمات تسوية المنازعات؟ وهل يمكن التوصل إلى تسوية ودية؟",
+          "answer": "نعم، نساعدك على تقييم التفاوض والوساطة والتسوية والتحكيم. ويتوقف اختيار المسار المناسب على وقائع القضية وأطرافها."
         },
         {
-          "question": "هل تضمنون نتيجة القضية؟",
-          "answer": "لا، تعتمد النتائج على الوقائع والأدلة وقرارات الجهة المختصة."
+          "question": "هل تساعد الماحي في تحصيل الديون في دبي؟",
+          "answer": "نعم، نراجع الديون المستحقة والعقود والمستندات المؤيدة ونوضح الخيارات القانونية لاسترداد الديون."
         },
         {
-          "question": "كيف أحجز استشارة؟",
-          "answer": "تواصل عبر صفحة الاتصال أو واتساب لمناقشة المسألة وطلب عرض سعر."
+          "question": "هل تقدمون المشورة في المسائل الشخصية والأسرية؟",
+          "answer": "نعم، نقدّم في دبي استشارات في الأحوال الشخصية تشمل الطلاق والحضانة والميراث وغيرها من المسائل الأسرية، ونتعامل مع المسائل الحساسة بعناية وسرية."
+        },
+        {
+          "question": "هل تساعد الماحي في المسائل القانونية العقارية؟",
+          "answer": "نعم، تشمل خدماتنا العقود العقارية واتفاقيات البيع ومنازعات الإيجار وغيرها من المسائل التي تخص المشترين والمستثمرين والملّاك والمستأجرين."
+        },
+        {
+          "question": "هل تقدمون الدعم القانوني في المنازعات العمالية؟",
+          "answer": "نعم، نساعد أصحاب العمل والموظفين في مسائل عقود العمل والأجور المتأخرة وإنهاء الخدمة ونزاعات العمل ومستحقات نهاية الخدمة."
+        },
+        {
+          "question": "ماذا أحضر للاستشارة القانونية الأولى؟",
+          "answer": "أحضر الاتفاقيات والمراسلات والإخطارات ذات الصلة وأي مستندات قضائية. ويساعدنا ملخص موجز يتضمن التواريخ والمواعيد النهائية المهمة في مراجعة قضيتك."
+        },
+        {
+          "question": "كم تبلغ تكلفة الاستشارة القانونية في دبي؟",
+          "answer": "تعتمد الأتعاب على طبيعة المسألة ونطاقها ومدى تعقيدها. تواصل معنا لمناقشة احتياجاتك وطلب عرض سعر."
+        },
+        {
+          "question": "هل تضمن الماحي نتيجة القضية؟",
+          "answer": "لا، فالنتائج تعتمد على الوقائع والأدلة والقوانين السارية وقرارات الجهات المختصة. نقدّم الإرشاد المهني دون ضمان نتيجة محددة."
+        },
+        {
+          "question": "كيف أحجز استشارة قانونية مع الماحي؟",
+          "answer": "يمكنك الحجز عبر صفحة التواصل أو الاتصال بنا هاتفياً أو عبر البريد الإلكتروني أو واتساب. سنناقش احتياجاتك ونوضح الخطوات التالية."
         }
       ]
     }

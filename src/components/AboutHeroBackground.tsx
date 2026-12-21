@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const HERO_IMAGE = "/images/about/team-bg-v6.png";
+const HERO_IMAGE = "/images/about/team-bg-v6.webp";
 
 export default function AboutHeroBackground() {
   return (

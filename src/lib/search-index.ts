@@ -1,3 +1,4 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { Locale } from '@/lib/translations';
 
 export type SearchResultType = 'page' | 'service' | 'blog' | 'external';
@@ -150,16 +151,7 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     descriptionAr: 'تواصل مع الماحي للخدمات القانونية لحجز استشارة في دبي.',
     keywords: ['contact', 'consultation', 'phone', 'email'],
   },
-  {
-    id: 'tax-services',
-    type: 'service',
-    path: '/tax-services',
-    titleEn: 'Tax Services',
-    titleAr: 'الخدمات الضريبية',
-    descriptionEn: 'VAT registration, corporate tax compliance, and tax advisory services in the UAE.',
-    descriptionAr: 'تسجيل ضريبة القيمة المضافة والامتثال الضريبي للشركات والاستشارات الضريبية في الإمارات.',
-    keywords: ['tax', 'vat', 'corporate tax'],
-  },
+
 ];
 
 const normalize = (value: string) =>
@@ -194,6 +186,7 @@ export const searchStaticContent = (query: string, locale: Locale): SearchResult
   const results: SearchResult[] = [];
 
   for (const entry of STATIC_ENTRIES) {
+    if (!SHOW_CORPORATE_SERVICES && entry.path === '/corporate-services') continue;
     const title = locale === 'ar' ? entry.titleAr : entry.titleEn;
     const description = locale === 'ar' ? entry.descriptionAr : entry.descriptionEn;
     const keywords = entry.keywords?.join(' ') ?? '';

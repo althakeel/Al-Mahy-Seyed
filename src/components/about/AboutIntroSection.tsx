@@ -43,7 +43,7 @@ export default function AboutIntroSection({
           <div className={`relative lg:col-span-6 ${isArabic ? 'lg:order-2' : ''}`}>
             <div className="group relative h-full min-h-[340px] overflow-hidden rounded-[22px] md:min-h-[420px] lg:min-h-[520px]">
               <Image
-                src="/images/about/about-meeting.png"
+                src="/images/about/about-meeting.webp"
                 alt={imageAlt}
                 fill
                 className="object-cover object-center transition duration-700 ease-out group-hover:scale-[1.06]"

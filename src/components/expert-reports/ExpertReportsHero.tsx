@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const EXPERT_REPORTS_HERO_BG = '/assets/expert-reports/hero-bg.jpg';
+const EXPERT_REPORTS_HERO_BG = '/assets/expert-reports/hero-bg.webp';
 
 function HighlightIcon({ index }: { index: number }) {
   if (index === 0) {
