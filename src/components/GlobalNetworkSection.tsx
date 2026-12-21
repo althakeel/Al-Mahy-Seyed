@@ -36,7 +36,7 @@ export default function GlobalNetworkSection({ locale }: { locale: Locale }) {
             <div key={s.l} className={`py-7 ${i > 0 ? 'border-s border-white/10 ps-6 md:ps-8' : ''} ${i === 2 ? 'max-md:col-span-2 max-md:border-s-0 max-md:border-t max-md:ps-0' : ''}`}>
               <dt className="sr-only">{s.l}</dt>
               <dd>
-                <span dir="ltr" className="block font-[family-name:var(--font-heading)] text-[44px] leading-none text-[#E8D5A8] [font-variant-numeric:lining-nums] [html[lang=ar]_<span className="block font-[family-name:var(--font-heading)] text-[44px] leading-none text-[#E8D5A8] [font-variant-numeric:lining-nums]">{s.v}</span>]:text-end">{s.v}</span>
+                <span dir="ltr" className="block font-[family-name:var(--font-heading)] text-[44px] leading-none text-[#E8D5A8] [font-variant-numeric:lining-nums] [html[lang=ar]_&]:text-end">{s.v}</span>
                 <span className="mt-2 block text-[12px] uppercase tracking-[0.2em] text-white/55 [html[lang=ar]_&]:text-[13px] [html[lang=ar]_&]:tracking-normal">{s.l}</span>
               </dd>
             </div>

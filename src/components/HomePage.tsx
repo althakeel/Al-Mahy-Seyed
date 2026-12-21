@@ -7,6 +7,7 @@ import Link from "next/link";
 import { translations, Locale } from "@/lib/translations";
 
 import FAQ from "@/components/FAQ";
+import CourtFeesCta from "@/components/CourtFeesCta";
 import ServicesSection from "@/components/ServicesSection";
 import GoogleReviews from "@/components/GoogleReviews";
 import Stats from "@/components/Stats";
@@ -177,6 +178,7 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
       <LinkedInFeedSection locale={lang} />
 
       <FAQ locale={lang} />
+      <CourtFeesCta locale={lang} />
     </div>
   );
 }
