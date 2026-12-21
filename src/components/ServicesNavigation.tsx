@@ -11,8 +11,8 @@ const services = [
   ['accounting-services', 'Accounting Services', 'الخدمات المحاسبية'],
   ['second-passport', 'Second Passport', 'الجواز الثاني'],
   ['expert-reports', 'Expert Reports', 'تقارير الخبرة'],
-  ['professional-services', 'Professional Services', 'الخدمات المهنية'],
-  ['tax-services', 'Tax Services', 'الخدمات الضريبية'],
+
+
 ];
 const countries = [
   ['antigua-barbuda', 'Antigua & Barbuda', 'أنتيغوا وبربودا'],

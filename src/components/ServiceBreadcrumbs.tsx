@@ -9,8 +9,8 @@ const labels: Record<string, Record<Locale, string>> = {
   '/corporate-services': { en: 'Corporate Services', ar: 'خدمات الشركات' },
   '/accounting-services': { en: 'Accounting Services', ar: 'الخدمات المحاسبية' },
   '/notary-public-services': { en: 'Notary Public Services', ar: 'خدمات الكاتب العدل' },
-  '/professional-services': { en: 'Professional Services', ar: 'الخدمات المهنية' },
-  '/tax-services': { en: 'Tax Services', ar: 'الخدمات الضريبية' },
+
+
   '/expert-reports': { en: 'Expert Reports', ar: 'تقارير الخبرة' },
   '/second-passport': { en: 'Second Passport', ar: 'جواز السفر الثاني' },
 };

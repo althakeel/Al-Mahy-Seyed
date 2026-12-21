@@ -1,5 +1,4 @@
 
-import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { NextRequest, NextResponse } from "next/server";
 import { getLocaleFromPathname } from "@/lib/utils";
 
@@ -67,26 +66,6 @@ function applyLocaleHeaders(
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  // TEMPORARY: Corporate Services hidden pending management approval.
-  const corporateServicesHidden = !SHOW_CORPORATE_SERVICES;
-
-  if (corporateServicesHidden) {
-    const normalizedPath = pathname.replace(/\/+$/, "");
-
-    if (/^\/(en\/|ar\/)?(?:corporate-services|packages)(?:\/|$)/i.test(normalizedPath)) {
-      const locale = normalizedPath.startsWith("/ar/") ? "ar" : "en";
-      const url = request.nextUrl.clone();
-
-      url.pathname = `/${locale}/services`;
-      url.search = "";
-
-      const response = NextResponse.redirect(url, 307);
-      response.headers.set("Cache-Control", "no-store");
-
-      return response;
-    }
-  }
 
   // Preserve existing localized routes
   const hasLocale = LOCALES.some(

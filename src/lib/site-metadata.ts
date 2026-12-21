@@ -193,30 +193,8 @@ export const PAGE_SEO = {
         'شروط استخدام موقع الماحي للخدمات القانونية — شروط الاستخدام وإخلاء المسؤولية والمعلومات القانونية للعملاء في الإمارات.',
     },
   },
-  taxServices: {
-    en: {
-      title: 'Tax Services Dubai | UAE Tax Advisory',
-      description:
-        'Tax advisory services in Dubai — corporate tax, VAT, transfer pricing, and compliance support for businesses operating in the UAE.',
-    },
-    ar: {
-      title: 'خدمات ضريبية دبي | استشارات ضريبة الإمارات',
-      description:
-        'خدمات استشارات ضريبية في دبي — ضريبة الشركات وضريبة القيمة المضافة وتسعير التحويل ودعم الامتثال للشركات في الإمارات.',
-    },
-  },
-  professionalServices: {
-    en: {
-      title: 'Professional Services | Almahy Legal Dubai',
-      description:
-        'Professional advisory services from Almahy in Dubai — business consulting, compliance, and specialized legal support for UAE enterprises.',
-    },
-    ar: {
-      title: 'خدمات مهنية | الماحي القانونية دبي',
-      description:
-        'خدمات استشارية مهنية من الماحي في دبي — استشارات أعمال وامتثال ودعم قانوني متخصص للمؤسسات في الإمارات.',
-    },
-  },
+
+
 } as const satisfies Record<string, PageSeoCopy>;
 
 export const buildLocalePath = (locale: Locale, path: string) => {

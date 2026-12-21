@@ -151,16 +151,7 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     descriptionAr: 'تواصل مع الماحي للخدمات القانونية لحجز استشارة في دبي.',
     keywords: ['contact', 'consultation', 'phone', 'email'],
   },
-  {
-    id: 'tax-services',
-    type: 'service',
-    path: '/tax-services',
-    titleEn: 'Tax Services',
-    titleAr: 'الخدمات الضريبية',
-    descriptionEn: 'VAT registration, corporate tax compliance, and tax advisory services in the UAE.',
-    descriptionAr: 'تسجيل ضريبة القيمة المضافة والامتثال الضريبي للشركات والاستشارات الضريبية في الإمارات.',
-    keywords: ['tax', 'vat', 'corporate tax'],
-  },
+
 ];
 
 const normalize = (value: string) =>

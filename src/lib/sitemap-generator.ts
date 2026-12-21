@@ -32,8 +32,8 @@ const SERVICE_ROUTES = [
   '/corporate-services',
   '/accounting-services',
   '/notary-public-services',
-  '/tax-services',
-  '/professional-services',
+
+
   '/expert-reports',
 ] as const;
 
