@@ -16,19 +16,31 @@ import ExpertReportsInlineCta from '@/components/expert-reports/ExpertReportsInl
 const galleryImages = [
   {
     src: '/assets/bannerSlider/hero-team-presentation.webp',
-    alt: 'Financial Analysis',
+    alt: {
+      en: 'Almahy management team during a professional meeting',
+      ar: 'فريق إدارة الماحي خلال اجتماع مهني',
+    },
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.webp',
-    alt: 'Legal Expert',
+    src: '/assets/services/accounting.webp',
+    alt: {
+      en: 'Expert financial analysis and reporting',
+      ar: 'التحليل المالي وإعداد تقارير الخبرة المالية',
+    },
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.webp',
-    alt: 'Forensic Accounting',
+    src: '/assets/services/legal.webp',
+    alt: {
+      en: 'Legal expert reports and document review',
+      ar: 'تقارير الخبرة القانونية ومراجعة المستندات',
+    },
   },
   {
-    src: '/assets/bannerSlider/hero-team-presentation.webp',
-    alt: 'Arbitration',
+    src: '/assets/services/reports.webp',
+    alt: {
+      en: 'Forensic accounting and financial investigation',
+      ar: 'المحاسبة الجنائية والتحقيق المالي',
+    },
   },
 ];
 
@@ -145,7 +157,7 @@ export default async function ExpertReportsPage({
         isArabic={isArabic}
         title={c.servicesTitle}
         descriptionHtml={c.servicesDesc}
-        images={galleryImages}
+        images={galleryImages.map(image => ({ src: image.src, alt: image.alt[lang] }))}
       />
 
       <ExpertReportsDeliverablesGrid

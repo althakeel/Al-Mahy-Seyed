@@ -1,4 +1,5 @@
 'use client';
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { translations, type Locale } from '@/lib/translations';
@@ -131,7 +132,7 @@ export default function ServicesNavigation({ locale, pathname, mobile = false, o
       </button>
       <div id={id} hidden={!open} className={mobile ? 'mt-1' : 'pt-3 absolute start-0 top-full z-50'}>
         <div ref={panel} className={`${surface} ${mobile ? '' : 'w-[292px] ' + scroll}`}>
-          {services.map(([slug, en, arabic]) => {
+          {services.filter(([slug]) => SHOW_CORPORATE_SERVICES || slug !== 'corporate-services').map(([slug, en, arabic]) => {
             const parent = slug === 'second-passport';
             return (
               <div key={slug}

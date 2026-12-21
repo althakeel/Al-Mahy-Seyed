@@ -1,3 +1,4 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { Locale } from '@/lib/translations';
 
 export type SearchResultType = 'page' | 'service' | 'blog' | 'external';
@@ -194,6 +195,7 @@ export const searchStaticContent = (query: string, locale: Locale): SearchResult
   const results: SearchResult[] = [];
 
   for (const entry of STATIC_ENTRIES) {
+    if (!SHOW_CORPORATE_SERVICES && entry.path === '/corporate-services') continue;
     const title = locale === 'ar' ? entry.titleAr : entry.titleEn;
     const description = locale === 'ar' ? entry.descriptionAr : entry.descriptionEn;
     const keywords = entry.keywords?.join(' ') ?? '';

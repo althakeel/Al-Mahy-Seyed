@@ -91,7 +91,7 @@ export const PAGE_SEO = {
   },
   notaryServices: {
     en: {
-      title: "Notary Public Services, Legal Document Attestation & Power of Attorny Dubai",
+      title: "Notary Public Services, Legal Document Attestation & Power of Attorney Dubai",
       description: "Get authentic legal document notarisation, attestation and legal documentation preparation services in Dubai, UAE, including power of attorney preparation. Contact Almahy today to get expert support.",
     },
     ar: {

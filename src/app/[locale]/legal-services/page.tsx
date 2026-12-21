@@ -14,7 +14,6 @@ import LegalPracticeNav from '@/components/legal-services/LegalPracticeNav';
 import LegalFeaturedPractice from '@/components/legal-services/LegalFeaturedPractice';
 import LegalPracticeAreasSection from '@/components/legal-services/LegalPracticeAreasSection';
 import LegalNewsSection from '@/components/legal-services/LegalNewsSection';
-import LegalServicesCta from '@/components/legal-services/LegalServicesCta';
 
 const defaultImage = 'https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&h=700&fit=crop';
 
@@ -186,12 +185,6 @@ export default async function LegalServicesPage({ params }: { params: Promise<{ 
         <LegalNewsSection copy={copy} items={legalNews} getImageUrl={getSafeImageUrl} isArabic={isArabic} />
 
         <ServiceFaqSection legal isArabic={isArabic} items={additionalContent.faqs} />
-        <LegalServicesCta
-          locale={lang}
-          copy={copy}
-          contactLabel={isArabic ? 'تواصل معنا' : 'Contact Us'}
-          isArabic={isArabic}
-        />
       </main>
     </>
   );

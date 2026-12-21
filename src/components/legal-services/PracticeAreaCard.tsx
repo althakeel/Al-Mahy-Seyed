@@ -1,3 +1,4 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import Link from 'next/link';
 import Image from 'next/image';
 import { LegalArea } from '@/lib/legal-services-content';
@@ -14,7 +15,7 @@ function linkedText(text: string, ar: boolean) {
         ['commercial legal services', 'corporate-services'],
         ['business licenses', 'corporate-services'],
       ];
-  const match = links.find(([phrase]) => text.includes(phrase));
+  const match = links.find(([phrase, path]) => (SHOW_CORPORATE_SERVICES || path !== 'corporate-services') && text.includes(phrase));
   if (!match) return text;
   const [phrase, path] = match;
   const [before, after] = text.split(phrase);

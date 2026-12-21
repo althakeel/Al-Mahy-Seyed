@@ -1,4 +1,5 @@
 
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import type { MetadataRoute } from 'next';
 import { listLegalNews } from '@/lib/legal-news-server';
 import { SHOW_PRICING } from '@/lib/feature-flags';
@@ -104,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Individual service pages
 
   for (const route of SERVICE_ROUTES) {
+    if (!SHOW_CORPORATE_SERVICES && route === '/corporate-services') continue;
     entries.push(
       ...createLocalizedEntries(
         baseUrl,
