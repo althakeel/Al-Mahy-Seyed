@@ -1,3 +1,4 @@
+import { ServiceBreadcrumbs } from '@/components/ServiceBreadcrumbs';
 import type { Metadata } from "next";
 import JsonLd from "@/components/structured-data/JsonLd";
 import { buildAlternates } from "@/lib/site-metadata";
@@ -1079,6 +1080,7 @@ export default async function SecondPassportCountryPage({
 
   return (
     <>
+      <ServiceBreadcrumbs locale={lang} path={"/second-passport/"+countryKey} country={content.title} />
       <JsonLd
         id={`country-faq-schema-${countryKey}`}
         data={buildFaqSchema(faqItems.map((item) => ({ question: item.q, answer: item.a })))}
