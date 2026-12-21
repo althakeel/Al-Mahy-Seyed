@@ -14,6 +14,7 @@ import ClientLogosMarquee from "@/components/ClientLogosMarquee";
 import AboutSectionWithVideo from "@/components/AboutSectionWithVideo";
 import HeroLegalSearchPanel from "@/components/HeroLegalSearchPanel";
 import HeroBackgroundSlider from "@/components/HeroBackgroundSlider";
+import GlobalNetworkSection from "@/components/GlobalNetworkSection";
 import LinkedInFeedSection from "@/components/linkedin/LinkedInFeedSection";
 import { getHeroSlides } from "@/lib/hero-slides";
 
@@ -166,6 +167,7 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
 
       <Stats locale={lang} />
       <WhyChooseAlmahy locale={lang} />
+      <GlobalNetworkSection locale={lang} />
       <ClientLogosMarquee locale={lang} />
 
       <GoogleReviews locale={lang} />
