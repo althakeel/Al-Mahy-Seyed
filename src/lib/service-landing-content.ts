@@ -140,6 +140,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
         faq: [
           { question: 'كيف أسترد قيمة شيك مرتجع في دبي؟', answer: 'يمكن تقديم الشيك المرتجع للتنفيذ في المحكمة مع إفادة البنك بالرفض. نفتح الملف ونطلب الحجز على أموال المدين ونتابع حتى التحصيل.' },
           { question: 'ما المستندات المطلوبة للشيك المرتجع في الإمارات؟', answer: 'أصل الشيك، وإفادة البنك بسبب الرفض، وصورة الهوية أو الرخصة التجارية، وأي عقد أو فاتورة تثبت أصل المبلغ. أرسل لنا نسخاً عبر واتساب لمراجعتها.' },
+          { question: 'هل يمكنني تحصيل شيك مرتجع وأنا خارج الإمارات؟', answer: 'نعم، بموجب وكالة صادرة من الخارج ومصدّقة، يمكننا فتح ملف التنفيذ في الإمارات ومتابعته نيابة عنك.' },
           { question: 'هل ما زال الشيك المرتجع قضية جزائية في الإمارات؟', answer: 'أغلب قضايا الشيكات المرتجعة أصبحت تُعالج كملفات تنفيذ مدنية، وتبقى الدعوى الجزائية في حالات محددة مثل الاحتيال. ننصحك بالطريق المناسب لشيكك.' },
           { question: 'هل تحصّلون ديوناً من شركات في إمارات أخرى؟', answer: 'نعم، نتولى ملفات التحصيل في جميع الإمارات السبع.' },
           { question: 'كم يستغرق تحصيل الديون في دبي؟', answer: 'يعتمد ذلك على طريق التحصيل. الإنذار القانوني يمنح المدين مهلة قصيرة عادةً من 5 إلى 15 يوماً، وأمر الأداء يصدر غالباً خلال أسابيع قليلة، والشيك المرتجع يمكن تقديمه للتنفيذ مباشرة. نحدد لك أسرع طريق لملفك من أول مراجعة.' },
@@ -475,6 +476,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
           { question: 'What is a notarized legal notice?', answer: 'A notice authenticated by the notary public, which gives official proof of its content and delivery.' },
           { question: 'In which language is the notice written?', answer: 'Notices for UAE authorities are prepared in Arabic. We can add an English version for the other party.' },
           { question: 'How quickly can you send a notice?', answer: 'Usually within a few working days once we have the documents.' },
+          { question: 'Can I send a legal notice in Dubai if I live outside the UAE?', answer: 'Yes. Send us the contract and the facts on WhatsApp or email from anywhere. We draft and serve the notice in the UAE, and if a power of attorney is needed we explain how to sign it abroad.' },
         ],
         ...ctaEn,
         whatsappMessage: 'Hello, I need to send a legal notice.',
@@ -512,6 +514,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
           { question: 'ما هو الإنذار العدلي الموثق؟', answer: 'إنذار يوثقه الكاتب العدل، فيكون دليلاً رسمياً على مضمونه وتسليمه.' },
           { question: 'بأي لغة يُكتب الإنذار؟', answer: 'الإنذارات الموجهة للجهات الإماراتية تُعدّ بالعربية، ويمكننا إضافة نسخة إنجليزية للطرف الآخر.' },
           { question: 'ما سرعة إرسال الإنذار؟', answer: 'عادةً خلال أيام عمل قليلة من استلام المستندات.' },
+          { question: 'هل يمكنني إرسال إنذار قانوني في دبي وأنا خارج الإمارات؟', answer: 'نعم. أرسل لنا العقد والوقائع عبر واتساب أو البريد الإلكتروني من أي دولة، ونتولى صياغة الإنذار وإعلانه داخل الإمارات، وإذا لزم توكيل نشرح لك طريقة توقيعه من الخارج.' },
         ],
         ...ctaAr,
         whatsappMessage: 'مرحباً، أحتاج إلى إرسال إنذار قانوني.',
