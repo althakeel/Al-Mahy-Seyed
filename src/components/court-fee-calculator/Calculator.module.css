@@ -1,0 +1,1400 @@
+/* ================================================
+   ALMAHY JUDICIAL FEE CALCULATOR
+   Unified design system
+   ================================================ */
+
+.page {
+  --gold: #b38d42;
+  --gold-dark: #92702f;
+  --gold-light: #e8d5a8;
+  --dark: #160a0a;
+  --ivory: #fbfaf7;
+  --muted: #655d55;
+  --border: #e5dfd4;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 0 80px;
+  background: var(--ivory);
+  color: var(--dark);
+  font-family: inherit;
+}
+
+/* ================================================
+   HERO - EXISTING ALMAHY IMAGE
+   ================================================ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 440px;
+  padding: 145px 32px 100px;
+  background-color: #160a0a;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(22,10,10,.96) 0%,
+      rgba(22,10,10,.85) 43%,
+      rgba(22,10,10,.42) 100%
+    ),
+    url("/assets/banner/legal-services-hero-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.page[dir="rtl"] .hero {
+  background-image:
+    linear-gradient(
+      270deg,
+      rgba(22,10,10,.96) 0%,
+      rgba(22,10,10,.85) 43%,
+      rgba(22,10,10,.42) 100%
+    ),
+    url("/assets/banner/legal-services-hero-bg.webp");
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(22,10,10,.45),
+    transparent 60%
+  );
+}
+
+.heroInner {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #d8cdc5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: #e8d5a8;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: white;
+}
+
+.heading {
+  max-width: 850px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.eyebrow > span {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.heading h1 {
+  max-width: 850px;
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.02em;
+}
+
+.heading p {
+  max-width: 720px;
+  margin: 0;
+  color: rgba(255,255,255,.83);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.page[dir="rtl"] .heading h1 {
+  font-family: inherit;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.page[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+}
+
+.portalTrust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 25px;
+}
+
+.portalTrust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+.portalTrust span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ================================================
+   CALCULATOR WORKSPACE
+   ================================================ */
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 64px);
+  max-width: 1240px;
+  margin: -48px auto 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 22px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(22,10,10,.07);
+}
+
+.formHeading {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.formHeading h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field label,
+.stageFieldset legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: #332a25;
+}
+
+.field select,
+.amountInput {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid #dcd6cb;
+  border-radius: 8px;
+  background: #fdfcf9;
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.field select {
+  padding: 12px 15px;
+  cursor: pointer;
+}
+
+.field select:focus,
+.amountInput:focus-within {
+  outline: 2px solid rgba(179,141,66,.25);
+  border-color: var(--gold);
+}
+
+.amountInput {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 15px;
+}
+
+.amountInput input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.amountInput > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fieldHelp {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Judicial stage selector */
+
+.stageFieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.stageFieldset legend {
+  margin-bottom: 12px;
+}
+
+.stageOptions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.stageOption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-height: 64px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .18s, background .18s;
+}
+
+.stageOption input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.stageOption:hover {
+  border-color: var(--gold);
+  background: #fcfaf5;
+}
+
+.stageOption[data-active="true"] {
+  border-color: var(--gold);
+  background: #f4eddb;
+  box-shadow: inset 0 0 0 1px var(--gold);
+  color: var(--dark);
+}
+
+.stageOption:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.stageOption small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.amountPresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 3px;
+}
+
+.amountPresets button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f8f6f0;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.amountPresets button:hover,
+.amountPresets button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #f1e7ce;
+  color: var(--dark);
+}
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.confirmation input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--gold);
+}
+
+.optional {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.optional summary {
+  cursor: pointer;
+}
+
+.optional .amountInput {
+  margin-top: 12px;
+}
+
+.reviewNotice {
+  padding: 15px 18px;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 6px;
+  background: #f5efe1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Primary calculator action */
+
+.calculateButton {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: linear-gradient(
+    110deg,
+    #b38d42,
+    #c3a05a
+  );
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(179,141,66,.18);
+  transition: background .18s, box-shadow .18s;
+}
+
+.calculateButton:hover {
+  background: #d1b16c;
+  box-shadow: 0 7px 20px rgba(179,141,66,.25);
+}
+
+.resetButton {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  color: var(--dark);
+  text-decoration: underline;
+}
+
+/* ================================================
+   RESULT PANEL
+   ================================================ */
+
+.result {
+  position: static;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(179,141,66,.35);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 40px rgba(22,10,10,.08);
+}
+
+.resultHeader {
+  position: relative;
+  padding: 32px;
+  min-height: 225px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(179,141,66,.19),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #302019,
+      #160a0a 75%
+    );
+  color: white;
+}
+
+.scaleIcon {
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.resultLabel {
+  margin: 0 0 12px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.total {
+  margin: 0 0 15px;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(32px,4vw,48px);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.total > span {
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: .55em;
+}
+
+.message {
+  margin: 0;
+  color: #d9d0c9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.resultBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 32px;
+}
+
+.resultBody h2 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.feeRow,
+.payableRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #332a25;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.feeRow strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.payableRow {
+  font-weight: 600;
+}
+
+.payableRow strong {
+  color: var(--gold-dark);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deferredBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #e7ddc7;
+  border-radius: 8px;
+  background: #f7f3e8;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.deferredBox strong {
+  color: var(--dark);
+  font-size: 17px;
+}
+
+.legalDetails {
+  padding: 16px;
+  border: 1px solid #e9e1d0;
+  border-radius: 8px;
+  background: #f8f5ee;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.legalDetails summary {
+  color: var(--dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.legalDetails p {
+  margin-top: 12px;
+}
+
+.legalDetails a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--gold-dark);
+  text-decoration: underline;
+}
+
+.portalContact,
+.consultation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background .18s;
+}
+
+.portalContact:hover,
+.consultation:hover {
+  background: #f3ead6;
+}
+
+/* ================================================
+   IMPORTANT INFORMATION
+   ================================================ */
+
+.notice {
+  margin-top: 20px;
+}
+
+.disclaimer,
+.preview {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.information {
+  margin-top: 34px;
+}
+
+.importantNotice {
+  padding: 22px 26px;
+  border: 1px solid #e7ddc7;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 9px;
+  background: #f4efe3;
+}
+
+.importantNotice strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.importantNotice p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ================================================
+   SUPPORTING CONTENT
+   ================================================ */
+
+.informationSection {
+  margin-top: 58px;
+}
+
+.informationSection h2 {
+  position: relative;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  color: var(--dark);
+  font-family: Georgia, serif;
+  font-size: clamp(25px,3vw,34px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.informationSection h2::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 46px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.page[dir="rtl"] .informationSection h2 {
+  font-family: inherit;
+}
+
+.sectionDescription {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* Judicial process cards */
+
+.stageGrid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.stageCard {
+  position: relative;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(22,10,10,.035);
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.stageCard:hover {
+  border-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(22,10,10,.07);
+}
+
+.stageCard > span {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.stageCard h3 {
+  margin: 15px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stageCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Legislative reference cards */
+
+.lawList {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.lawItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 105px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--dark);
+  text-decoration: none;
+  transition: background .18s, border-color .18s;
+}
+
+.lawItem:hover {
+  background: #f8f3e7;
+  border-color: var(--gold);
+}
+
+.lawItem > svg,
+.lawItem > span {
+  flex-shrink: 0;
+  color: var(--gold-dark);
+}
+
+.lawItem > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.lawItem strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lawItem p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* FAQ */
+
+.faqList {
+  display: grid;
+  gap: 12px;
+}
+
+.faqItem {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+}
+
+.faqItem[open] {
+  border-color: rgba(179,141,66,.65);
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--gold-dark);
+  font-size: 22px;
+}
+
+.faqItem[open] summary::after {
+  content: "\2212";
+}
+
+.faqItem p {
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Accessibility */
+
+.page button:focus-visible,
+.page a:focus-visible,
+.page summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ================================================
+   TABLET
+   ================================================ */
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: 18px;
+  }
+
+  .form,
+  .resultHeader,
+  .resultBody {
+    padding: 24px;
+  }
+
+  .stageGrid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* ================================================
+   MOBILE
+   ================================================ */
+
+@media (max-width: 767px) {
+  .page {
+    padding-bottom: 45px;
+  }
+
+  .hero {
+    min-height: 390px;
+    padding: 115px 22px 75px;
+    background-position: 65% center;
+  }
+
+  .heading h1 {
+    font-size: 34px;
+  }
+
+  .heading p {
+    font-size: 13px;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+  }
+
+  .portalTrust {
+    gap: 10px 15px;
+    margin-top: 20px;
+  }
+
+  .portalTrust span {
+    font-size: 10px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+    margin-top: -30px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+  }
+
+  .form {
+    padding: 22px;
+    gap: 20px;
+    border-radius: 14px;
+  }
+
+  .formHeading h2 {
+    font-size: 21px;
+  }
+
+  .result {
+    position: static;
+    border-radius: 14px;
+  }
+
+  .resultHeader {
+    min-height: 190px;
+  }
+
+  .resultHeader,
+  .resultBody {
+    padding: 24px;
+  }
+
+  .total {
+    font-size: 38px;
+  }
+
+  .informationSection {
+    margin-top: 38px;
+  }
+
+  .stageGrid {
+    gap: 12px;
+  }
+
+  .stageCard {
+    padding: 18px;
+  }
+
+  .lawList {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .lawItem {
+    min-height: 90px;
+    padding: 18px;
+  }
+
+  .faqItem {
+    padding: 17px 18px;
+  }
+
+  .importantNotice {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .heading h1 {
+    font-size: 29px;
+  }
+
+  .stageOption {
+    padding: 11px;
+    font-size: 12px;
+  }
+
+  .stageGrid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ALMAHY SIMPLIFIED UX
+   ======================================== */
+
+.hero {
+  min-height: 400px;
+  padding-bottom: 90px;
+}
+
+.heading h1 {
+  max-width: 950px;
+}
+
+.heading p {
+  font-size: 16px;
+}
+
+.form {
+  gap: 22px;
+}
+
+.questionLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f1e8d4;
+  color: #79571c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fieldHelp {
+  color: #625950;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.stageOption {
+  min-height: 76px;
+  padding: 14px 16px;
+  gap: 6px;
+}
+
+.stageTitle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.stageOption small {
+  font-size: 11px;
+  color: #625950;
+}
+
+.otherProcedures {
+  margin-top: 12px;
+  border: 1px solid #e5dfd4;
+  border-radius: 8px;
+  background: #fcfaf6;
+  padding: 13px 16px;
+}
+
+.otherProcedures summary {
+  cursor: pointer;
+  color: #79571c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.otherProcedures .fieldHelp {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.otherProcedures .stageOption {
+  background: #fff;
+}
+
+.otherProcedures .stageOption[data-active="true"] {
+  background: #f4eddb;
+}
+
+.amountInput input {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountPresets button {
+  font-size: 12px;
+  min-height: 32px;
+}
+
+.confirmation {
+  font-size: 12px;
+  color: #514b46;
+}
+
+.calculateButton {
+  min-height: 56px;
+  font-size: 15px;
+}
+
+.result {
+  position: static;
+  top: auto;
+  scroll-margin-top: 120px;
+}
+
+.resultHeader {
+  min-height: 205px;
+}
+
+.resultNotice {
+  padding: 12px 15px;
+  border-inline-start: 2px solid #b38d42;
+  border-radius: 5px;
+  background: #faf7ef;
+  color: #655d55;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.resultBody {
+  gap: 16px;
+}
+
+.breakdown {
+  padding: 8px 0 16px;
+}
+
+.notice {
+  margin-top: 18px;
+}
+
+.notice .disclaimer {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #625950;
+}
+
+.information {
+  margin-top: 24px;
+}
+
+.importantNotice {
+  padding: 18px 22px;
+}
+
+.importantNotice p {
+  font-size: 13px;
+}
+
+.supportingAccordion {
+  margin-top: 14px;
+  border: 1px solid #e5dfd4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.supportingAccordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 16px 22px;
+  color: #160a0a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.supportingAccordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.supportingAccordion > summary::after {
+  content: "+";
+  font-size: 22px;
+  color: #92702f;
+  flex-shrink: 0;
+}
+
+.supportingAccordion[open] > summary::after {
+  content: "\2212";
+}
+
+.supportingAccordion[open] > summary {
+  border-bottom: 1px solid #e5dfd4;
+}
+
+.supportingAccordion .informationSection {
+  margin: 0;
+  padding: 24px;
+}
+
+.supportingAccordion .informationSection h2 {
+  font-size: 22px;
+}
+
+.informationSection {
+  margin-top: 38px;
+}
+
+.faqItem {
+  padding: 18px 22px;
+}
+
+.faqItem summary {
+  font-size: 14px;
+}
+
+.faqItem p {
+  font-size: 14px;
+  color: #625950;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 340px;
+    padding: 110px 20px 68px;
+  }
+
+  .heading h1 {
+    font-size: 34px;
+  }
+
+  .heading p {
+    font-size: 14px;
+  }
+
+  .form {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .stageOptions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stageOption {
+    min-height: 65px;
+  }
+
+  .questionLabel {
+    font-size: 14px;
+  }
+
+  .fieldHelp {
+    font-size: 12px;
+  }
+
+  .result {
+    scroll-margin-top: 100px;
+  }
+
+  .supportingAccordion > summary {
+    padding: 15px 18px;
+  }
+
+  .supportingAccordion .informationSection {
+    padding: 16px;
+  }
+
+  .faqItem {
+    padding: 16px 18px;
+  }
+}
+
+/* QuickFee modal */
+.quickDialog{position:fixed;inset:0;margin:auto;width:min(980px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #b38d42;border-radius:20px;background:#fbfaf7;color:#160a0a;overflow:auto;box-shadow:0 24px 90px #0008;}
+.quickDialog::backdrop{background:#120909b8;backdrop-filter:blur(5px);}
+.quickHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;background:#211611;color:white;}
+.quickHeader small{color:#e8d5a8;font-size:10px;letter-spacing:.12em;}
+.quickHeader h2{font-size:24px;margin:5px 0 0;font-weight:600;}
+.quickHeader button{width:40px;height:40px;flex-shrink:0;border:1px solid #a98b58;border-radius:50%;background:transparent;color:white;font-size:26px;cursor:pointer;}
+.compact.page{min-height:0;padding:20px;background:#fbfaf7;}
+.compact .container{width:100%;margin:0;max-width:none;}
+.compact .layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;}
+.compact .form{padding:20px;gap:13px;box-shadow:none;}
+.compact .formHeading{display:none;}
+.compact .stageOptions{grid-template-columns:repeat(2,minmax(0,1fr));}
+.compact .stageOption{min-height:54px;padding:9px;}
+.compact .field select,.compact .amountInput{min-height:44px;}
+.compact .amountInput input{min-height:42px;}
+.compact .otherProcedures{margin-top:7px;padding:8px 12px;}
+.compact .calculateButton{min-height:46px;}
+.compact .result{background:#291c15;color:#fff;box-shadow:none;scroll-margin-top:12px;}
+.compact .resultHeader{padding:20px;min-height:0;background:transparent;}
+.compact .scaleIcon{display:none;}
+.compact .total{font-size:36px;margin-bottom:8px;}
+.compact .resultBody{padding:0 20px 20px;gap:10px;}
+.compact .resultBody h2,.compact .feeRow,.compact .portalContact{color:#fff;}
+.compact .breakdown{gap:10px;border-color:#695544;}
+.compact .portalContact:hover{background:#493426;}
+.compact .notice{margin-top:10px;}
+.curve{margin:18px 0 0;color:#e8d5a8;font-size:12px;}
+.curve svg{display:block;width:100%;height:auto;direction:ltr;}
+.curve small,.curveEmpty{font-size:11px;color:#d9c9af;}
+.curveEmpty{padding:22px 0;border-bottom:1px solid #695544;}
+@media(max-width:767px){.quickDialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;}.quickHeader{padding:16px;}.quickHeader h2{font-size:20px;}.compact.page{padding:12px;}.compact .layout{grid-template-columns:minmax(0,1fr);}.compact .form{padding:16px;}}
+/* QuickFee final refinement */
+.quickDialog{width:min(940px,calc(100% - 32px));max-height:calc(100dvh - 24px);scrollbar-width:thin;scrollbar-color:#a98b58 transparent;}
+.quickHeader{padding:12px 22px;gap:12px;}
+.quickHeader h2{font-size:22px;line-height:1.3;margin:3px 0 0;}
+.quickHeader button{width:34px;height:34px;font-size:22px;}
+.compact.page{padding:14px;}
+.compact .layout{gap:14px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);}
+.compact .form{padding:15px;gap:9px;border-radius:12px;}
+.compact .field{gap:5px;}
+.compact .questionLabel,.compact .field label,.compact .stageFieldset legend{font-size:12px;}
+.compact .stepNumber{width:21px;height:21px;font-size:11px;}
+.compact .stageFieldset legend{margin-bottom:6px;}
+.compact .stageOptions{gap:6px;}
+.compact .stageOption{min-height:42px;padding:6px 9px;gap:2px;}
+.compact .stageTitle{font-size:12px;}
+.compact .stageOption small{font-size:10px;}
+.compact .otherProcedures{padding:5px 9px;margin-top:5px;}
+.compact .otherProcedures summary{font-size:11px;}
+.compact .field select,.compact .amountInput{min-height:36px;font-size:13px;}
+.compact .field select{padding:6px 10px;}
+.compact .amountInput input{min-height:34px;font-size:17px;}
+.compact .fieldHelp,.compact .confirmation{font-size:11px;line-height:1.45;}
+.compact .amountPresets{gap:5px;margin:0;}
+.compact .amountPresets button{min-height:25px;padding:3px 8px;font-size:11px;}
+.compact .optional,.compact .reviewNotice{padding:7px 10px;font-size:11px;}
+.compact .calculateButton{min-height:39px;padding:8px;font-size:13px;}
+.compact .resetButton{min-height:20px;font-size:11px;}
+.compact .result{border-radius:12px;}
+.compact .resultHeader{padding:16px 18px 8px;}
+.compact .resultLabel{font-size:12px;margin-bottom:5px;}
+.compact .total{font-size:32px;margin-bottom:5px;}
+.compact .message{font-size:11px;line-height:1.5;}
+.compact .curve{margin:10px 0 0;}
+.compact .curve svg{height:145px;width:100%;}
+.compact .curve small{display:block;line-height:1.4;}
+.compact .resultBody{padding:8px 18px 15px;gap:8px;}
+.compact .resultBody h2{font-size:15px;}
+.compact .breakdown{gap:5px;padding:3px 0 8px;}
+.compact .feeRow{font-size:12px;}
+.compact .resultNotice,.compact .legalDetails,.compact .deferredBox{background:#35271d;color:#e2d5c3;border:1px solid #695544;padding:7px 10px;font-size:11px;line-height:1.5;}
+.compact .legalDetails summary,.compact .deferredBox strong,.compact .legalDetails a{color:#e8d5a8;}
+.compact .portalContact{min-height:34px;padding:6px;font-size:11px;}
+.compact .notice{margin-top:7px;}
+.compact .notice .disclaimer{font-size:10px;line-height:1.4;margin:0;}
+@media(max-width:767px){.quickDialog{width:100%;max-height:100dvh;height:100dvh;}.quickHeader{position:sticky;top:0;z-index:5;padding:12px 15px;}.quickHeader h2{font-size:18px;}.compact .layout{grid-template-columns:minmax(0,1fr);}.compact .form{padding:14px;}.compact .field select,.compact .amountInput{min-height:44px;}.compact .calculateButton{min-height:44px;}}
