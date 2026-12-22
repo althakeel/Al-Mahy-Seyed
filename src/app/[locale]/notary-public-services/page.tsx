@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ServiceFaqSection from '@/components/ServiceFaqSection';
 import ServiceInformationSection from '@/components/ServiceInformationSection';
 import { serviceSeoContent } from '@/lib/service-seo-content';
@@ -224,6 +225,21 @@ export default async function NotaryPublicServicesPage({
       </section>
       <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
       <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
+      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
+        <div className="rounded-2xl border border-amber-100/20 bg-white/[0.03] p-6 md:p-7">
+          <h2 className="text-xl md:text-2xl font-semibold text-amber-200 mb-2">
+            {isArabic ? "تحتاج إلى إنذار عدلي موثق؟" : "Need a notarized legal notice?"}
+          </h2>
+          <p className="text-slate-200 leading-relaxed mb-4">
+            {isArabic
+              ? "نصيغ الإنذار القانوني ونوثقه لدى الكاتب العدل ونتولى إعلانه في دبي وباقي الإمارات، للمطالبة بالمستحقات أو الإيجار أو الإخلال بالعقد."
+              : "We draft, notarize and serve legal notices in Dubai and across the UAE for payment demands, rent and breach of contract."}
+          </p>
+          <Link href={`/${lang}/legal-notice-dubai`} className="inline-flex items-center rounded-full border border-amber-200/40 px-5 py-2.5 text-amber-100 hover:bg-white/10 transition-colors">
+            {isArabic ? "الإنذار القانوني في دبي" : "Legal notice in Dubai"}
+          </Link>
+        </div>
+      </section>
     </main>
     </>
   );
