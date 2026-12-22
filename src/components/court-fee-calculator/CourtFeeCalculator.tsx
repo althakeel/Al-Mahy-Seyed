@@ -4,9 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 
 import { calculateDubaiCourtFee } from "@/lib/court-fees/calculator";
+import { parseAmount, normalizeAmount } from "@/lib/court-fees/rules";
+import { availableProcedures, feeInputKind, needsOriginalClaim } from "@/lib/court-fees/procedures";
 
 import type {
   CaseType,
+  FamilyKind,
+  ApplicationKind,
+  CalculationInput,
   JudicialStage,
   FeeResult,
 } from "@/lib/court-fees/types";
@@ -33,7 +38,7 @@ export default function CourtFeeCalculator({
         appeal: "استئناف حكم",
         cassation: "الطعن بالتمييز",
         review: "التماس إعادة النظر",
-        settlement: "تسوية نزاع ودياً",
+        settlement: "تقدير التسوية السابق (للمراجعة)",
       }
     : {
         first: "File a new case",
@@ -41,7 +46,7 @@ export default function CourtFeeCalculator({
         appeal: "Appeal a judgment",
         cassation: "Challenge a judgment in cassation",
         review: "Request reconsideration",
-        settlement: "Settle a dispute amicably",
+        settlement: "Legacy settlement estimate (review)",
       };
 
   const friendlyCases: Record<string, string> = ar
@@ -66,6 +71,8 @@ export default function CourtFeeCalculator({
   const [caseType, setCaseType] = useState<CaseType>("civil");
   const [stage, setStage] = useState<JudicialStage>("first");
 
+  const [familyKind, setFamilyKind] = useState<FamilyKind | "">("");
+  const [application, setApplication] = useState<ApplicationKind | "">("");
   const [amount, setAmount] = useState("");
   const [originalClaim, setOriginalClaim] = useState("");
   const [judgmentAmount, setJudgmentAmount] = useState("");
@@ -79,19 +86,74 @@ export default function CourtFeeCalculator({
   const isCommercial = caseType === "commercial";
   const isLabour = caseType === "labour";
 
-  const isMonetary =
-    caseType === "civil" ||
-    caseType === "commercial" ||
-    caseType === "labour";
+  const input: CalculationInput = {
+    caseType, stage, amount, originalClaim, judgmentAmount, claimant,
+    familyKind: familyKind || undefined, application: application || undefined,
+    ordinaryProceeding: confirmed,
+  };
+  const availableStages = availableProcedures(input);
+  const kind = feeInputKind(input);
+  const showAmount = kind !== "none";
+  const showOriginal = needsOriginalClaim(input);
+  const amountValue = parseAmount(amount);
+  const originalValue = parseAmount(originalClaim);
+  const mismatch = showOriginal && (stage === "execution" || stage === "appeal") &&
+    amountValue !== null && originalValue !== null && amountValue > originalValue;
 
-  const showAmount =
-    isMonetary &&
-    (stage === "first" || stage === "execution");
-
-  const availableStages: JudicialStage[] = [
-    "first",
-    "execution",
-  ];
+  const familyTypes: Record<FamilyKind, string> = ar ? {
+    standard: "طلب أحوال شخصية عادي (غير النفقة)",
+    paternity: "إثبات أو نفي النسب",
+    maintenance: "النفقة",
+  } : {
+    standard: "Ordinary personal status (non-alimony)",
+    paternity: "Confirmation or denial of paternity",
+    maintenance: "Alimony or maintenance",
+  };
+  const applications: Record<ApplicationKind, string> = ar ? {
+    paymentOrder: "أمر أداء (مدني عادي)",
+    petition: "أمر على عريضة (مدني)",
+    travelBan: "طلب منع من السفر (مدني مستقل)",
+    attachment: "حجز تحفظي عادي",
+    bankruptcy: "إشهار إفلاس أو صلح واقٍ",
+    executionObjection: "استشكال في التنفيذ (غير الأحوال الشخصية)",
+  } : {
+    paymentOrder: "Ordinary civil payment order",
+    petition: "Civil order on petition",
+    travelBan: "Standalone civil travel ban",
+    attachment: "Ordinary precautionary attachment",
+    bankruptcy: "Bankruptcy / protective composition",
+    executionObjection: "Ordinary non-family execution objection",
+  };
+  const mainStages: JudicialStage[] = caseType === "other" ? availableStages :
+    caseType === "family" && !familyKind ? [] : ["first", "appeal", "cassation", "execution"];
+  const extraStages = availableStages.filter(value => !mainStages.includes(value));
+  const currentStageLabel = (value: JudicialStage) => {
+    if (value === "grievance") return ar ? "تظلم" : "Grievance";
+    if (caseType === "other" && value === "first") return ar ? "تقديم الطلب" : "File application";
+    const short: Partial<Record<JudicialStage, string>> = ar
+      ? {first:"رفع دعوى", appeal:"استئناف", cassation:"تمييز", execution:"تنفيذ"}
+      : {first:"File a case", appeal:"Appeal", cassation:"Cassation", execution:"Execution"};
+    return short[value] || t.stages[value];
+  };
+  const labels: Record<string, [string, string]> = {
+    claim: [ar ? "ما قيمة المطالبة؟" : "How much are you claiming?",
+      ar ? "المبلغ المالي المطلوب الحكم به." : "Enter the amount you are claiming from the other party."],
+    appeal: [ar ? "ما قيمة الجزء المستأنف؟" : "Amount being appealed",
+      ar ? "أدخل قيمة الجزء من الحكم المطعون فيه." : "Enter the value of the part of the judgment you are challenging."],
+    enforcement: [ar ? "ما قيمة المبلغ المطلوب تنفيذه؟" : "How much are you seeking to enforce?",
+      ar ? "المبلغ المستحق بموجب الحكم أو السند التنفيذي." : "Enter the amount due under the judgment or enforceable instrument."],
+    paidFee: [ar ? "ما الرسم المدفوع سابقاً؟" : "Fee previously paid",
+      ar ? "الرسم القضائي المدفوع للمحكمة مصدرة الحكم وليس قيمة المطالبة." : "Enter the judicial fee paid to the issuing court, not the claim value."],
+    count: [ar ? "كم عدد الطلبات؟" : "Number of requests",
+      ar ? "عدد الطلبات المستقلة الخاضعة للرسم، وليس قيمة مالية." : "Enter the number of distinct chargeable requests, not a monetary value."],
+  };
+  const presets = kind === "count" ? [1, 2, 5, 10] : kind === "paidFee" ? [500, 1000, 5000, 20000] : [50000, 100000, 500000, 1000000];
+  // Keep raw input while editing; format valid values only when leaving the field.
+  const formatInput = (raw: string) => {
+    if (parseAmount(raw) === null) return raw;
+    const [whole, fraction] = normalizeAmount(raw).replace(/,/g, "").split(".");
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (fraction !== undefined ? "." + fraction : "");
+  };
 
   const money = (value: number | null | undefined) =>
     value === null || value === undefined
@@ -105,22 +167,22 @@ export default function CourtFeeCalculator({
     setResult(null);
   }
 
+  function clearFields() {
+    setAmount("");
+    setOriginalClaim("");
+    setJudgmentAmount("");
+    setConfirmed(false);
+    clearResult();
+  }
+
   function calculate() {
-    setResult(
-      calculateDubaiCourtFee({
-        caseType,
-        stage,
-        amount,
-        originalClaim,
-        judgmentAmount,
-        claimant,
-        ordinaryProceeding: confirmed,
-      })
-    );
+    setResult(calculateDubaiCourtFee(input));
   }
 
   function reset() {
     setCaseType("civil");
+    setFamilyKind("");
+    setApplication("");
     setStage("first");
     setAmount("");
     setOriginalClaim("");
@@ -131,11 +193,17 @@ export default function CourtFeeCalculator({
   }
 
   const ruleText = result?.rule
-    ? t.rules[result.rule as keyof typeof t.rules]
+    ? result.rule === "provisional" ? (ar ? "تقدير أولي يخضع للمراجعة القانونية" : "Provisional estimate — subject to legal review") : t.rules[result.rule as keyof typeof t.rules]
     : "";
 
+  const customErrors: Record<string, string> = {
+    selectSubtype: ar ? "يرجى تحديد نوع الطلب." : "Please choose the specific case or application type.",
+    invalidCount: ar ? "يرجى إدخال عدد صحيح من 1 إلى 1000." : "Enter a whole number of requests from 1 to 1,000.",
+    labourExecutionReview: ar ? "تتطلب رسوم التنفيذ العمالي التحقق من التعميم رقم 2 لسنة 2025 والإعفاءات." : "Labour enforcement requires review of Circular 2/2025 and applicable exemptions.",
+    familyMaintenanceReview: ar ? "تتطلب رسوم النفقة لهذه المرحلة مراجعة قانونية." : "Maintenance fees for this stage require legal assessment.",
+  };
   const errorText = result?.reason
-    ? t.errors[result.reason as keyof typeof t.errors]
+    ? customErrors[result.reason] || t.errors[result.reason as keyof typeof t.errors] || (ar ? "يتطلب مراجعة قانونية." : "Requires legal review.")
     : "";
 
   return (
@@ -195,6 +263,7 @@ export default function CourtFeeCalculator({
             className={styles.form}
             onSubmit={(event) => {
               event.preventDefault();
+              if (!confirmed || !availableStages.includes(stage)) return;
               calculate();
 
               if (window.matchMedia("(max-width: 767px)").matches) {
@@ -237,11 +306,10 @@ export default function CourtFeeCalculator({
                 value={caseType}
                 onChange={(event) => {
                   setCaseType(event.target.value as CaseType);
-                  setAmount("");
-                  setOriginalClaim("");
-                  setJudgmentAmount("");
-                  setConfirmed(false);
-                  clearResult();
+                  setStage("first");
+                  setFamilyKind("");
+                  setApplication("");
+                  clearFields();
                 }}
               >
                 {Object.entries(t.cases).map(([value, label]) => (
@@ -251,99 +319,6 @@ export default function CourtFeeCalculator({
                 ))}
               </select>
             </div>
-
-            <fieldset className={styles.stageFieldset}>
-              <legend className={styles.questionLabel}>
-    <span className={styles.stepNumber}>2</span>
-    {ar ? "ما الإجراء القضائي المطلوب؟" : "What would you like to do?"}
-  </legend>
-
-              
-  <div className={styles.stageOptions}>
-    {(compact ? (["first", "appeal", "cassation", "execution"] as JudicialStage[]) : availableStages).map((value) => (
-      <label
-        key={value}
-        className={styles.stageOption}
-        data-active={stage === value}
-      >
-        <input
-          type="radio"
-          name="judicial-stage"
-          value={value}
-          checked={stage === value}
-          onChange={() => {
-            setStage(value);
-            setAmount("");
-            setOriginalClaim("");
-            setJudgmentAmount("");
-            setConfirmed(false);
-            clearResult();
-          }}
-        />
-
-        <span className={styles.stageTitle}>
-          {compact ? (ar ? ({first:"رفع دعوى", appeal:"استئناف", cassation:"تمييز", execution:"تنفيذ"} as Record<string,string>)[value] : ({first:"File a case", appeal:"Appeal", cassation:"Cassation", execution:"Execution"} as Record<string,string>)[value]) : friendlyStages[value]}
-        </span>
-
-        <small>{availableStages.includes(value) ? t.stages[value] : (ar ? "يتطلب مراجعة" : "Legal review required")}</small>
-      </label>
-    ))}
-  </div>
-
-  <details
-    className={styles.otherProcedures}
-    open={!availableStages.includes(stage) || undefined}
-  >
-    <summary>
-      {ar ? "إجراءات قضائية أخرى" : "Other judicial procedures"}
-    </summary>
-
-    <p className={styles.fieldHelp}>
-      {ar
-        ? "تتطلب هذه الإجراءات تقييماً قانونياً مستقلاً للرسوم."
-        : "These procedures require an individual legal fee assessment."}
-    </p>
-
-    <div className={styles.stageOptions}>
-      {Object.entries(t.stages)
-        .filter(([value]) =>
-          !(compact ? ["first", "appeal", "cassation", "execution"] : availableStages).includes(value as JudicialStage)
-        )
-        .map(([value, label]) => (
-          <label
-            key={value}
-            className={styles.stageOption}
-            data-active={stage === value}
-          >
-            <input
-              type="radio"
-              name="judicial-stage"
-              value={value}
-              checked={stage === value}
-              onChange={() => {
-                setStage(value as JudicialStage);
-                setAmount("");
-                setOriginalClaim("");
-                setJudgmentAmount("");
-                setConfirmed(false);
-                clearResult();
-              }}
-            />
-
-            <span className={styles.stageTitle}>
-              {friendlyStages[value] || label}
-            </span>
-
-            <small>
-              {ar
-                ? "قيمة المطالبة المالية"
-                : "Requires legal assessment"}
-            </small>
-          </label>
-        ))}
-    </div>
-  </details>
-</fieldset>
 
             {isLabour && (
               <div className={styles.field}>
@@ -358,8 +333,8 @@ export default function CourtFeeCalculator({
                     setClaimant(
                       event.target.value as "employee" | "employer"
                     );
-                    setConfirmed(false);
-                    clearResult();
+                    setStage("first");
+                    clearFields();
                   }}
                 >
                   <option value="employee">{t.employee}</option>
@@ -368,54 +343,92 @@ export default function CourtFeeCalculator({
               </div>
             )}
 
+            {caseType === "family" && (
+              <div className={styles.field}>
+                <label htmlFor="court-family-kind">{ar ? "نوع طلب الأحوال الشخصية" : "Personal status case type"}</label>
+                <select id="court-family-kind" value={familyKind} onChange={event => {
+                  const value = event.target.value as FamilyKind | "";
+                  setFamilyKind(value);
+                  setStage(value === "maintenance" ? "appeal" : "first");
+                  clearFields();
+                }}>
+                  <option value="">{t.select}</option>
+                  {Object.entries(familyTypes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </div>
+            )}
+            {caseType === "other" && (
+              <div className={styles.field}>
+                <label htmlFor="court-application-kind">{ar ? "نوع الطلب القضائي" : "Application type"}</label>
+                <select id="court-application-kind" value={application} onChange={event => {
+                  setApplication(event.target.value as ApplicationKind | "");
+                  setStage("first");
+                  clearFields();
+                }}>
+                  <option value="">{t.select}</option>
+                  {Object.entries(applications).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+                {application === "attachment" && <p className={styles.fieldHelp}>{ar ? "لا يشمل حجز السفن والطائرات." : "Excludes attachment of ships or aircraft."}</p>}
+              </div>
+            )}
+
+            {mainStages.length > 0 && <fieldset className={styles.stageFieldset}>
+              <legend className={styles.questionLabel}>
+                <span className={styles.stepNumber}>2</span>
+                {ar ? "ما الإجراء القضائي المطلوب؟" : "What would you like to do?"}
+              </legend>
+              <div className={styles.stageOptions}>
+                {mainStages.map(value => (
+                  <label key={value} className={styles.stageOption} data-active={stage === value}>
+                    <input type="radio" name="judicial-stage" value={value} checked={stage === value} onChange={() => {
+                      setStage(value);
+                      clearFields();
+                    }} />
+                    <span className={styles.stageTitle}>{compact ? currentStageLabel(value) : (caseType === "other" ? currentStageLabel(value) : friendlyStages[value])}</span>
+                    <small>{availableStages.includes(value) ? (ar ? "تقدير متاح" : "Estimate available") : (ar ? "مراجعة قانونية" : "Legal review")}</small>
+                  </label>
+                ))}
+              </div>
+              {extraStages.length > 0 && <details className={styles.otherProcedures} open={extraStages.includes(stage) || undefined}>
+                <summary>{ar ? "إجراءات قضائية أخرى" : "Other judicial procedures"}</summary>
+                <div className={styles.stageOptions}>
+                  {extraStages.map(value => (
+                    <label key={value} className={styles.stageOption} data-active={stage === value}>
+                      <input type="radio" name="judicial-stage" value={value} checked={stage === value} onChange={() => {
+                        setStage(value);
+                        clearFields();
+                      }} />
+                      <span className={styles.stageTitle}>{friendlyStages[value] || currentStageLabel(value)}</span>
+                      <small>{ar ? "تقدير أولي" : "Provisional estimate"}</small>
+                    </label>
+                  ))}
+                </div>
+              </details>}
+            </fieldset>}
+
+            {stage === "settlement" && <p className={styles.reviewNotice}>{ar ? "هذه الصيغة السابقة للتجربة فقط. يجب مراجعة رسوم التسجيل بموجب قانون دبي رقم 9 لسنة 2025 قبل النشر." : "Legacy formula retained for internal approval only. Registration fees under Dubai Law 9/2025 must be checked before public release."}</p>}
             {showAmount && (
               <div className={styles.field}>
                 <label htmlFor="court-amount" className={styles.questionLabel}>
-    <span className={styles.stepNumber}>3</span>
-    {stage === "execution"
-      ? ar
-        ? "ما قيمة المطالبة المالية؟"
-        : "How much are you seeking to enforce?"
-      : ar
-        ? "أدخل المبلغ الذي تطالب به."
-        : "How much are you claiming?"}
-  </label>
-
+                  <span className={styles.stepNumber}>3</span>
+                  {labels[kind][0]}
+                </label>
                 <div className={styles.amountInput}>
-                  <input
-                    id="court-amount"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    aria-describedby="court-amount-help"
-                    value={amount.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-                    placeholder={t.placeholder}
-                    onChange={(event) => {
-                      setAmount(event.target.value.replace(/,/g, ""));
-                      clearResult();
-                    }}
-                  />
-                  <span>AED</span>
+                  <input id="court-amount" inputMode={kind === "count" ? "numeric" : "decimal"} autoComplete="off"
+                    aria-describedby="court-amount-help" value={amount}
+                    placeholder={kind === "count" ? (ar ? "عدد الطلبات" : "Number of requests") : t.placeholder}
+                    onChange={event => { setAmount(event.target.value); clearResult(); }}
+                    onBlur={() => { if (kind !== "count") setAmount(formatInput(amount)); }} />
+                  {kind !== "count" && <span>AED</span>}
                 </div>
-
-                <p
-                  id="court-amount-help"
-                  className={styles.fieldHelp}
-                >
-                  {stage === "execution"
-                    ? ar
-                      ? "أدخل المبلغ المطلوب تنفيذه."
-                      : "Enter the amount you are seeking to enforce."
-                    : ar
-                      ? "أدخل المبلغ المالي الذي تطلب الحكم به أمام المحكمة."
-                      : "Enter the amount you are claiming from the other party."}
-                </p>
+                <p id="court-amount-help" className={styles.fieldHelp}>{labels[kind][1]}</p>
 
                 <div className={styles.amountPresets}>
-                  {[50000, 100000, 500000, 1000000].map((value) => (
+                  {presets.map((value) => (
                     <button
                       key={value}
                       type="button"
-                      aria-pressed={Number(amount.replace(/,/g, "")) === value}
+                      aria-pressed={parseAmount(amount) === value}
                       onClick={() => {
                         setAmount(String(value));
                         clearResult();
@@ -428,10 +441,10 @@ export default function CourtFeeCalculator({
               </div>
             )}
 
-            {isCommercial && stage === "execution" && (
+            {showOriginal && (
               <div className={styles.field}>
                 <label htmlFor="court-original">
-                  {t.originalClaim}
+                  {isLabour ? (ar ? "قيمة مطالبة العامل الأصلية" : "Original worker claim value") : t.originalClaim}
                 </label>
 
                 <div className={styles.amountInput}>
@@ -439,6 +452,7 @@ export default function CourtFeeCalculator({
                     id="court-original"
                     inputMode="decimal"
                     value={originalClaim}
+                    onBlur={() => setOriginalClaim(formatInput(originalClaim))}
                     placeholder={t.placeholder}
                     onChange={(event) => {
                       setOriginalClaim(event.target.value);
@@ -451,8 +465,10 @@ export default function CourtFeeCalculator({
                 <p className={styles.fieldHelp}>
                   {ar
                     ? "قيمة المطالبة في الدعوى الأصلية قبل صدور الحكم."
-                    : "The value of the original lawsuit before the judgment was issued."}
+                    : "The monetary value of the original lawsuit, before the judgment was issued."}
                 </p>
+                {isLabour && <p className={styles.fieldHelp}>{ar ? "تستخدم لتقييم أهلية الإعفاء، وليس لحساب الجزء المستأنف." : "Used to assess exemption eligibility, not the value of the appealed part."}</p>}
+                {mismatch && <p className={styles.reviewNotice}>{ar ? "المبلغ المدخل يتجاوز قيمة الدعوى الأصلية. يرجى التحقق من المبالغ." : "The amount entered exceeds the original claim. Please verify both amounts."}</p>}
               </div>
             )}
 
@@ -465,6 +481,7 @@ export default function CourtFeeCalculator({
                     aria-label={t.judgmentAmount}
                     inputMode="decimal"
                     value={judgmentAmount}
+                    onBlur={() => setJudgmentAmount(formatInput(judgmentAmount))}
                     placeholder={t.placeholder}
                     onChange={(event) => {
                       setJudgmentAmount(event.target.value);
@@ -476,7 +493,7 @@ export default function CourtFeeCalculator({
               </details>
             )}
 
-            {showAmount && (
+            {availableStages.includes(stage) && (
               <label className={styles.confirmation}>
                 <input
                   type="checkbox"
@@ -486,20 +503,21 @@ export default function CourtFeeCalculator({
                     clearResult();
                   }}
                 />
-                <span>{t.confirmation}</span>
+                <span>{ar ? "البيانات صحيحة ولا توجد ظروف أو إعفاءات أخرى غير محددة أعلاه." : "These details are correct; no additional claims or special exemptions beyond those selected above."}</span>
               </label>
             )}
 
-            {(!availableStages.includes(stage) || !isMonetary) && (
+            {!availableStages.includes(stage) && (
               <div className={styles.reviewNotice}>
-                {ar
+                {isLabour && stage === "execution" ? customErrors.labourExecutionReview : caseType === "family" && !familyKind || caseType === "other" && !application ? customErrors.selectSubtype : ar
                   ? "قد تتطلب هذه الإجراءات مراجعة قانونية لتحديد الرسوم."
-                  : "An automatic estimate is not available for this procedure. Please contact our legal team for an assessment."}
+                  : "An automatic estimate is not available for this selection. Choose a supported procedure or request a legal assessment."}
               </div>
             )}
 
             <button
               type="submit"
+              disabled={!availableStages.includes(stage) || !confirmed}
               className={styles.calculateButton}
             >
               {ar ? "احسب الرسوم القضائية" : "Calculate Court Fees"}
@@ -537,7 +555,7 @@ export default function CourtFeeCalculator({
                 <path d="M6 7 2 15h8L6 7ZM18 7l-4 8h8l-4-8Z" />
               </svg>
 
-              <p className={styles.resultLabel}>{t.payable}</p>
+              <p className={styles.resultLabel}>{result?.status === "calculated" && result.deposit === null ? (ar ? "الرسم القضائي التقديري (دون التأمين)" : "Estimated judicial fee (excludes deposit)") : t.payable}</p>
 
               <div className={styles.total}>
                 <span>AED</span>{" "}
@@ -546,12 +564,12 @@ export default function CourtFeeCalculator({
 
               <p className={styles.message}>
                 {result?.status === "calculated"
-                  ? ar
-                    ? "الرسوم التقديرية للإجراء المحدد."
-                    : "Estimated fees for your selected proceeding."
+                  ? result.rule === "provisional"
+                    ? (ar ? "تقدير أولي — يخضع للمراجعة القانونية." : "Provisional estimate — subject to legal review.")
+                    : (ar ? "الرسوم التقديرية للإجراء المحدد." : "Estimated fees for your selected proceeding.")
                   : errorText || t.initial}
               </p>
-              {compact && <FeeCurve locale={locale} input={{caseType, stage, amount, originalClaim, judgmentAmount, claimant, ordinaryProceeding: confirmed}} result={result} />}
+              {compact && <FeeCurve locale={locale} input={input} result={result} />}
 
             </div>
 
@@ -568,7 +586,7 @@ export default function CourtFeeCalculator({
 
                 <div className={styles.feeRow}>
                   <span>{t.deposit}</span>
-                  <strong>{money(result?.deposit)}</strong>
+                  <strong>{result?.status === "calculated" && result.deposit === null ? (ar ? "يتطلب مراجعة" : "To be confirmed") : money(result?.deposit)}</strong>
                 </div>
 
               </div>

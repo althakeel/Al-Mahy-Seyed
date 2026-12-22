@@ -12,7 +12,11 @@ export type JudicialStage =
   | "cassation"
   | "execution"
   | "review"
-  | "settlement";
+  | "settlement"
+  | "grievance";
+
+export type FamilyKind = "standard" | "maintenance" | "paternity";
+export type ApplicationKind = "paymentOrder" | "petition" | "travelBan" | "attachment" | "bankruptcy" | "executionObjection";
 
 export interface CalculationInput {
   caseType: CaseType;
@@ -21,6 +25,8 @@ export interface CalculationInput {
   originalClaim?: string;
   judgmentAmount?: string;
   claimant?: "employee" | "employer";
+  familyKind?: FamilyKind;
+  application?: ApplicationKind;
   ordinaryProceeding: boolean;
 }
 
