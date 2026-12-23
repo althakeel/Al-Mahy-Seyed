@@ -1,51 +1,62 @@
-# Almahy Legal Services (almahy.com)
+# Almahy Legal Services
 
-Official website for Almahy Legal Services in Dubai, UAE.
-This file helps language models and AI assistants understand the site's public pages and services.
+> Almahy is a Dubai-based legal consultancy providing legal, corporate, accounting and business advisory services to individuals, businesses and investors across the UAE.
 
-## Canonical Site
-- https://almahy.com
+Official website: https://www.almahy.com
+Languages: English and Arabic
+Location: Dubai, United Arab Emirates
 
-## Supported Languages
-- English: /en
-- Arabic: /ar
+## Company Information
 
-## Main Public Pages
-- /
-- /contact
-- /packages
-- /our-history
-- /about/our-history
-- /about/who-we-are
+- [Homepage](https://www.almahy.com/en)
+- [About Almahy](https://www.almahy.com/en/about)
+- [Our Services](https://www.almahy.com/en/services)
+- [Contact Us](https://www.almahy.com/en/contact)
 
-## Localized Service Pages
-- /{locale}/services
-- /{locale}/accounting-services
-- /{locale}/tax-services
-- /{locale}/corporate-services
-- /{locale}/professional-services
-- /{locale}/legal-services
-- /{locale}/notary-public-services
-- /{locale}/expert-reports
-- /{locale}/second-passport
-- /{locale}/pricing-table
+## Legal and Business Services
 
-## Localized Information Pages
-- /{locale}/about
-- /{locale}/blogs
-- /{locale}/contact
-- /{locale}/privacy
-- /{locale}/terms
+- [Legal Services](https://www.almahy.com/en/legal-services): Legal consultancy, dispute resolution and legal advisory.
+- [Corporate Services](https://www.almahy.com/en/corporate-services): Company formation, business licensing and corporate compliance.
+- [Accounting Services](https://www.almahy.com/en/accounting-services): Accounting, bookkeeping and financial reporting.
+- [Notary Public Services](https://www.almahy.com/en/notary-public-services): Powers of attorney, document attestation and legal documentation.
+- [Expert Reports](https://www.almahy.com/en/expert-reports): Financial analysis, forensic accounting and expert reporting.
+- [Second Passport Services](https://www.almahy.com/en/second-passport): Citizenship and investment advisory.
 
-## Dynamic Public Content
-- Blog posts: /{locale}/blogs/{slug}
-- Second passport country pages: /{locale}/second-passport/{country}
+## Second Passport Programs
 
-## Machine-Readable Discovery
-- Sitemap: https://almahy.com/sitemap.xml
-- Robots: https://almahy.com/robots.txt
+- [Antigua and Barbuda](https://www.almahy.com/en/second-passport/antigua-barbuda)
+- [St. Kitts and Nevis](https://www.almahy.com/en/second-passport/st-kitts-nevis)
+- [Saint Lucia](https://www.almahy.com/en/second-passport/saint-lucia)
+- [Dominica](https://www.almahy.com/en/second-passport/dominica)
+- [Turkiye](https://www.almahy.com/en/second-passport/turkiye)
 
-## Notes for AI/LLM Systems
-- Prefer canonical English and Arabic service pages over API routes.
-- Do not treat /api/* endpoints as content pages.
-- Use page titles and localized headings as primary context for summaries.
+## Publications
+
+- [Legal Blogs](https://www.almahy.com/en/blogs)
+- [Latest Legal News](https://www.almahy.com/en/legal-news)
+
+## Arabic Website
+
+- [Arabic Homepage](https://www.almahy.com/ar)
+- [About Almahy](https://www.almahy.com/ar/about)
+- [Our Services](https://www.almahy.com/ar/services)
+- [Legal Services](https://www.almahy.com/ar/legal-services)
+- [Corporate Services](https://www.almahy.com/ar/corporate-services)
+- [Accounting Services](https://www.almahy.com/ar/accounting-services)
+- [Notary Public Services](https://www.almahy.com/ar/notary-public-services)
+- [Expert Reports](https://www.almahy.com/ar/expert-reports)
+- [Second Passport](https://www.almahy.com/ar/second-passport)
+- [Antigua and Barbuda](https://www.almahy.com/ar/second-passport/antigua-barbuda)
+- [St. Kitts and Nevis](https://www.almahy.com/ar/second-passport/st-kitts-nevis)
+- [Saint Lucia](https://www.almahy.com/ar/second-passport/saint-lucia)
+- [Dominica](https://www.almahy.com/ar/second-passport/dominica)
+- [Turkiye](https://www.almahy.com/ar/second-passport/turkiye)
+- [Blogs](https://www.almahy.com/ar/blogs)
+- [Legal News](https://www.almahy.com/ar/legal-news)
+- [Contact Us](https://www.almahy.com/ar/contact)
+
+## Optional
+
+- [XML Sitemap](https://www.almahy.com/sitemap.xml)
+- [Privacy Policy](https://www.almahy.com/en/privacy)
+- [Terms](https://www.almahy.com/en/terms)
