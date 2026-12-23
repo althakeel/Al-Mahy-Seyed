@@ -13,6 +13,9 @@ interface CountryInvestmentSectionProps {
   investmentCards: InvestmentCard[];
   summaryLabel: string;
   options: string[];
+  tables?: { title: string; headers: string[]; rows: string[][] }[];
+  notes?: string[];
+  sources?: { url: string; label: string }[];
 }
 
 export default function CountryInvestmentSection({
@@ -23,6 +26,9 @@ export default function CountryInvestmentSection({
   investmentCards,
   summaryLabel,
   options,
+  tables = [],
+  notes = [],
+  sources = [],
 }: CountryInvestmentSectionProps) {
   return (
     <section className="border-y border-[#B38D42]/10 bg-[#F1EFF0] py-10 md:py-12">
@@ -72,17 +78,29 @@ export default function CountryInvestmentSection({
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B38D42]">{summaryLabel}</h3>
           </div>
-          <ul className="space-y-3">
-            {options.map((item) => (
-              <li
-                key={item}
-                className={`flex gap-3 text-sm leading-7 text-[#160A0A]/75 ${isArabic ? 'flex-row-reverse text-right' : ''}`}
-              >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B38D42]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          {tables.length > 0 ? (
+            <div className="space-y-6">
+              {tables.map((table, index) => (
+                <div key={index}>
+                  {table.title && <h4 className="mb-3 font-semibold text-[#160A0A]">{table.title}</h4>}
+                  <div className="overflow-x-auto rounded-xl border border-[#B38D42]/20">
+                    <table className="w-full table-fixed border-collapse text-start text-sm leading-6">
+                      <thead className="bg-[#160A0A] text-white">
+                        <tr>{table.headers.map((header, i) => <th key={header} scope="col" className={`break-words px-3 py-3 text-start font-semibold sm:px-5 ${i === 0 ? 'w-3/5' : 'w-2/5'}`}>{header}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row, rowIndex) => <tr key={rowIndex} className="border-t border-[#B38D42]/15 odd:bg-[#FAF8F5]">{row.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row" className="break-words px-3 py-3 text-start font-medium sm:px-5">{cell}</th> : <td key={cellIndex} className="break-words px-3 py-3 text-start font-semibold text-[#795C2B] sm:px-5">{cell}</td>)}</tr>)}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className="space-y-3">{options.map(item => <li key={item} className="text-sm leading-7 text-[#160A0A]/75">{item}</li>)}</ul>
+          )}
+          {notes.map(note => <p key={note} className="mt-4 text-sm leading-7 text-[#160A0A]/75">{note}</p>)}
+          {sources.length > 0 && <ul className="mt-4 space-y-2">{sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="break-words text-sm font-semibold text-[#795C2B] underline underline-offset-4 hover:text-[#160A0A]">{source.label}</a></li>)}</ul>}
         </div>
       </div>
     </section>
