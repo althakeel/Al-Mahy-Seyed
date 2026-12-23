@@ -35,6 +35,11 @@ interface ExpertReportsHeroProps {
   title: string;
   subtitle: string;
   highlights: string[];
+  plainSubtitle?: boolean;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 export default function ExpertReportsHero({
@@ -42,6 +47,11 @@ export default function ExpertReportsHero({
   title,
   subtitle,
   highlights,
+  plainSubtitle = false,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
 }: ExpertReportsHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
@@ -67,12 +77,14 @@ export default function ExpertReportsHero({
           >
             {title}
           </h1>
-          <p
-            className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]"
-            dangerouslySetInnerHTML={{ __html: subtitle }}
-          />
+          {plainSubtitle ? (
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]">{subtitle}</p>
+          ) : (
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]"
+              dangerouslySetInnerHTML={{ __html: subtitle }} />
+          )}
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-1 md:grid-cols-3">
+          <div className={`mt-6 grid gap-3 ${highlights.length === 4 ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>
             {highlights.map((item, index) => (
               <div
                 key={item}
@@ -87,6 +99,16 @@ export default function ExpertReportsHero({
               </div>
             ))}
           </div>
+          {(primaryHref || secondaryHref) && (
+            <div className="mt-7 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch">
+              {primaryHref && primaryLabel && (
+                <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="hero-btn-glow-solid inline-flex min-h-[52px] max-sm:w-full max-sm:justify-center items-center justify-center gap-2 rounded-md bg-[#B38D42] px-6 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#9A7635] focus-visible:ring-2 focus-visible:ring-[#B38D42]">{primaryLabel}</a>
+              )}
+              {secondaryHref && secondaryLabel && (
+                <a href={secondaryHref} className="hero-btn-glow-outline inline-flex min-h-[52px] max-sm:w-full max-sm:justify-center items-center justify-center gap-2 rounded-md border border-[#B38D42]/65 bg-transparent px-6 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B38D42]/15 focus-visible:ring-2 focus-visible:ring-[#B38D42]">{secondaryLabel}</a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

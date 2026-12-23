@@ -22,6 +22,8 @@ interface AccountingServicesHeroProps {
   chips: string[];
   ctaText: string;
   contactLabel: string;
+  secondaryHref?: string;
+  primaryHref?: string;
 }
 
 export default function AccountingServicesHero({
@@ -35,6 +37,8 @@ export default function AccountingServicesHero({
   chips,
   ctaText,
   contactLabel,
+  secondaryHref,
+  primaryHref,
 }: AccountingServicesHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
@@ -82,17 +86,17 @@ export default function AccountingServicesHero({
 
           <div className={`mt-6 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch ${isArabic && !alignStart ? 'justify-end' : ''}`}>
             <a
-              href="https://wa.me/971504096028?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20consultation"
+              href={primaryHref ?? 'https://wa.me/971504096028?text=Hello%2C%20I%20would%20like%20to%20schedule%20a%20consultation'}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-btn-glow-solid inline-flex h-[52px] max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
+              className="hero-btn-glow-solid inline-flex min-h-[52px] py-3 text-center max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
             >
               {ctaText}
               <ArrowIcon className={`h-3.5 w-3.5 ${isArabic ? 'rotate-180' : ''}`} />
             </a>
             <Link
-              href={`/${lang}/contact`}
-              className="hero-btn-glow-outline inline-flex h-[52px] max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
+              href={secondaryHref ?? `/${lang}/contact`}
+              className="hero-btn-glow-outline inline-flex min-h-[52px] py-3 text-center max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
             >
               {contactLabel}
               <ArrowIcon className={`h-4 w-4 text-[#B38D42] ${isArabic ? 'rotate-180' : ''}`} />

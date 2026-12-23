@@ -1,6 +1,7 @@
 import ServiceFaqSection from '@/components/ServiceFaqSection';
 import ServiceInformationSection from '@/components/ServiceInformationSection';
-import { serviceSeoContent } from '@/lib/service-seo-content';
+import { expertReportsSeo } from '@/lib/three-service-seo-content';
+import { SeoDocumentsSection, consultationUrl } from '@/components/ServiceSeoSupplement';
 import type { Metadata } from 'next';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
 import { ServicePageSeo } from '@/lib/with-service-seo';
@@ -64,83 +65,31 @@ export default async function ExpertReportsPage({
   const lang = isValidLoc ? (locale as Locale) : 'en';
   const isArabic = lang === 'ar';
 
-  const content = {
+  const trustedContent = {
     en: {
-      heroTitle: 'Expert Financial & Legal Reports',
-      heroDesc: 'Professional, evidence-based reports for legal cases, arbitration, and corporate disputes.',
-      servicesTitle: 'Our Expert Services',
-      servicesDesc:
-        'We specialize in the preparation of <b>Expert Financial Reports</b> and <b>Expert Legal Reports</b> designed to support legal cases, arbitration proceedings, corporate disputes, and regulatory matters. Our reports are prepared with professional accuracy, detailed financial analysis, and clear documentation to ensure they meet the standards required by courts, law firms, and regulatory authorities.',
-      deliverTitle: 'What We Deliver',
-      deliverList: [
-        'Expert Financial Reports for Court and Arbitration',
-        'Expert Legal Reports for Dispute Resolution',
-        'Forensic Accounting and Financial Investigation',
-        'Litigation Support and Financial Expert Analysis',
-        'Business Valuation Reports',
-        'Financial Damage and Loss Assessment',
-        'Independent Financial Review for Legal Cases',
-        'Corporate Financial Dispute Analysis',
-      ],
       trustedTitle: 'Trusted by Legal & Corporate Clients',
       trustedDesc1:
         'We assist law firms, corporations, government entities, and private clients by providing credible financial analysis and expert reporting. Our objective approach ensures that every report delivers clear financial insight, transparency, and professional integrity.',
       trustedDesc2:
         'Whether you require an Expert Financial Report for litigation, a forensic accounting analysis, or an independent expert legal opinion, our team provides reliable reporting to support your case and decision-making process.',
-      whyTitle: 'Why Choose Us?',
-      whyList: [
-        'Professionally structured, evidence-based, and clear reports',
-        'Prepared by experienced financial and legal experts',
-        'Objective, independent, and reliable findings',
-        'Compliant with court and regulatory standards',
-        'Trusted by law firms, corporations, and government entities',
-      ],
       cta: 'For expert reports, forensic analysis, or legal opinions, contact our team today.',
     },
     ar: {
-      heroTitle: 'تقارير الخبرة المالية والقانونية',
-      heroDesc: 'تقارير مهنية قائمة على الأدلة لدعم القضايا القانونية والتحكيم والنزاعات التجارية.',
-      servicesTitle: 'خدماتنا المتخصصة',
-      servicesDesc:
-        'نحن متخصصون في إعداد <b>تقارير مالية خبرة</b> و<b>تقارير قانونية خبرة</b> لدعم القضايا القانونية، والتحكيم، والنزاعات التجارية، والمسائل التنظيمية. يتم إعداد تقاريرنا بدقة مهنية وتحليل مالي مفصل وتوثيق واضح لضمان مطابقتها للمعايير المطلوبة من المحاكم ومكاتب المحاماة والجهات التنظيمية.',
-      deliverTitle: 'ماذا نقدم',
-      deliverList: [
-        'تقارير مالية خبرة للمحاكم والتحكيم',
-        'تقارير قانونية خبرة لحل النزاعات',
-        'محاسبة جنائية وتحقيق مالي',
-        'دعم القضايا وتحليل خبير مالي',
-        'تقارير تقييم الأعمال',
-        'تقييم الأضرار والخسائر المالية',
-        'مراجعة مالية مستقلة للقضايا القانونية',
-        'تحليل النزاعات المالية للشركات',
-      ],
       trustedTitle: 'موثوق به من قبل العملاء القانونيين والتجاريين',
       trustedDesc1:
         'نساعد مكاتب المحاماة والشركات والجهات الحكومية والعملاء الأفراد من خلال تقديم تحليل مالي موثوق وتقارير خبرة. يضمن نهجنا الموضوعي أن يقدم كل تقرير رؤية مالية واضحة وشفافية ونزاهة مهنية.',
       trustedDesc2:
         'سواء كنت بحاجة إلى تقرير مالي خبير للتقاضي، أو تحليل محاسبي جنائي، أو رأي قانوني خبير مستقل، فإن فريقنا يقدم تقارير موثوقة لدعم قضيتك وقراراتك.',
-      whyTitle: 'لماذا تختارنا؟',
-      whyList: [
-        'تقارير منظمة ومبنية على الأدلة وواضحة',
-        'إعداد من قبل خبراء ماليين وقانونيين ذوي خبرة',
-        'نتائج موضوعية ومستقلة وموثوقة',
-        'مطابقة لمعايير المحاكم والجهات التنظيمية',
-        'موثوق به من قبل مكاتب المحاماة والشركات والجهات الحكومية',
-      ],
       cta: 'للحصول على تقارير خبرة أو تحليل جنائي أو رأي قانوني، تواصل مع فريقنا اليوم.',
     },
   };
 
-  const c = content[lang];
-
-  // Hero highlight labels reuse the first three deliverables — no new copy invented.
-  const heroHighlights = c.deliverList.slice(0, 3);
-
-  const additionalContent = serviceSeoContent["expert-reports"][lang];
+  const c = { ...expertReportsSeo[lang], ...trustedContent[lang] };
+  const whatsapp = consultationUrl(c.consultationMessage);
 
   return (
     <>
-      <ServicePageSeo locale={lang} path="/expert-reports" copy={PAGE_SEO.expertReports} faqs={additionalContent.faqs} />
+      <ServicePageSeo locale={lang} path="/expert-reports" copy={PAGE_SEO.expertReports} faqs={c.faqs} />
     <main
       className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
       dir={isArabic ? 'rtl' : 'ltr'}
@@ -150,13 +99,18 @@ export default async function ExpertReportsPage({
         isArabic={isArabic}
         title={c.heroTitle}
         subtitle={c.heroDesc}
-        highlights={heroHighlights}
+        plainSubtitle
+        highlights={c.highlights}
+        primaryLabel={c.primary}
+        primaryHref={whatsapp}
+        secondaryLabel={c.secondary}
+        secondaryHref={`/${lang}/contact`}
       />
 
       <ExpertReportsServicesSection
         isArabic={isArabic}
         title={c.servicesTitle}
-        descriptionHtml={c.servicesDesc}
+        paragraphs={c.servicesParagraphs}
         images={galleryImages.map(image => ({ src: image.src, alt: image.alt[lang] }))}
       />
 
@@ -164,6 +118,7 @@ export default async function ExpertReportsPage({
         isArabic={isArabic}
         title={c.deliverTitle}
         items={c.deliverList}
+        description={c.deliverDescription}
       />
 
       <ExpertReportsTrustedSection
@@ -179,8 +134,9 @@ export default async function ExpertReportsPage({
         items={c.whyList}
       />
 
-      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
-      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
+      <ServiceInformationSection isArabic={isArabic} eyebrow={c.eyebrow} title={c.title} items={c.items} />
+      <SeoDocumentsSection title={c.documentsTitle} intro={c.documentsIntro} items={c.documents} note={c.documentsNote} />
+      <ServiceFaqSection isArabic={isArabic} items={c.faqs} headingQuestions />
       <ExpertReportsInlineCta text={c.cta} />
     </main>
     </>

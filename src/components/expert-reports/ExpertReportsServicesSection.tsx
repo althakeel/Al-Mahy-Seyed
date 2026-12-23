@@ -24,7 +24,8 @@ function GalleryCard({ image }: { image: GalleryImage }) {
 interface ExpertReportsServicesSectionProps {
   isArabic: boolean;
   title: string;
-  descriptionHtml: string;
+  descriptionHtml?: string;
+  paragraphs?: string[];
   images: GalleryImage[];
 }
 
@@ -32,6 +33,7 @@ export default function ExpertReportsServicesSection({
   isArabic,
   title,
   descriptionHtml,
+  paragraphs,
   images,
 }: ExpertReportsServicesSectionProps) {
   return (
@@ -42,10 +44,16 @@ export default function ExpertReportsServicesSection({
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
             <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{title}</h2>
           </div>
-          <p
-            className="text-sm leading-7 text-[#160A0A]/75 md:text-[15px] [&_b]:font-bold [&_b]:text-[#160A0A]"
-            dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-          />
+          {paragraphs ? (
+            <div className="space-y-3 text-sm leading-7 text-[#160A0A]/75 md:text-[15px]">
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          ) : (
+            <p
+              className="text-sm leading-7 text-[#160A0A]/75 md:text-[15px] [&_b]:font-bold [&_b]:text-[#160A0A]"
+              dangerouslySetInnerHTML={{ __html: descriptionHtml ?? '' }}
+            />
+          )}
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
