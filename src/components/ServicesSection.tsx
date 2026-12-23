@@ -1,3 +1,4 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import Link from 'next/link';
 import { homepageContent } from '@/lib/homepage-content';
 
@@ -12,7 +13,7 @@ interface ServicesSectionProps {
 export default function ServicesSection({ locale }: ServicesSectionProps) {
   const copy = homepageContent[locale];
   const existing = getServiceShowcaseItems(locale);
-  const services = copy.services.map(service => {
+  const services = copy.services.filter(service => SHOW_CORPORATE_SERVICES || service.slug !== 'corporate-services').map(service => {
     const original = existing.find(item => item.slug === service.slug);
     const tax = service.slug === 'tax-services';
     return {

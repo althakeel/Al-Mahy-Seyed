@@ -10,6 +10,7 @@ interface CorporateServiceGridProps {
   title: string;
   description: string;
   services: ServiceItem[];
+  sectionId?: string;
 }
 
 export default function CorporateServiceGrid({
@@ -18,9 +19,10 @@ export default function CorporateServiceGrid({
   title,
   description,
   services,
+  sectionId,
 }: CorporateServiceGridProps) {
   return (
-    <section className="bg-[#100B0B] py-14 md:py-16">
+    <section id={sectionId} className="scroll-mt-32 bg-[#100B0B] py-14 md:py-16">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className={`mb-10 max-w-3xl ${isArabic ? 'ms-auto text-right' : ''}`}>
           <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}>

@@ -14,6 +14,10 @@ interface CorporateServicesHeroProps {
   title: string;
   subtitle: string;
   highlights: string[];
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 export default function CorporateServicesHero({
@@ -22,6 +26,10 @@ export default function CorporateServicesHero({
   title,
   subtitle,
   highlights,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
 }: CorporateServicesHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-28 text-white md:pt-32">
@@ -85,16 +93,22 @@ export default function CorporateServicesHero({
             ))}
           </div>
 
-          <div className={`mt-8 ${isArabic ? 'flex justify-end' : ''}`}>
+          <div className="mt-8 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch">
             <a
-              href="https://wa.me/971504096028?text=Hello%2C%20I%20need%20corporate%20services"
+              href={primaryHref ?? 'https://wa.me/971504096028?text=Hello%2C%20I%20need%20corporate%20services'}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-btn-glow-solid inline-flex h-[52px] max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
+              className="hero-btn-glow-solid inline-flex min-h-[52px] py-3 text-center max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
             >
-              {isArabic ? "احجز استشارة" : "Book Consultation"}
+              {primaryLabel ?? (isArabic ? "احجز استشارة" : "Book Consultation")}
               <ArrowIcon className={`h-3.5 w-3.5 ${isArabic ? 'rotate-180' : ''}`} />
             </a>
+            {secondaryHref && secondaryLabel && (
+              <a href={secondaryHref} className="hero-btn-glow-outline inline-flex min-h-[52px] max-sm:w-full max-sm:justify-center items-center justify-center gap-2 rounded-md border border-[#B38D42]/65 bg-transparent px-6 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B38D42]/15 focus-visible:ring-2 focus-visible:ring-[#B38D42]">
+                {secondaryLabel}
+                <ArrowIcon className={`h-3.5 w-3.5 ${isArabic ? 'rotate-180' : ''}`} />
+              </a>
+            )}
           </div>
         </div>
       </div>

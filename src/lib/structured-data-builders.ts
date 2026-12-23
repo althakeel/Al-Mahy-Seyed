@@ -1,4 +1,5 @@
 
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { BUSINESS_INFO } from '@/lib/business-info';
 import type { FaqItem } from '@/lib/faq-data';
 import { getSiteUrl } from '@/lib/site-metadata';
@@ -179,7 +180,7 @@ sameAs: [
           },
         },
 
-        {
+        ...(SHOW_CORPORATE_SERVICES ? [{
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
@@ -190,7 +191,7 @@ sameAs: [
 
             url: `${baseUrl}/${locale}/corporate-services`,
           },
-        },
+        }] : []),
 
         {
           '@type': 'Offer',

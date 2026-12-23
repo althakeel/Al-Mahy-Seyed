@@ -1,246 +1,52 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import Link from 'next/link';
-import ServiceFaqSection from '@/components/ServiceFaqSection';
-import ServiceInformationSection from '@/components/ServiceInformationSection';
-import { serviceSeoContent } from '@/lib/service-seo-content';
-import type { Metadata } from "next";
-import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
-import { ServicePageSeo } from "@/lib/with-service-seo";
-import { Locale } from "@/lib/translations";
-import { isValidLocale } from "@/lib/utils";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const lang: Locale = isValidLocale(locale) ? locale : "en";
-  return buildPageMetadata(lang, "/notary-public-services", PAGE_SEO.notaryServices);
+import Image from 'next/image';
+import type { Metadata } from 'next';
+import { ServiceBreadcrumbs } from '@/components/ServiceBreadcrumbs';
+import JsonLd from '@/components/structured-data/JsonLd';
+import { buildPageMetadata, getSiteUrl, PAGE_SEO } from '@/lib/site-metadata';
+import { buildLocalBusinessSchema, getWebsiteId, getOrganizationId, buildFaqSchema } from '@/lib/structured-data-builders';
+import { notaryContent } from '@/lib/notary-services-content';
+const path = '/notary-public-services';
+const image = '/assets/services/notory.webp';
+const gold = 'hero-btn-glow-solid inline-flex items-center justify-center rounded-md bg-[#966f29] px-6 py-4 text-sm font-semibold text-white hover:bg-[#79571c]';
+const heading = 'text-3xl font-bold leading-tight text-[#160A0A] md:text-4xl';
+const wrap = 'mx-auto max-w-[1250px] px-4 md:px-8';
+const body = 'text-[15px] leading-7 text-[#160A0A]/75';
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}): Promise<Metadata> {
+ const lang = (await params).locale === 'ar' ? 'ar' : 'en';
+ const meta = buildPageMetadata(lang,path,PAGE_SEO.notaryServices);
+ const images = [getSiteUrl()+image];
+ return {...meta,openGraph:{...meta.openGraph,images},twitter:{card:'summary_large_image',...PAGE_SEO.notaryServices[lang],images}};
 }
-
-export default async function NotaryPublicServicesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const isValidLoc = locale === "en" || locale === "ar";
-  const lang = isValidLoc ? (locale as Locale) : "en";
-
-  const isArabic = lang === "ar";
-
-  const sections = isArabic ? [
-  {
-    "title": "خدمات إعداد المستندات القانونية",
-    "paragraphs": [
-      "نساعد الأفراد والشركات في إعداد ومراجعة المستندات القانونية والعقود والإقرارات ومتابعة إجراءات توثيقها للاستخدام المحلي والدولي."
-    ]
-  },
-  {
-    "title": "تصديق المستندات",
-    "paragraphs": [
-      "نساعد في تصديق المستندات الشخصية والتعليمية والتجارية ومستندات الشركات ومتابعة الإجراءات لدى الجهات المختصة داخل الإمارات وخارجها."
-    ]
-  },
-  {
-    "title": "توثيق الوكالات القانونية",
-    "paragraphs": [
-      "نساعد في إعداد الوكالات العامة والخاصة ومتابعة توثيقها للمعاملات العقارية والتجارية والتمثيل القضائي والشؤون الشخصية وفق المتطلبات المطبقة."
-    ]
-  },
-  {
-    "title": "تصديق مستندات الشركات والأعمال",
-    "paragraphs": [
-      "نساعد في تصديق مستندات التأسيس وقرارات مجالس الإدارة والاتفاقيات التجارية وسجلات المساهمين للاستخدام لدى الجهات الحكومية والبنوك والمحاكم والجهات الدولية."
-    ]
-  },
-  {
-    "title": "الإقرارات القانونية",
-    "paragraphs": [
-      "نساعد في إعداد الإقرارات القانونية للأفراد والشركات ومتابعة توثيقها للاستخدام لدى الجهات الحكومية والمحاكم والمؤسسات المالية وفي معاملات الهجرة والأعمال."
-    ]
-  },
-  {
-    "title": "الإنذارات القانونية",
-    "paragraphs": [
-      "نساعد في صياغة الإنذارات القانونية ومتابعة إعلانها بشأن المطالبات المالية والإخلال بالعقود والمنازعات الإيجارية والعمالية والتجارية، بما يوضح الموقف القانوني ويدعم التسوية الودية أو الإجراءات اللاحقة."
-    ]
-  }
-] : [
-    {
-      title: "Legal Documentation Services",
-      paragraphs: [
-        "We prepare, review, authenticate, and process legal documents for individuals, businesses, and government requirements across the UAE. Our team ensures every document meets the legal standards required for official use.",
-         "From contracts and declarations to corporate and personal documentation, we provide end-to-end support to help clients complete local and international legal procedures efficiently."
-
-      ],
-    },
-    {
-      title: "Attestations",
-      paragraphs: [
-        "We provide document attestation services for personal, educational, commercial, and corporate documents required for use in the UAE and abroad. Our team manages the complete attestation process with the relevant government authorities.",
-      ],
-    },
-    {
-      title: "Authentication of Power of Attorney",
-      paragraphs: [
-        "We prepare, notarize, and authenticate general and special powers of attorney for individuals and businesses in accordance with UAE legal requirements. Our team ensures every document is legally valid and accepted by the relevant authorities.",
-         "Whether for property transactions, business operations, court representation, or personal matters, we provide end-to-end guidance to complete the authentication process efficiently and securely."
-      ],
-    },
-    {
-      title: "Corporate and Business-Related Attestations",
-      paragraphs: [
-        "We provide attestation services for corporate documents required by government authorities, banks, courts, and international organizations. Our team assists businesses with document authentication to support local and cross-border commercial activities.",
-         "From company incorporation documents and board resolutions to commercial agreements and shareholder records, we manage the complete attestation process to ensure legal recognition and compliance."
-
-      ],
-    },
-    {
-      title: "Legal Declarations",
-      paragraphs: [
-        "We prepare and authenticate legal declarations for individuals and businesses in accordance with UAE legal requirements. Our team assists with declarations required for government authorities, courts, financial institutions, immigration matters, and commercial transactions.",
-        "Each declaration is carefully drafted to ensure legal validity, accuracy, and acceptance by the relevant authorities while protecting our clients' legal interests."
-      ],
-    },
-    {
-      title: "Legal Notice",
-      paragraphs: [
-        "We prepare and serve professionally drafted legal notices for individuals and businesses across the UAE. Our team assists with notices related to payment demands, breach of contract, tenancy disputes, employment matters, commercial claims, and other legal issues.",
-        "Every legal notice is prepared in accordance with UAE law to clearly communicate your legal position, encourage amicable resolution where possible, and support future legal proceedings if required."
-
-      ],
-    },
-  ];
-
-  const wills = isArabic ? [
-  {
-    "title": "الوصايا وفق أحكام الشريعة",
-    "desc": "نساعد في صياغة الوصايا وفق مبادئ الميراث الإسلامي ومناقشة التوزيعات الجائزة والوصايا الخيرية وحماية الأسرة."
-  },
-  {
-    "title": "الوصاية وحماية الأسرة",
-    "desc": "نساعد في توثيق ترتيبات رعاية الأطفال وتعيين الأوصياء وفق الإجراءات القانونية المطبقة."
-  },
-  {
-    "title": "إجراءات التركات وإدارتها",
-    "desc": "نساعد منفذي الوصايا والمستفيدين في إجراءات التركات وإدارة الأصول وتوزيعها ومتابعة متطلبات المحاكم."
-  }
-] : [
-    {
-      title: "Sharia-Compliant Will",
-      desc: "Our lawyers draft wills in accordance with Islamic inheritance principles while advising on permissible distributions, charitable bequests, and family protection planning.",
-    },
-    {
-      title: "Guardianship & Family Protection",
-      desc:"Protect your children's future by appointing legal guardians and documenting family care arrangements, giving you confidence that your wishes will be respected.",
-    },
-    {
-      title: "Probate & Estate Administration",
-      desc: "We assist executors and beneficiaries with probate procedures, estate administration, asset distribution, and court requirements to ensure a smooth transfer of the estate.",
-    },
-  
-  ];
-
-  const additionalContent = serviceSeoContent["notary-public-services"][lang];
-
-  return (
-    <>
-      <ServicePageSeo locale={lang} path="/notary-public-services" copy={PAGE_SEO.notaryServices} faqs={additionalContent.faqs} />
-    <main dir={isArabic ? "rtl" : "ltr"} lang={lang} className="min-h-screen bg-slate-950 text-white">
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-[#160A0A]" />
-        <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-amber-500/20 blur-3xl" />
-        <div className="absolute -bottom-24 -right-20 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl" />
-
-        <div className="relative max-w-6xl mx-auto px-4 md:px-8 pt-24 pb-16 text-center flex flex-col items-center">
-          <p className="inline-flex rounded-full border border-white/20 px-4 py-2 text-sm text-slate-200 mb-5">
-            {isArabic ? "الماحي للخدمات القانونية" : "LEGAL DOCUMENTATION AND NOTARY SUPPORT"}
-          </p>
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5 max-w-5xl">
-            {isArabic ? "خدمات التوثيق والتصديق القانوني في الإمارات" : "Legal Documentation & Attestation Services"}
-          </h1>
-          <p className="text-slate-200 text-base md:text-lg max-w-4xl leading-relaxed mb-7">
-            {isArabic
-              ? "خدمات توثيق وتصديق قانونية احترافية تمنح مستنداتك قوة قانونية أمام المحاكم والجهات الحكومية والجهات الدولية، مع أعلى درجات الدقة والاعتمادية."
-              : "We provide professional legal documentation, attestation, notarization, and authentication services to ensure your documents are legally recognized in the UAE and internationally."}
-          </p>
-
-          <div className="flex flex-wrap gap-3 justify-center">
-            <a
-              href="https://wa.me/971504096028?text=Hello%2C%20I%20need%20notary%20services"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-white/25 px-6 py-3 text-white hover:bg-white/10 transition-colors"
-            >
-              {isArabic ? "تواصل معنا" : "Contact Us"}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 md:px-8 py-10 md:py-12">
-        <div className="grid md:grid-cols-2 gap-6">
-          {sections.map((section, index) => (
-            <article
-              key={section.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-7"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-sm text-slate-200">
-                  {index + 1}
-                </span>
-                <h2 className="text-2xl font-semibold text-amber-200 leading-snug">{section.title}</h2>
-              </div>
-
-              <div className="space-y-3">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="text-slate-200 leading-relaxed">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-20">
-        <div className="rounded-3xl border border-amber-100/20 bg-gradient-to-br from-[#160A0A] via-[#160A0A] to-[#160A0A] p-6 md:p-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-amber-200 mb-3">{isArabic ? "صياغة الوصايا" : "Will Drafting"}</h2>
-          <p className="text-slate-300 mb-6">
-            {isArabic ? "نساعد في إعداد الوصايا بما يتناسب مع ظروف الأسرة والأصول وأهداف التخطيط للتركة وفق القواعد القانونية المطبقة." : "We prepare legally compliant wills tailored to your family, assets, and succession objectives under UAE law, ensuring your final wishes are clearly documented and enforceable."}
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-4">
-            {wills.map((item) => (
-              <div key={item.title} className="rounded-xl border border-white/10 bg-black/20 p-5">
-                <h3 className="text-lg font-semibold text-amber-100 mb-2">{item.title}</h3>
-                <p className="text-slate-200 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-          
-        </div>
-      </section>
-      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
-      <ServiceFaqSection isArabic={isArabic} items={additionalContent.faqs} />
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
-        <div className="rounded-2xl border border-amber-100/20 bg-white/[0.03] p-6 md:p-7">
-          <h2 className="text-xl md:text-2xl font-semibold text-amber-200 mb-2">
-            {isArabic ? "تحتاج إلى إنذار عدلي موثق؟" : "Need a notarized legal notice?"}
-          </h2>
-          <p className="text-slate-200 leading-relaxed mb-4">
-            {isArabic
-              ? "نصيغ الإنذار القانوني ونوثقه لدى الكاتب العدل ونتولى إعلانه في دبي وباقي الإمارات، للمطالبة بالمستحقات أو الإيجار أو الإخلال بالعقد."
-              : "We draft, notarize and serve legal notices in Dubai and across the UAE for payment demands, rent and breach of contract."}
-          </p>
-          <Link href={`/${lang}/legal-notice-dubai`} className="inline-flex items-center rounded-full border border-amber-200/40 px-5 py-2.5 text-amber-100 hover:bg-white/10 transition-colors">
-            {isArabic ? "الإنذار القانوني في دبي" : "Legal notice in Dubai"}
-          </Link>
-        </div>
-      </section>
-    </main>
-    </>
-  );
+export default async function NotaryPage({params}: {params: Promise<{locale:string}>}) {
+ const lang = (await params).locale === 'ar' ? 'ar' : 'en';
+ const ar = lang === 'ar'; const c = notaryContent[lang];
+ const url = getSiteUrl()+'/'+lang+path;
+ const ref = (id:string)=>({'@id':url+'#'+id});
+ const provider = {'@id':getOrganizationId()};
+ const areaServed = [{'@type':'City',name:ar?'دبي':'Dubai'},{'@type':'Country',name:ar?'الإمارات العربية المتحدة':'United Arab Emirates'}];
+ const graph = {'@context':'https://schema.org','@graph':[
+ {'@type':'WebSite','@id':getWebsiteId(),url:getSiteUrl()+'/',name:'Almahy Legal Services',inLanguage:['en-AE','ar-AE'],publisher:provider},
+ {...buildLocalBusinessSchema(lang),'@type':'LegalService'},
+ {...ref('webpage'),'@type':['WebPage','FAQPage'],url,name:c.h1,description:c.hero[0],inLanguage:lang+'-AE',isPartOf:{'@id':getWebsiteId()},publisher:provider,breadcrumb:ref('breadcrumb'),about:ref('service'),mainEntity:buildFaqSchema(c.faqs).mainEntity},
+ {...ref('service'),'@type':'Service',url,name:ar?'خدمات التوثيق':'Notary Public Services',serviceType:ar?'خدمات التوثيق والمستندات':'Notary and document services',description:c.hero[0],provider,areaServed,audience:(ar?['الأفراد','الشركات']:['Individuals','Businesses']).map(audienceType=>({'@type':'Audience',audienceType})),availableChannel:{'@type':'ServiceChannel',serviceUrl:getSiteUrl()+'/'+lang+'/contact'},hasOfferCatalog:ref('service-catalog'),subjectOf:ref('webpage')},
+ {...ref('service-catalog'),'@type':'OfferCatalog',name:c.heading,itemListElement:c.services.map(s=>({'@type':'Offer',itemOffered:ref(s.id)}))},
+ ...c.services.map(s=>({...ref(s.id),'@type':'Service',url:url+'#'+s.id,name:s.title,serviceType:s.title,description:s.paragraphs.join(' '),provider,areaServed}))]};
+ const wa = 'https://wa.me/971504096028?text='+encodeURIComponent(ar?'مرحباً، أحتاج إلى خدمات التوثيق':'Hello, I need notary services');
+ const links:Record<string,[string,string]> = {'legal-documentation':['legal-services',ar?'خدمات الاستشارات القانونية':'legal consultancy services'],'corporate-attestation':['corporate-services',ar?'خدمات الشركات في دبي':'corporate services in Dubai'],'legal-notices':['legal-services',ar?'خدمات الاستشارات القانونية وتسوية المنازعات':'legal advisory and dispute resolution services']};
+ return <><JsonLd id="notary-graph" data={graph}/><main dir={ar?'rtl':'ltr'} lang={lang} className="min-h-screen bg-white text-[#160A0A]">
+ <section className="relative overflow-hidden bg-[#100B0B] pt-28 text-white md:pt-32">
+ <div className={wrap+' relative pb-12'}><ServiceBreadcrumbs locale={lang} path={path} hero/>
+ <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr]">
+ <div><p className="mb-4 text-xs font-semibold uppercase tracking-widest text-[#e4bf79]">{ar?'خدمات التوثيق':'Legal Documentation & Notary Support'}</p><h1 className="text-3xl font-bold leading-tight md:text-4xl lg:text-[2.85rem]" style={ar?undefined:{fontFamily:'Georgia, serif'}}>{c.h1}</h1>{c.hero.map(p=><p key={p} className="mt-4 text-[15px] leading-7 text-white/90">{p}</p>)}<div className="mt-7 flex flex-wrap gap-3"><Link className={gold} href={'/'+lang+'/contact'}>{ar?'احجز استشارة':'Book a Consultation'}</Link><a className="hero-btn-glow-outline inline-flex items-center rounded-md border border-[#B38D42] px-5 py-4 text-sm font-semibold text-white" href={wa} target="_blank" rel="noopener noreferrer">{ar?'ناقش متطلبات مستنداتك':'Discuss Your Documentation Requirements'}</a></div></div>
+ <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-[#B38D42]/40"><Image src={image} alt={ar?'مستندات التوثيق القانونية':'Notary and legal documentation services'} fill priority sizes="(max-width:1024px) 100vw, 45vw" className="object-cover"/></div></div>
+ <ul className="mt-10 grid grid-cols-2 gap-4 border-t border-[#B38D42]/30 pt-6 md:grid-cols-5">{c.trust.map(t=><li key={t} className="flex gap-2 text-sm"><span aria-hidden="true" className="text-[#e4bf79]">✓</span>{t}</li>)}</ul></div></section>
+ <section className={wrap+' py-14'}><h2 className={heading}>{c.heading}</h2><p className={body+' mt-4 max-w-3xl'}>{c.intro}</p><div className="mt-8 grid gap-5 md:grid-cols-2">{c.services.slice(0,6).map((s,i)=>{const link=(!SHOW_CORPORATE_SERVICES && s.id==='corporate-attestation') ? undefined : links[s.id];const parts=link?s.tail.split(link[1]):[];return <article id={s.id} key={s.id} className="scroll-mt-28 rounded-[18px] border border-[#B38D42]/25 bg-white p-6 shadow-sm md:p-8"><span aria-hidden="true" className="font-serif text-3xl text-[#946c25]">0{i+1}</span><h3 className="mt-3 text-xl font-bold md:text-2xl">{s.title}</h3>{s.paragraphs.map(p=><p key={p} className={body+' mt-3'}>{p}</p>)}<p className="mt-4 font-semibold">{s.label}</p><ul className="mt-3 space-y-2">{s.bullets.map(b=><li key={b} className={body+' flex gap-2'}><span className="text-[#946c25]" aria-hidden="true">✓</span>{b}</li>)}</ul><p className={body+' mt-4'}>{link&&parts.length===2?<>{parts[0]}<Link className="font-semibold text-[#805b1d] underline" href={'/'+lang+'/'+link[0]}>{link[1]}</Link>{parts[1]}</>:s.tail}</p>{i===2&&<a href={wa} className={gold+' mt-5'} target="_blank" rel="noopener noreferrer">{ar?'ناقش متطلبات الوكالة':'Discuss Your Power of Attorney Requirements'}</a>}</article>})}</div>
+ <article id={c.services[6].id} className="mt-6 rounded-[22px] border border-[#B38D42]/25 bg-[#FAF8F5] p-6 md:p-10"><h3 className="text-2xl font-bold">{c.services[6].title}</h3><p className={body+' mt-3'}>{c.services[6].paragraphs[0]}</p><div className="mt-6 grid gap-4 md:grid-cols-3">{c.wills.map(([t,d])=><div key={t} className="rounded-xl border border-[#B38D42]/20 bg-white p-5"><h4 className="font-bold">{t}</h4><p className={body+' mt-2'}>{d}</p></div>)}</div></article></section>
+ <section className="bg-[#FAF8F5] py-14"><div className={wrap}><h2 className={heading}>{c.processTitle}</h2><p className={body+' mt-4'}>{c.processIntro}</p><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{c.steps.map(([t,d],i)=><article key={t} className="rounded-xl border-t-2 border-[#B38D42] bg-white p-6 shadow-sm"><span className="font-serif text-4xl text-[#946c25]">0{i+1}</span><h3 className="mt-3 text-lg font-bold">{t}</h3><p className={body+' mt-3'}>{d}</p></article>)}</div></div></section>
+ <section className={wrap+' py-14'}><h2 className={heading}>{c.docsTitle}</h2><p className={body+' mt-4'}>{c.docsIntro}</p><ul className="mt-6 grid gap-3 md:grid-cols-2">{c.docs.map(d=><li key={d} className="flex gap-3 rounded-lg border border-[#B38D42]/20 p-4"><span className="text-[#946c25]" aria-hidden="true">✓</span>{d}</li>)}</ul><p className={body+' mt-5'}>{c.docsEnd}</p></section>
+ <section className="bg-[#FAF8F5] py-14"><div className="mx-auto max-w-[1000px] px-4 md:px-8"><h2 className={heading+' mb-8 text-center'}>{ar?'الأسئلة الشائعة':'Frequently Asked Questions'}</h2><div className="space-y-3">{c.faqs.map(f=><details key={f.question} className="group rounded-[14px] border border-[#B38D42]/25 bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden"><h3 className="font-semibold">{f.question}</h3><span aria-hidden="true" className="text-xl text-[#946c25] group-open:rotate-45">+</span></summary><p className={body+' border-t border-[#B38D42]/15 p-5'}>{f.answer}</p></details>)}</div></div></section>
+ <section className={wrap+' pb-14'}><div className="rounded-[22px] border border-[#B38D42]/25 bg-[#FAF8F5] p-6 md:p-8"><h2 className="text-2xl font-bold">{ar?'تحتاج إلى إنذار عدلي موثق؟':'Need a notarized legal notice?'}</h2><p className={body+' mt-3'}>{ar?'نصيغ الإنذار القانوني ونوثقه لدى الكاتب العدل ونتولى إعلانه في دبي وباقي الإمارات، للمطالبة بالمستحقات أو الإيجار أو الإخلال بالعقد.':'We draft, notarize and serve legal notices in Dubai and across the UAE for payment demands, rent and breach of contract.'}</p><Link href={'/'+lang+'/legal-notice-dubai'} className={gold+' mt-5'}>{ar?'الإنذار القانوني في دبي':'Legal notice in Dubai'}</Link></div></section>
+ </main></>;
 }

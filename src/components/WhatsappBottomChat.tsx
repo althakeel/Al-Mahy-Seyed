@@ -105,7 +105,7 @@ export default function WhatsappBottomChat() {
           <div className="flex items-center justify-between bg-[#128C7E] px-4 py-2.5 text-white">
             <div className="flex items-center gap-2.5">
               <img
-                src="/assets/almahylogo.jpeg"
+                src="/assets/almahylogo.webp"
                 alt={isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}
                 className="h-9 w-9 rounded-full object-cover ring-1 ring-white/35"
               />

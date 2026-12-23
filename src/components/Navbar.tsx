@@ -12,7 +12,7 @@ import {
   signOut,
   User,
 } from 'firebase/auth';
-import Logo from '../assets/logo/logo.png';
+import Logo from '../assets/logo/logo.webp';
 import { translations, Locale } from '@/lib/translations';
 import { getLocalizedPathname } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';

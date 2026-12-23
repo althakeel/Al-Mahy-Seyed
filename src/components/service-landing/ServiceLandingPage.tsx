@@ -35,7 +35,6 @@ export default function ServiceLandingPage({ locale, service }: { locale: Locale
         locale={locale}
         path={`/${service.slug}`}
         copy={service.seo}
-        breadcrumbMiddle={{ name: isArabic ? 'خدماتنا' : 'Services', path: `/${locale}/services` }}
       />
       <JsonLd id={`faq-schema-${service.slug}`} data={buildFaqSchema(c.faq)} />
 

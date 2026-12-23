@@ -45,7 +45,7 @@ export default function AboutMissionVisionSection({
     <section className="group relative overflow-hidden bg-[#100B0B]">
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/about/about-mission.png"
+          src="/images/about/about-mission.webp"
           alt=""
           fill
           className="object-cover object-center opacity-[0.58] transition duration-700 ease-out group-hover:scale-[1.06]"

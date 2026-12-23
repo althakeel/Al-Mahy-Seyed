@@ -65,17 +65,7 @@ export const homepageContent = {
         ],
         "cta": "Explore Accounting Services"
       },
-      {
-        "slug": "tax-services",
-        "title": "Tax Services",
-        "description": "Get help with VAT, corporate tax, tax returns and UAE tax rules.",
-        "highlights": [
-          "VAT",
-          "Corporate tax",
-          "Tax advisory"
-        ],
-        "cta": "Explore Tax Services"
-      },
+
       {
         "slug": "second-passport",
         "title": "Second Passport Services",
@@ -98,17 +88,7 @@ export const homepageContent = {
         ],
         "cta": "Explore Expert Reports"
       },
-      {
-        "slug": "professional-services",
-        "title": "Professional Services",
-        "description": "Build a clear plan for your business. Our team helps you improve how it runs and plan for growth.",
-        "highlights": [
-          "Management consulting",
-          "Business strategy",
-          "Organisational design"
-        ],
-        "cta": "Explore Professional Services"
-      }
+
     ],
     "consult": "Consult a Specialist",
     "whyTitle": "Why Choose Almahy?",
@@ -201,17 +181,7 @@ export const homepageContent = {
         ],
         "cta": "استكشف الخدمات المحاسبية"
       },
-      {
-        "slug": "tax-services",
-        "title": "الخدمات الضريبية",
-        "description": "احصل على دعم في ضريبة القيمة المضافة وضريبة الشركات والإقرارات الضريبية والأنظمة الضريبية في الإمارات.",
-        "highlights": [
-          "ضريبة القيمة المضافة",
-          "ضريبة الشركات",
-          "الاستشارات الضريبية"
-        ],
-        "cta": "استكشف الخدمات الضريبية"
-      },
+
       {
         "slug": "second-passport",
         "title": "خدمات جواز السفر الثاني",
@@ -234,17 +204,7 @@ export const homepageContent = {
         ],
         "cta": "استكشف تقارير الخبرة"
       },
-      {
-        "slug": "professional-services",
-        "title": "الخدمات المهنية",
-        "description": "ضع خطة واضحة لأعمالك. يساعدك فريقنا على تحسين عملياتك والتخطيط للنمو.",
-        "highlights": [
-          "الاستشارات الإدارية",
-          "استراتيجية الأعمال",
-          "التصميم التنظيمي"
-        ],
-        "cta": "استكشف الخدمات المهنية"
-      }
+
     ],
     "consult": "استشر مختصًا",
     "whyTitle": "لماذا تختار الماحي؟",

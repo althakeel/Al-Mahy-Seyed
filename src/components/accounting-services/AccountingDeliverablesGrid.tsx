@@ -35,6 +35,7 @@ interface AccountingDeliverablesGridProps {
   eyebrow: string;
   title: string;
   services: ServiceItem[];
+  sectionId?: string;
 }
 
 export default function AccountingDeliverablesGrid({
@@ -42,9 +43,10 @@ export default function AccountingDeliverablesGrid({
   eyebrow,
   title,
   services,
+  sectionId,
 }: AccountingDeliverablesGridProps) {
   return (
-    <section className="bg-white py-10 md:py-12">
+    <section id={sectionId} className="scroll-mt-32 bg-white py-10 md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div
           className={`mb-7 border-b border-[#B38D42]/15 pb-5 ${isArabic ? 'text-right' : 'text-left'}`}

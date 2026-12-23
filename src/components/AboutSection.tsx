@@ -6,7 +6,7 @@ export default function AboutSection() {
       {/* Left: Image and testimonial */}
       <div className="flex flex-col items-center">
         <div className="rounded-3xl overflow-hidden shadow-lg mb-6">
-          <Image src="/assets/about/about-1.jpg" alt="About Us" width={350} height={420} className="object-cover w-[350px] h-[420px]" />
+          <Image src="/images/about/about-meeting.webp" alt="About Us" width={350} height={420} className="object-cover w-[350px] h-[420px]" />
         </div>
         <blockquote className="text-lg italic text-gray-600 flex items-center gap-3">
           <span className="text-2xl text-yellow-400">&#8220;</span>
@@ -18,7 +18,7 @@ export default function AboutSection() {
         <div className="mb-4">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-yellow-700 bg-yellow-100 rounded px-3 py-1">About Us</span>
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">We're Advocates for Justice and Right</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900">We&apos;re Advocates for Justice and Right</h2>
         <p className="text-gray-700 text-base leading-relaxed mb-8">
           AlMahy Legal Services is a premier law firm with over 25 years of legal experience and a global network of 5000 qualified lawyers, making us a trusted name in the legal services industry worldwide. Based in the United Arab Emirates, we have established ourselves as a leading force in the legal sector, providing a diverse range of high-quality legal services to our esteemed clients.
         </p>

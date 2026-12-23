@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { auth } from '@/lib/firebase';
 import { User, signOut } from 'firebase/auth';
-import Logo from '@/assets/logo/logo.png';
+import Logo from '@/assets/logo/logo.webp';
 import {
   approveDashboardAccess,
   BLOGS_ONLY_PERMISSIONS,
