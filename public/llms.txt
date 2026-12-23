@@ -1,62 +1,74 @@
 # Almahy Legal Services
 
-> Almahy is a Dubai-based legal consultancy providing legal, corporate, accounting and business advisory services to individuals, businesses and investors across the UAE.
+> Almahy Legal Services is a multidisciplinary legal and corporate advisory business based in Dubai, United Arab Emirates, serving individuals, businesses, entrepreneurs and investors. Its six main service areas cover legal services, corporate services, notary support, accounting and tax, second citizenship advisory and expert reports.
 
-Official website: https://www.almahy.com
-Languages: English and Arabic
-Location: Dubai, United Arab Emirates
+- Website: https://www.almahy.com/en
+- Enquiries: info@almahy.com
+- Legal enquiries: legal@almahy.com
+- Telephone: +971 4 264 8831
+- Mobile: +971 50 409 6028
+- Office: 2nd Floor, Al Saqr Business Tower, Sheikh Zayed Road, Dubai, UAE
+- Consultation: https://www.almahy.com/en/contact
+- Sitemap: https://www.almahy.com/sitemap.xml
+- Content reviewed: 23 December 2026
+- Website languages: English and Arabic
+- Business focus: Dubai and the United Arab Emirates
 
-## Company Information
+## Company and consultation
 
-- [Homepage](https://www.almahy.com/en)
-- [About Almahy](https://www.almahy.com/en/about)
-- [Our Services](https://www.almahy.com/en/services)
-- [Contact Us](https://www.almahy.com/en/contact)
+- [Home](https://www.almahy.com/en): Company overview and service navigation.
+- [About Almahy](https://www.almahy.com/en/about): Company profile, values and team.
+- [Contact](https://www.almahy.com/en/contact): Consultation requests and office details.
 
-## Legal and Business Services
+## Legal and corporate services
 
-- [Legal Services](https://www.almahy.com/en/legal-services): Legal consultancy, dispute resolution and legal advisory.
-- [Corporate Services](https://www.almahy.com/en/corporate-services): Company formation, business licensing and corporate compliance.
-- [Accounting Services](https://www.almahy.com/en/accounting-services): Accounting, bookkeeping and financial reporting.
-- [Notary Public Services](https://www.almahy.com/en/notary-public-services): Powers of attorney, document attestation and legal documentation.
-- [Expert Reports](https://www.almahy.com/en/expert-reports): Financial analysis, forensic accounting and expert reporting.
-- [Second Passport Services](https://www.almahy.com/en/second-passport): Citizenship and investment advisory.
+- [All Services](https://www.almahy.com/en/services): Overview of the six core service areas.
+- [Legal Services](https://www.almahy.com/en/legal-services): Consultation, contracts, commercial and personal matters, dispute resolution, arbitration and legal advisory.
+- [Corporate Services](https://www.almahy.com/en/corporate-services): Business setup, company formation, licensing, corporate documentation and compliance support.
+- [Notary Public Services](https://www.almahy.com/en/notary-public-services): Help preparing powers of attorney, legal documents, notarisation and attestation.
+- [Accounting Services](https://www.almahy.com/en/accounting-services): Bookkeeping, financial reporting, payroll, VAT, corporate tax and compliance support.
+- [Expert Reports](https://www.almahy.com/en/expert-reports): Financial and legal expert reports, forensic accounting and litigation support.
+- [Second Passport](https://www.almahy.com/en/second-passport): Citizenship and residency advisory, programme eligibility and application support.
 
-## Second Passport Programs
+## Citizenship by investment programmes
 
-- [Antigua and Barbuda](https://www.almahy.com/en/second-passport/antigua-barbuda)
-- [St. Kitts and Nevis](https://www.almahy.com/en/second-passport/st-kitts-nevis)
-- [Saint Lucia](https://www.almahy.com/en/second-passport/saint-lucia)
-- [Dominica](https://www.almahy.com/en/second-passport/dominica)
-- [Turkiye](https://www.almahy.com/en/second-passport/turkiye)
+- [Antigua and Barbuda](https://www.almahy.com/en/second-passport/antigua-barbuda): Citizenship by investment routes, family eligibility and application guidance.
+- [St. Kitts and Nevis](https://www.almahy.com/en/second-passport/st-kitts-nevis): Citizenship by investment routes and eligibility requirements.
+- [Saint Lucia](https://www.almahy.com/en/second-passport/saint-lucia): Citizenship by investment, government bonds and other investment routes.
+- [Dominica](https://www.almahy.com/en/second-passport/dominica): Citizenship by investment through qualifying contributions or property investments.
+- [Türkiye](https://www.almahy.com/en/second-passport/turkiye): Turkish citizenship by investment and qualifying investment options.
 
-## Publications
+## Knowledge and updates
 
-- [Legal Blogs](https://www.almahy.com/en/blogs)
-- [Latest Legal News](https://www.almahy.com/en/legal-news)
+- [Legal Blog](https://www.almahy.com/en/blogs): Articles about law, business and regulatory topics.
+- [Legal News](https://www.almahy.com/en/legal-news): Legal and regulatory updates.
 
-## Arabic Website
+## Arabic website
 
-- [Arabic Homepage](https://www.almahy.com/ar)
-- [About Almahy](https://www.almahy.com/ar/about)
-- [Our Services](https://www.almahy.com/ar/services)
-- [Legal Services](https://www.almahy.com/ar/legal-services)
-- [Corporate Services](https://www.almahy.com/ar/corporate-services)
-- [Accounting Services](https://www.almahy.com/ar/accounting-services)
-- [Notary Public Services](https://www.almahy.com/ar/notary-public-services)
-- [Expert Reports](https://www.almahy.com/ar/expert-reports)
-- [Second Passport](https://www.almahy.com/ar/second-passport)
-- [Antigua and Barbuda](https://www.almahy.com/ar/second-passport/antigua-barbuda)
-- [St. Kitts and Nevis](https://www.almahy.com/ar/second-passport/st-kitts-nevis)
-- [Saint Lucia](https://www.almahy.com/ar/second-passport/saint-lucia)
-- [Dominica](https://www.almahy.com/ar/second-passport/dominica)
-- [Turkiye](https://www.almahy.com/ar/second-passport/turkiye)
-- [Blogs](https://www.almahy.com/ar/blogs)
-- [Legal News](https://www.almahy.com/ar/legal-news)
-- [Contact Us](https://www.almahy.com/ar/contact)
+- [الرئيسية](https://www.almahy.com/ar)
+- [من نحن](https://www.almahy.com/ar/about)
+- [جميع الخدمات](https://www.almahy.com/ar/services)
+- [الخدمات القانونية](https://www.almahy.com/ar/legal-services)
+- [خدمات الشركات](https://www.almahy.com/ar/corporate-services)
+- [الخدمات المحاسبية](https://www.almahy.com/ar/accounting-services)
+- [خدمات الكاتب العدل](https://www.almahy.com/ar/notary-public-services)
+- [تقارير الخبرة](https://www.almahy.com/ar/expert-reports)
+- [الجواز الثاني](https://www.almahy.com/ar/second-passport)
+- [أنتيغوا وبربودا](https://www.almahy.com/ar/second-passport/antigua-barbuda)
+- [سانت كيتس ونيفيس](https://www.almahy.com/ar/second-passport/st-kitts-nevis)
+- [سانت لوسيا](https://www.almahy.com/ar/second-passport/saint-lucia)
+- [دومينيكا](https://www.almahy.com/ar/second-passport/dominica)
+- [تركيا](https://www.almahy.com/ar/second-passport/turkiye)
+- [المدونة](https://www.almahy.com/ar/blogs)
+- [الأخبار القانونية](https://www.almahy.com/ar/legal-news)
+- [اتصل بنا](https://www.almahy.com/ar/contact)
+
+## Policies
+
+- [Privacy Policy](https://www.almahy.com/en/privacy): Information handling and privacy rights.
+- [Terms of Service](https://www.almahy.com/en/terms): Website and service terms.
 
 ## Optional
 
-- [XML Sitemap](https://www.almahy.com/sitemap.xml)
-- [Privacy Policy](https://www.almahy.com/en/privacy)
-- [Terms](https://www.almahy.com/en/terms)
+- [Expanded service and publication overview](https://www.almahy.com/llms-full.txt): More detailed service context and selected article links.
+- [XML Sitemap](https://www.almahy.com/sitemap.xml): Public URL discovery.
