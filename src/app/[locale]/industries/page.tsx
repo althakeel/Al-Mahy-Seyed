@@ -83,15 +83,16 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
         <div className="grid gap-8 md:grid-cols-2">
           {INDUSTRIES.map((industry, index) => {
             const copy = getIndustryCopy(industry, lang);
+            const wide = index === 0 || (index === INDUSTRIES.length - 1 && INDUSTRIES.length % 2 === 0);
             return (
               <article
                 id={industry.slug}
                 key={industry.slug}
                 className={`group scroll-mt-28 overflow-hidden rounded-2xl border border-[#E6DFD2] bg-white shadow-[0_1px_0_rgba(14,26,43,0.04)] transition hover:-translate-y-0.5 hover:shadow-xl ${
-                  index === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''
+                  wide ? 'md:col-span-2 md:grid md:grid-cols-2' : ''
                 }`}
               >
-                <div className={`relative overflow-hidden bg-[#0E1A2B] ${index === 0 ? 'h-64 md:h-full' : 'h-56'}`}>
+                <div className={`relative overflow-hidden bg-[#0E1A2B] ${wide ? 'h-64 md:h-full' : 'h-56'}`}>
                   <FallbackImage
                     src={industry.image}
                     fallbackSrc={industry.fallbackImage}

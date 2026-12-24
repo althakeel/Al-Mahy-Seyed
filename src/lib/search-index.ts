@@ -158,9 +158,9 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     path: '/industries',
     titleEn: 'Industries We Serve',
     titleAr: 'القطاعات التي نخدمها',
-    descriptionEn: 'Legal services for clinics, contractors, real estate developers, car showrooms and financial brokers.',
-    descriptionAr: 'خدمات قانونية للعيادات وشركات المقاولات والمطورين العقاريين ومعارض السيارات والوسطاء الماليين.',
-    keywords: ['industries', 'sectors', 'clinic', 'contractor', 'developer', 'showroom', 'broker'],
+    descriptionEn: 'Legal services for clinics, contractors, developers, car showrooms, brokers, trading companies, restaurants, property managers, family businesses and foreign investors.',
+    descriptionAr: 'خدمات قانونية للعيادات والمقاولات والمطورين العقاريين ومعارض السيارات والوسطاء الماليين وشركات التجارة والمطاعم وإدارة العقارات والشركات العائلية والمستثمرين الأجانب.',
+    keywords: ['industries', 'sectors', 'clinic', 'contractor', 'developer', 'showroom', 'broker', 'trading', 'restaurant', 'property management', 'family business', 'investor'],
   },
   ...INDUSTRIES.map(
     (industry): StaticSearchEntry => ({
