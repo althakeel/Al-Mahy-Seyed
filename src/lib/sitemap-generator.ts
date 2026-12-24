@@ -1,4 +1,5 @@
 
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import type { MetadataRoute } from 'next';
 import { INDUSTRY_SLUGS } from '@/lib/industries-content';
 import { listLegalNews } from '@/lib/legal-news-server';
@@ -32,8 +33,8 @@ const SERVICE_ROUTES = [
   '/corporate-services',
   '/accounting-services',
   '/notary-public-services',
-  '/tax-services',
-  '/professional-services',
+
+
   '/expert-reports',
 ] as const;
 
@@ -105,6 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Individual service pages
 
   for (const route of SERVICE_ROUTES) {
+    if (!SHOW_CORPORATE_SERVICES && route === '/corporate-services') continue;
     entries.push(
       ...createLocalizedEntries(
         baseUrl,
@@ -300,6 +302,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ======================================
 
 const otherRoutes = [
+  '/court-fees-calculator',
   '/privacy',
   '/terms',
 ] as const;

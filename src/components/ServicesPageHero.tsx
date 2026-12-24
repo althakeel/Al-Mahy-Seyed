@@ -100,7 +100,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
     <>
       <section className="relative flex min-h-[460px] flex-col overflow-hidden text-white max-md:h-auto sm:min-h-[500px] md:block md:h-[min(560px,calc(100svh-88px))]">
         <Image
-          src="/assets/banner/services-hero-bg.jpg"
+          src="/assets/banner/services-hero-bg.webp"
           alt=""
           fill
           priority
@@ -110,10 +110,10 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
         <div
           className={`absolute inset-0 ${
             isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
-          } from-[#160A0A]/92 via-[#160A0A]/72 to-[#160A0A]/30`}
+          } from-[#0E1A2B]/92 via-[#0E1A2B]/72 to-[#0E1A2B]/30`}
           aria-hidden
         />
-        <div className="absolute inset-0 bg-[#160A0A]/20" aria-hidden />
+        <div className="absolute inset-0 bg-[#0E1A2B]/20" aria-hidden />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1250px] flex-1 flex-col px-4 pb-6 pt-24 md:h-full md:px-8 md:pb-24 md:pt-[6.25rem]">
           <div className="flex flex-1 items-start">
@@ -127,7 +127,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
 
               <h1
                 className="text-3xl font-bold leading-[1.08] md:text-4xl lg:text-[2.85rem]"
-                style={{ fontFamily: 'Georgia, serif' }}
+                style={{ fontFamily: 'var(--font-heading)' }}
               >
                 {isArabic ? (
                   <>
@@ -172,7 +172,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
 
         </div>
 
-        <div className="relative z-10 border-t border-white/15 bg-[#160A0A]/60 backdrop-blur-sm md:hidden">
+        <div className="relative z-10 border-t border-white/15 bg-[#0E1A2B]/60 backdrop-blur-sm md:hidden">
           <div className="mx-auto grid max-w-[1250px] grid-cols-2 gap-3 px-4 py-3.5">
             <HeroFeatureItemMobile feature={heroFeatures[0]} />
             <HeroFeatureItemMobile feature={heroFeatures[2]} />
@@ -184,7 +184,7 @@ export default function ServicesPageHero({ locale, services }: ServicesPageHeroP
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-[#160A0A]/55 backdrop-blur-sm md:block">
+        <div className="absolute inset-x-0 bottom-0 hidden border-t border-white/15 bg-[#0E1A2B]/55 backdrop-blur-sm md:block">
           <div className="mx-auto flex max-w-[1250px] items-center justify-between gap-3 px-8 py-4">
             {heroFeatures.map((feature, index) => (
               <div key={feature.label} className="contents">

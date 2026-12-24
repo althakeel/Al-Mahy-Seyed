@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const EXPERT_REPORTS_HERO_BG = '/assets/expert-reports/hero-bg.jpg';
+const EXPERT_REPORTS_HERO_BG = '/assets/expert-reports/hero-bg.webp';
 
 function HighlightIcon({ index }: { index: number }) {
   if (index === 0) {
@@ -35,6 +35,11 @@ interface ExpertReportsHeroProps {
   title: string;
   subtitle: string;
   highlights: string[];
+  plainSubtitle?: boolean;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 export default function ExpertReportsHero({
@@ -42,9 +47,14 @@ export default function ExpertReportsHero({
   title,
   subtitle,
   highlights,
+  plainSubtitle = false,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
 }: ExpertReportsHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
+    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#0A1422] pt-24 text-white md:pt-28">
       <Image
         src={EXPERT_REPORTS_HERO_BG}
         alt="Professional legal expert reports in Dubai"
@@ -54,29 +64,31 @@ export default function ExpertReportsHero({
         sizes="(max-width: 1920px) 100vw, 1920px"
       />
       <div
-        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/90 via-[#100B0B]/55 to-[#100B0B]/15`}
+        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/90 via-[#0A1422]/55 to-[#0A1422]/15`}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#100B0B]/80 via-transparent to-[#100B0B]/30" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1422]/80 via-transparent to-[#0A1422]/30" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-10 md:px-8 md:pb-12">
         <div className={`max-w-3xl ${isArabic ? 'ms-auto text-right' : 'mx-auto text-center md:mx-0 md:text-left'}`}>
           <h1
             className="text-3xl font-bold leading-[1.08] text-white md:text-4xl lg:text-[2.85rem]"
-            style={{ fontFamily: 'Georgia, serif', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+            style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
           >
             {title}
           </h1>
-          <p
-            className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]"
-            dangerouslySetInnerHTML={{ __html: subtitle }}
-          />
+          {plainSubtitle ? (
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]">{subtitle}</p>
+          ) : (
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/85 md:text-[15px]"
+              dangerouslySetInnerHTML={{ __html: subtitle }} />
+          )}
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-1 md:grid-cols-3">
+          <div className={`mt-6 grid gap-3 ${highlights.length === 4 ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>
             {highlights.map((item, index) => (
               <div
                 key={item}
-                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#160A0A]/55 px-4 py-3 backdrop-blur-sm ${
+                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#0E1A2B]/55 px-4 py-3 backdrop-blur-sm ${
                   isArabic ? 'flex-row-reverse text-right' : ''
                 }`}
               >
@@ -87,6 +99,16 @@ export default function ExpertReportsHero({
               </div>
             ))}
           </div>
+          {(primaryHref || secondaryHref) && (
+            <div className="mt-7 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch">
+              {primaryHref && primaryLabel && (
+                <a href={primaryHref} target="_blank" rel="noopener noreferrer" className="hero-btn-glow-solid inline-flex min-h-[52px] max-sm:w-full max-sm:justify-center items-center justify-center gap-2 rounded-md bg-[#B38D42] px-6 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#9A7635] focus-visible:ring-2 focus-visible:ring-[#B38D42]">{primaryLabel}</a>
+              )}
+              {secondaryHref && secondaryLabel && (
+                <a href={secondaryHref} className="hero-btn-glow-outline inline-flex min-h-[52px] max-sm:w-full max-sm:justify-center items-center justify-center gap-2 rounded-md border border-[#B38D42]/65 bg-transparent px-6 py-3 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#B38D42]/15 focus-visible:ring-2 focus-visible:ring-[#B38D42]">{secondaryLabel}</a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -58,7 +58,7 @@ export const PAGE_SEO = {
   legalServices: {
     en: {
       title: "Legal Consultancy Services | Litigation, Arbitration, Edisclosure Advisory Dubai",
-      description: "Get expert commercial legal advisory and consultancy services in dubai such as litigation, arbitration, real estate, labor, insurance, dispute resolution, debt collection and regulatory compliance across the UAE.",
+      description: "Get expert commercial legal advisory and consultancy services in Dubai such as litigation, arbitration, real estate, labor, insurance, dispute resolution, debt collection and regulatory compliance across the UAE.",
     },
     ar: {
       title:
@@ -91,7 +91,7 @@ export const PAGE_SEO = {
   },
   notaryServices: {
     en: {
-      title: "Notary Public Services, Legal Document Attestation & Power of Attorny Dubai",
+      title: "Notary Public Services, Legal Document Attestation & Power of Attorney Dubai",
       description: "Get authentic legal document notarisation, attestation and legal documentation preparation services in Dubai, UAE, including power of attorney preparation. Contact Almahy today to get expert support.",
     },
     ar: {
@@ -101,15 +101,14 @@ export const PAGE_SEO = {
     },
   },
   secondPassport: {
-    en: {
-      title: "Second Passport Programs | Citizenship by Investment in Dubai",
-      description: "Get second passport and citizenship by investment guidance for Caribbean and Turkey CBI programs applications, eligibility, timelines, and expert advisory UAE residents in Dubai.",
-    },
-    ar: {
-      title: 'برامج الجواز الثاني | جنسية عبر الاستثمار',
-      description:
-        'إرشاد الجواز الثاني والجنسية عبر الاستثمار — برامج الكاريبي وتركيا، الأهلية والمدة الزمنية واستشارات خبراء من دبي.',
-    },
+      "en": {
+          "title": "Second Passport Programs | Citizenship by Investment in Dubai",
+          "description": "Get second passport and citizenship by investment guidance for Caribbean and Turkey CBI programs applications, eligibility, timelines, and expert advisory UAE residents in Dubai."
+      },
+      "ar": {
+          "title": "برامج الجواز الثاني والجنسية عبر الاستثمار في دبي",
+          "description": "احصل على استشارات الجواز الثاني والجنسية عبر الاستثمار لمقيمي الإمارات في دبي، بما يشمل برامج الكاريبي وتركيا والأهلية والمواعيد وإجراءات التقديم."
+      }
   },
   expertReports: {
     en: {
@@ -193,30 +192,8 @@ export const PAGE_SEO = {
         'شروط استخدام موقع الماحي للخدمات القانونية — شروط الاستخدام وإخلاء المسؤولية والمعلومات القانونية للعملاء في الإمارات.',
     },
   },
-  taxServices: {
-    en: {
-      title: 'Tax Services Dubai | UAE Tax Advisory',
-      description:
-        'Tax advisory services in Dubai — corporate tax, VAT, transfer pricing, and compliance support for businesses operating in the UAE.',
-    },
-    ar: {
-      title: 'خدمات ضريبية دبي | استشارات ضريبة الإمارات',
-      description:
-        'خدمات استشارات ضريبية في دبي — ضريبة الشركات وضريبة القيمة المضافة وتسعير التحويل ودعم الامتثال للشركات في الإمارات.',
-    },
-  },
-  professionalServices: {
-    en: {
-      title: 'Professional Services | Almahy Legal Dubai',
-      description:
-        'Professional advisory services from Almahy in Dubai — business consulting, compliance, and specialized legal support for UAE enterprises.',
-    },
-    ar: {
-      title: 'خدمات مهنية | الماحي القانونية دبي',
-      description:
-        'خدمات استشارية مهنية من الماحي في دبي — استشارات أعمال وامتثال ودعم قانوني متخصص للمؤسسات في الإمارات.',
-    },
-  },
+
+
 } as const satisfies Record<string, PageSeoCopy>;
 
 export const buildLocalePath = (locale: Locale, path: string) => {

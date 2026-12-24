@@ -72,7 +72,7 @@ export default function BlogDetailsPage() {
   const shortDescriptionUsesArabic = blog ? isBlogFieldAvailableInArabic(blog, 'shortDescription') : true;
 
   return (
-    <main className="min-h-screen bg-[#F1EFF0]" dir={isRTL ? 'rtl' : 'ltr'}>
+    <main className="min-h-screen bg-[#F7F4EE]" dir={isRTL ? 'rtl' : 'ltr'}>
       <section className="mx-auto max-w-[1250px] px-4 pb-28 pt-28 max-lg:pb-28 md:px-8 md:pt-32 lg:pb-20">
         {isLoading ? (
           <div className="flex min-h-[calc(100vh-12rem)] flex-col items-center justify-center gap-4 text-center">
@@ -85,7 +85,7 @@ export default function BlogDetailsPage() {
         ) : !blog ? (
           <>
             <BlogArticleBackLink href={`/${locale}/blogs`} label={text.back} isRTL={isRTL} />
-            <p className={`mt-12 text-[#160A0A]/60 ${isRTL ? 'text-right' : 'text-left'}`}>{text.notFound}</p>
+            <p className={`mt-12 text-[#0E1A2B]/60 ${isRTL ? 'text-right' : 'text-left'}`}>{text.notFound}</p>
           </>
         ) : (
           <article className="grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -107,7 +107,7 @@ export default function BlogDetailsPage() {
                   dir={contentUsesArabic ? (isRTL ? 'rtl' : 'ltr') : 'ltr'}
                   className={`blog-article-prose mt-10 md:mt-12 ${contentUsesArabic && isRTL ? 'text-right' : 'text-left'}`}
                 >
-                  <FormattedText text={content} className="max-w-[680px] text-[16px] leading-[1.85] text-[#160A0A]/85" />
+                  <FormattedText text={content} className="max-w-[680px] text-[16px] leading-[1.85] text-[#0E1A2B]/85" />
                 </div>
               </div>
             </div>

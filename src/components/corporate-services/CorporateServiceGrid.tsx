@@ -10,6 +10,7 @@ interface CorporateServiceGridProps {
   title: string;
   description: string;
   services: ServiceItem[];
+  sectionId?: string;
 }
 
 export default function CorporateServiceGrid({
@@ -18,9 +19,10 @@ export default function CorporateServiceGrid({
   title,
   description,
   services,
+  sectionId,
 }: CorporateServiceGridProps) {
   return (
-    <section className="bg-[#100B0B] py-14 md:py-16">
+    <section id={sectionId} className="scroll-mt-32 bg-[#0A1422] py-14 md:py-16">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className={`mb-10 max-w-3xl ${isArabic ? 'ms-auto text-right' : ''}`}>
           <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}>
@@ -35,7 +37,7 @@ export default function CorporateServiceGrid({
           {services.map((service, index) => (
             <article
               key={service.title}
-              className="corporate-service-card group flex min-h-[380px] flex-col overflow-hidden rounded-[18px] border border-[#B38D42]/20 bg-[#160A0A]/80 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+              className="corporate-service-card group flex min-h-[380px] flex-col overflow-hidden rounded-[18px] border border-[#B38D42]/20 bg-[#0E1A2B]/80 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
             >
               <div className={`mb-4 flex items-start gap-3 ${isArabic ? 'flex-row-reverse text-right' : ''}`}>
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B38D42]/50 bg-[#B38D42]/12 text-lg font-bold text-[#B38D42] transition-colors group-hover:bg-[#B38D42] group-hover:text-white">

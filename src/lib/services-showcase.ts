@@ -1,3 +1,4 @@
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { Locale } from '@/lib/translations';
 
 export type ServiceFeature = {
@@ -186,7 +187,7 @@ export function getServiceShowcaseItems(locale: Locale): ServiceShowcaseItem[] {
     },
   ];
 
-  return locale === 'ar' ? arItems : enItems;
+  return (locale === 'ar' ? arItems : enItems).filter(item => SHOW_CORPORATE_SERVICES || item.slug !== 'corporate-services');
 }
 
 export function splitServiceTitle(title: string): { primary: string; accent: string } {

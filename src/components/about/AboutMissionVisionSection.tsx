@@ -42,20 +42,20 @@ export default function AboutMissionVisionSection({
   ];
 
   return (
-    <section className="group relative overflow-hidden bg-[#100B0B]">
+    <section className="group relative overflow-hidden bg-[#0A1422]">
       <div className="absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/about/about-mission.png"
+          src="/images/about/about-mission.webp"
           alt=""
           fill
           className="object-cover object-center opacity-[0.58] transition duration-700 ease-out group-hover:scale-[1.06]"
           sizes="(max-width: 1920px) 100vw, 1920px"
         />
-        <div className="absolute inset-0 bg-[#100B0B]/32" />
+        <div className="absolute inset-0 bg-[#0A1422]/32" />
         <div
           className={`absolute inset-0 ${
             isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
-          } from-[#100B0B]/40 via-[#100B0B]/12 to-[#100B0B]/22`}
+          } from-[#0A1422]/40 via-[#0A1422]/12 to-[#0A1422]/22`}
         />
       </div>
 

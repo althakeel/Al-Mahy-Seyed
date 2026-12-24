@@ -74,11 +74,11 @@ export default function FAQ({ locale }: FAQProps) {
           <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B38D42]">
             {isArabic ? 'الأسئلة الشائعة' : 'F A Q'}
           </p>
-          <h2 className="mt-5 text-3xl font-bold text-[#160A0A] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-bold text-[#0E1A2B] md:text-4xl">
             {isArabic ? 'الأسئلة المتكررة' : 'Frequently Asked Questions'}
           </h2>
           <div className="mx-auto mt-4 h-px w-16 bg-[#B38D42]/55" aria-hidden="true" />
-          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#160A0A]/65 md:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#0E1A2B]/65 md:text-base">
             {isArabic
               ? 'اطّلع على إجابات لأكثر الأسئلة شيوعًا حول استشاراتنا القانونية والخدمات المؤسسية وخدمات الكاتب العدل والحلول القانونية في دبي وجميع أنحاء الإمارات.'
               : 'Find answers to common questions about our legal consultation, corporate services, notary services, and legal solutions in Dubai and across the UAE.'}
@@ -96,7 +96,7 @@ export default function FAQ({ locale }: FAQProps) {
                 className={`w-full self-start overflow-hidden rounded-2xl bg-white transition-all duration-300 ${
                   isOpen
                     ? 'border border-[#B38D42] shadow-[0_10px_28px_rgba(179,141,66,0.14)]'
-                    : 'border border-[#160A0A]/[0.06] shadow-[0_8px_22px_rgba(22,10,10,0.05)]'
+                    : 'border border-[#0E1A2B]/[0.06] shadow-[0_8px_22px_rgba(14,26,43,0.05)]'
                 }`}
               >
                 <button
@@ -108,8 +108,8 @@ export default function FAQ({ locale }: FAQProps) {
                   }`}
                 >
                   <span
-                    className="flex-1 text-[15px] font-semibold leading-snug text-[#160A0A] md:text-[16px]"
-                    style={{ fontFamily: 'Georgia, serif' }}
+                    className="flex-1 text-[15px] font-semibold leading-snug text-[#0E1A2B] md:text-[16px]"
+                    style={{ fontFamily: 'var(--font-heading)' }}
                   >
                     {faq.question}
                   </span>
@@ -134,8 +134,8 @@ export default function FAQ({ locale }: FAQProps) {
 
                 {isOpen ? (
                   <div className={`px-5 pb-5 md:px-6 md:pb-6 ${isArabic ? 'text-right' : 'text-left'}`}>
-                    <div className="mb-4 h-px w-full bg-[#160A0A]/10" aria-hidden="true" />
-                    <p className="text-[14px] leading-[1.75] text-[#160A0A]/70">{faq.answer}</p>
+                    <div className="mb-4 h-px w-full bg-[#0E1A2B]/10" aria-hidden="true" />
+                    <p className="text-[14px] leading-[1.75] text-[#0E1A2B]/70">{faq.answer}</p>
                   </div>
                 ) : null}
               </div>

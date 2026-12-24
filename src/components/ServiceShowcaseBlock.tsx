@@ -93,14 +93,14 @@ export default function ServiceShowcaseBlock({
   return (
     <section
       id={item.slug}
-      className="relative scroll-mt-32 overflow-hidden bg-[#F1EFF0] py-10 md:py-12"
+      className="relative scroll-mt-32 overflow-hidden bg-[#F7F4EE] py-10 md:py-12"
     >
       <div className="relative mx-auto max-w-[1250px] px-4 md:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Image column */}
           <div className={`relative ${imageOrder}`}>
             <span
-              className={`pointer-events-none absolute top-0 z-0 select-none text-[6rem] font-bold leading-none text-[#160A0A]/[0.04] md:-top-2 md:text-[8.5rem] ${
+              className={`pointer-events-none absolute top-0 z-0 select-none text-[6rem] font-bold leading-none text-[#0E1A2B]/[0.04] md:-top-2 md:text-[8.5rem] ${
                 frameOnStart ? 'start-0' : 'end-0'
               }`}
               aria-hidden
@@ -130,14 +130,14 @@ export default function ServiceShowcaseBlock({
                   frameOnStart ? 'start-0' : 'end-0'
                 }`}
                 style={{
-                  backgroundImage: 'radial-gradient(#160A0A 1.15px, transparent 1.15px)',
+                  backgroundImage: 'radial-gradient(#0E1A2B 1.15px, transparent 1.15px)',
                   backgroundSize: '8px 8px',
                 }}
                 aria-hidden
               />
 
               {/* Image */}
-              <div className="group relative z-10 min-h-[280px] overflow-hidden bg-[#ece9ea] shadow-[0_18px_40px_-24px_rgba(22,10,10,0.35)] sm:min-h-[340px] lg:min-h-[430px]">
+              <div className="group relative z-10 min-h-[280px] overflow-hidden bg-[#ece9ea] shadow-[0_18px_40px_-24px_rgba(14,26,43,0.35)] sm:min-h-[340px] lg:min-h-[430px]">
                 <Image
                   src={item.image}
                   alt={item.alt}
@@ -164,16 +164,16 @@ export default function ServiceShowcaseBlock({
             >
               {accent ? (
                 <>
-                  <span className="text-[#160A0A]">{primary}</span>{' '}
+                  <span className="text-[#0E1A2B]">{primary}</span>{' '}
                   <span className="text-[#B38D42]">{accent}</span>
                 </>
               ) : (
-                <span className="text-[#160A0A]">{item.title}</span>
+                <span className="text-[#0E1A2B]">{item.title}</span>
               )}
             </Heading>
 
             <p
-              className={`mt-5 max-w-xl text-base leading-8 text-[#160A0A]/75 ${
+              className={`mt-5 max-w-xl text-base leading-8 text-[#0E1A2B]/75 ${
                 isArabic ? 'ms-auto text-right' : ''
               }`}
             >
@@ -187,7 +187,7 @@ export default function ServiceShowcaseBlock({
                     key={feature.label}
                     className={`flex min-w-0 flex-1 items-stretch ${
                       featureIndex > 0
-                        ? 'sm:border-s sm:border-[#160A0A]/15 sm:ps-5 md:ps-8'
+                        ? 'sm:border-s sm:border-[#0E1A2B]/15 sm:ps-5 md:ps-8'
                         : ''
                     }`}
                   >
@@ -199,7 +199,7 @@ export default function ServiceShowcaseBlock({
                       >
                         <FeatureIcon type={feature.icon} />
                       </span>
-                      <p className="text-[11px] font-bold leading-snug text-[#160A0A] sm:text-sm">{feature.label}</p>
+                      <p className="text-[11px] font-bold leading-snug text-[#0E1A2B] sm:text-sm">{feature.label}</p>
                     </div>
                   </div>
                 ))}

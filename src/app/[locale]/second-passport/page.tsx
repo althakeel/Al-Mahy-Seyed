@@ -1,5 +1,6 @@
-import ServiceInformationSection from '@/components/ServiceInformationSection';
-import { serviceSeoContent } from '@/lib/service-seo-content';
+import { passportContent } from '@/lib/second-passport-seo-content';
+import { PassportGoldenVisa, PassportApproach } from '@/components/second-passport/PassportSupplement';
+import { SeoDocumentsSection } from '@/components/ServiceSeoSupplement';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/structured-data/JsonLd';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
@@ -137,103 +138,15 @@ export default async function SecondPassportPage({
   const lang = isValidLoc ? (locale as Locale) : 'en';
   const isArabic = lang === 'ar';
 
-  const processSteps = isArabic
-    ? [
-        { title: 'تقييم أولي', desc: 'نراجع هدفك وميزانيتك والجدول الزمني المناسب.' },
-        { title: 'اختيار البرنامج', desc: 'نقارن المسارات ونوصي بالدولة الأنسب لملفك.' },
-        { title: 'تجهيز الملف', desc: 'نراجع المستندات ونعد الطلب قبل التقديم الرسمي.' },
-        { title: 'المتابعة حتى الإصدار', desc: 'نحدثك في كل مرحلة حتى استلام الجنسية والجواز.' },
-      ]
-    : [
-        { title: 'Initial assessment', desc: 'We review your goal, budget, and preferred timeline.' },
-        { title: 'Program selection', desc: 'We compare routes and recommend the strongest country fit.' },
-        { title: 'File preparation', desc: 'Documents are checked and prepared before official submission.' },
-        { title: 'Follow-through to issuance', desc: 'You receive updates through approval and passport issuance.' },
-      ];
-
-  const reasons = isArabic
-    ? [
-        {
-          title: 'تنقل عالمي أوسع',
-          desc: 'برامج الجنسية عبر الاستثمار تفتح خيارات سفر وإقامة أقوى حسب الدولة المختارة.',
-        },
-        {
-          title: 'خطة احتياطية للأسرة',
-          desc: 'الجواز الثاني يمنح مرونة طويلة الأمد للعمل والتعليم والاستقرار.',
-        },
-        {
-          title: 'مسارات استثمار متعددة',
-          desc: 'تبرع، عقار، أو صيغ أخرى وفق متطلبات كل برنامج رسمي.',
-        },
-      ]
-    : [
-        {
-          title: 'Broader global mobility',
-          desc: 'Citizenship-by-investment programs can expand travel and residency options by jurisdiction.',
-        },
-        {
-          title: 'A long-term family option',
-          desc: 'A second passport adds flexibility for business, education, and future planning.',
-        },
-        {
-          title: 'Multiple investment routes',
-          desc: 'Donation, real estate, and other approved pathways depending on the program.',
-        },
-      ];
-
-  const faqItems = isArabic
-    ? [
-        {
-          q: 'كم تستغرق المعاملة عادة؟',
-          a: 'تعتمد المدة على الدولة المختارة والفحص الأمني واكتمال المستندات.',
-        },
-        {
-          q: 'هل أحتاج إلى السفر؟',
-          a: 'بعض البرامج لا تتطلب إقامة دائمة، وقد تختلف متطلبات الحضور حسب الدولة.',
-        },
-        {
-          q: 'هل يمكن إضافة الأسرة؟',
-          a: 'غالبًا نعم، وتختلف الفئات المؤهلة حسب شروط برنامج كل دولة.',
-        },
-        {
-          q: 'هل يمكنني الاحتفاظ بجنسيتي الحالية؟',
-          a: 'في كثير من البرامج نعم، لكن يجب دائمًا مراجعة قانون الجنسية في بلدك الأصلي.',
-        },
-        {
-          q: 'ما أهم المستندات المطلوبة؟',
-          a: 'عادةً تشمل جواز السفر، إثبات مصدر الأموال، السجل الجنائي، ومستندات الحالة العائلية.',
-        },
-        {
-          q: 'هل الاستثمار قابل للاسترداد؟',
-          a: 'يعتمد على المسار: التبرعات غالبًا غير مستردة، بينما بعض المسارات العقارية قد تكون قابلة لإعادة البيع حسب الشروط.',
-        },
-      ]
-    : [
-        {
-          q: 'How long does the process usually take?',
-          a: 'Timing depends on the selected country, due diligence, and document readiness.',
-        },
-        {
-          q: 'Do I need to travel?',
-          a: 'Some programs have no residency requirement, but attendance rules vary by jurisdiction.',
-        },
-        {
-          q: 'Can I include my family?',
-          a: 'Usually yes, with eligible dependents defined by each country program.',
-        },
-        {
-          q: 'Can I keep my current citizenship?',
-          a: 'In many programs, yes. You should also confirm dual-citizenship rules in your home country.',
-        },
-        {
-          q: 'What documents are commonly required?',
-          a: 'Typically passport copies, source-of-funds evidence, police clearance, and civil-status documents.',
-        },
-        {
-          q: 'Is the investment refundable?',
-          a: 'It depends on the route: donations are usually non-refundable, while some real-estate routes may allow resale under rules.',
-        },
-      ];
+  const copy = passportContent[lang];
+  const faqItems = copy.faqs;
+  const localizedCountries = countries.map((country, index) => ({
+    ...country,
+    enSummary: passportContent.en.countrySummaries[index],
+    arSummary: passportContent.ar.countrySummaries[index],
+    ...(country.slug === 'st-kitts-nevis' ? { metaEn: 'Contribution · Real estate', metaAr: 'مساهمة · عقار' } : {}),
+    ...(country.slug === 'dominica' ? { metaEn: 'Contribution · Real estate', metaAr: 'مساهمة · عقار' } : {}),
+  }));
 
   const fallbackNewsItems: NewsItem[] = isArabic
     ? [
@@ -267,7 +180,6 @@ export default async function SecondPassportPage({
 
   const newsItems = await fetchLatestNews(isArabic, fallbackNewsItems);
 
-  const additionalContent = serviceSeoContent["second-passport"][lang];
 
   return (
     <>
@@ -278,65 +190,45 @@ export default async function SecondPassportPage({
       <ServicePageSeo locale={lang} path="/second-passport" copy={PAGE_SEO.secondPassport} />
     <main
       dir={isArabic ? 'rtl' : 'ltr'}
-      className={`min-h-screen bg-[#F1EFF0] text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
+      className={`min-h-screen bg-[#F7F4EE] text-[#0E1A2B] ${isArabic ? 'text-right' : 'text-left'}`}
     >
       <SecondPassportHero
         isArabic={isArabic}
-        eyebrow={isArabic ? 'الجنسية عبر الاستثمار' : 'Citizenship by Investment'}
-        title={isArabic ? 'بوابتك إلى الجنسية الثانية' : 'Your Gateway to Global Opportunities'}
-        subtitle={
-          isArabic
-            ? 'اختر الدولة المناسبة، ونرشدك خطوة بخطوة حتى إصدار الجواز.'
-            : 'Choose the country that fits you. We guide the file from first assessment to passport issuance.'
-        }
-        expertLabel={isArabic ? 'تحدث مع خبير' : 'Speak with an Expert'}
-        browseLabel={isArabic ? 'استعرض الدول' : 'Browse Countries'}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        subtitle={copy.subtitle}
+        highlights={copy.highlights}
+        expertLabel={copy.primary}
+        browseLabel={copy.secondary}
       />
-
       <SecondPassportCountriesSection
         isArabic={isArabic}
         lang={lang}
-        eyebrow={isArabic ? 'البرامج' : 'Programs'}
-        title={isArabic ? 'الدول المتاحة' : 'Available Countries'}
-        description={
-          isArabic
-            ? 'راجع المسارات الأساسية، ثم افتح التفاصيل لكل دولة.'
-            : 'Review the core routes, then open full details for each country.'
-        }
-        disclaimer={
-          isArabic
-            ? '*الأرقام والمزايا المعروضة إرشادية وقد تتغير حسب تحديثات البرامج الرسمية.'
-            : '*Displayed thresholds and benefits are indicative and may change with official program updates.'
-        }
+        eyebrow={isArabic ? 'البرامج' : 'Programmes'}
+        title={copy.countriesTitle}
+        description={copy.countriesIntro}
+        disclaimer={copy.countriesNote}
         viewDetailsLabel={isArabic ? 'عرض التفاصيل' : 'View details'}
-        countries={countries}
+        countries={localizedCountries}
       />
-
       <SecondPassportWhySection
         isArabic={isArabic}
         eyebrow={isArabic ? 'لماذا الجواز الثاني؟' : 'Why a second passport?'}
-        title={isArabic ? 'استثمار في المرونة والاستقرار' : 'An investment in flexibility and stability'}
-        items={reasons}
+        title={copy.benefitsTitle}
+        intro={copy.benefitsIntro}
+        items={copy.benefits}
       />
-
+      <PassportGoldenVisa locale={lang} title={copy.goldenTitle} body={copy.goldenBody} label={copy.goldenCta} />
       <SecondPassportProcessSection
         isArabic={isArabic}
         eyebrow={isArabic ? 'كيف نعمل' : 'How we work'}
-        title={isArabic ? 'مسار واضح من التقييم إلى الإصدار' : 'A clear path from assessment to issuance'}
-        steps={processSteps}
+        title={copy.processTitle}
+        intro={copy.processIntro}
+        steps={copy.process}
       />
-
-      <ServiceInformationSection isArabic={isArabic} eyebrow={additionalContent.eyebrow} title={additionalContent.title} items={additionalContent.items} />
-      <SecondPassportFaqSection
-        isArabic={isArabic}
-        title={isArabic ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
-        subtitle={
-          isArabic
-            ? 'إجابات مختصرة على الأسئلة الأكثر شيوعًا حول برامج الجواز الثاني.'
-            : 'Short answers to the most common questions about second passport programs.'
-        }
-        items={faqItems}
-      />
+      <PassportApproach title={copy.approachTitle} intro={copy.approachIntro} items={copy.approach} />
+      <SeoDocumentsSection title={copy.documentsTitle} intro={copy.documentsIntro} items={copy.documents} note={copy.documentsNote} />
+      <SecondPassportFaqSection isArabic={isArabic} title={copy.faqTitle} subtitle="" items={faqItems} />
 
       <SecondPassportNewsSection
         isArabic={isArabic}

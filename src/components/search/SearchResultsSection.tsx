@@ -19,7 +19,7 @@ export default function SearchResultsSection({
     <section
       className={
         isLight
-          ? 'border-t border-[#B38D42]/15 bg-[#F1EFF0] py-10 md:py-12'
+          ? 'border-t border-[#B38D42]/15 bg-[#F7F4EE] py-10 md:py-12'
           : 'border-t border-[#B38D42]/20 py-10 md:py-12'
       }
     >

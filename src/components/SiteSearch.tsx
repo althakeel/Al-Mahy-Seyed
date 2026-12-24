@@ -54,13 +54,13 @@ export default function SiteSearch({
   heroTone = 'light',
   maxPopular,
   maxRecent = 4,
-  accentColor = '#DE3B34',
+  accentColor = '#B38D42',
   initialQuery = '',
 }: SiteSearchProps) {
   const router = useRouter();
   const t = labels[locale];
   const isRTL = locale === 'ar';
-  const accentHover = accentColor === '#B38D42' ? '#9A7635' : '#c73731';
+  const accentHover = accentColor === '#B38D42' ? '#9A7635' : '#9A7635';
   const isGoldAccent = accentColor === '#B38D42';
   const isGoldNavbar = variant === 'navbar' && isGoldAccent;
   const isGoldHero = variant === 'hero' && isGoldAccent && heroTone === 'dark';
@@ -169,21 +169,21 @@ export default function SiteSearch({
     isGoldHero
       ? `h-[52px] w-full rounded-full border border-[rgba(179,141,66,0.65)] bg-[rgba(0,0,0,0.28)] pl-5 ${heroInputPadding} text-sm text-white placeholder:text-[rgba(255,255,255,0.48)] transition-colors duration-200 focus:border-[#B38D42] focus:bg-[rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-[#B38D42]/35`
       : variant === 'hero' && isDarkHero
-      ? `w-full rounded-full border border-white/20 bg-black/25 px-5 py-4 ${heroInputPadding} text-base text-white backdrop-blur-sm placeholder:text-white/50 focus:border-[#DE3B34]/60 focus:bg-black/35 focus:outline-none focus:ring-2 focus:ring-[#DE3B34]/30`
+      ? `w-full rounded-full border border-white/20 bg-black/25 px-5 py-4 ${heroInputPadding} text-base text-white backdrop-blur-sm placeholder:text-white/50 focus:border-[#B38D42]/60 focus:bg-black/35 focus:outline-none focus:ring-2 focus:ring-[#B38D42]/30`
       : variant === 'hero'
-      ? `w-full rounded-full border border-white/20 bg-white/95 px-5 py-3.5 ${heroInputPadding} text-base text-[#160A0A] shadow-sm placeholder:text-slate-400 focus:border-[#DE3B34] focus:outline-none focus:ring-2 focus:ring-[#DE3B34]/20`
+      ? `w-full rounded-full border border-white/20 bg-white/95 px-5 py-3.5 ${heroInputPadding} text-base text-[#0E1A2B] shadow-sm placeholder:text-slate-400 focus:border-[#B38D42] focus:outline-none focus:ring-2 focus:ring-[#B38D42]/20`
       : variant === 'page'
-        ? `w-full rounded-xl border border-[#B38D42]/35 bg-[#160A0A] px-5 py-3.5 text-base text-white placeholder:text-white/45 shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus:border-[#B38D42] focus:outline-none focus:ring-2 focus:ring-[#B38D42]/30 ${heroInputPadding}`
+        ? `w-full rounded-xl border border-[#B38D42]/35 bg-[#0E1A2B] px-5 py-3.5 text-base text-white placeholder:text-white/45 shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus:border-[#B38D42] focus:outline-none focus:ring-2 focus:ring-[#B38D42]/30 ${heroInputPadding}`
         : isGoldNavbar
-          ? 'w-full rounded-full border border-[#B38D42] bg-[#170C0C]/95 px-4 py-2 text-sm text-white placeholder:text-[#CECDCB] transition-colors hover:border-[#E8D5A8] focus:border-[#E8D5A8] focus:outline-none focus:ring-1 focus:ring-[#B38D42]/50'
-          : 'w-full rounded-full border border-[#6C2B27] bg-[#170C0C]/95 px-4 py-2 text-sm text-white placeholder:text-[#CECDCB] focus:border-[#DE3B34] focus:outline-none focus:ring-1 focus:ring-[#DE3B34]/40';
+          ? 'w-full rounded-full border border-[#B38D42] bg-[#0E1A2B]/95 px-4 py-2 text-sm text-white placeholder:text-[#DDD6C8] transition-colors hover:border-[#E8D5A8] focus:border-[#E8D5A8] focus:outline-none focus:ring-1 focus:ring-[#B38D42]/50'
+          : 'w-full rounded-full border border-[#2B3B55] bg-[#0E1A2B]/95 px-4 py-2 text-sm text-white placeholder:text-[#DDD6C8] focus:border-[#B38D42] focus:outline-none focus:ring-1 focus:ring-[#B38D42]/40';
 
   const tagClass = (dark: boolean) =>
     isGoldHero
       ? 'cursor-pointer rounded-full border border-[rgba(255,255,255,0.20)] bg-[rgba(255,255,255,0.035)] px-3.5 py-1.5 text-[11px] font-medium text-[rgba(255,255,255,0.82)] transition-all duration-200 hover:border-[#B38D42] hover:bg-[rgba(179,141,66,0.10)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]'
       : dark
-      ? 'rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/75 transition hover:border-[#DE3B34]/40 hover:bg-white/10 hover:text-white'
-      : 'rounded-full border border-[#E6DFD8] bg-white px-3 py-1 text-[11px] font-medium text-[#160A0A] transition hover:border-[#DE3B34] hover:bg-[#DE3B34]/5 hover:text-[#c73731]';
+      ? 'rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/75 transition hover:border-[#B38D42]/40 hover:bg-white/10 hover:text-white'
+      : 'rounded-full border border-[#E6DFD8] bg-white px-3 py-1 text-[11px] font-medium text-[#0E1A2B] transition hover:border-[#B38D42] hover:bg-[#B38D42]/5 hover:text-[#9A7635]';
 
   const labelClass = isGoldHero ? 'text-[#D0CACA]' : isDarkHero ? 'text-white/50' : 'text-slate-500';
 
@@ -199,10 +199,10 @@ export default function SiteSearch({
           setDropdownOpen(true);
           setTimeout(() => inputRef.current?.focus(), 50);
         }}
-        className={`hidden md:flex h-9 w-9 items-center justify-center rounded-full border bg-[#170C0C]/95 transition-colors hover:bg-[#241212] ${
+        className={`hidden md:flex h-9 w-9 items-center justify-center rounded-full border bg-[#0E1A2B]/95 transition-colors hover:bg-[#18273D] ${
           isGoldNavbar
             ? 'border-[#B38D42] text-[#E8D5A8] hover:border-[#E8D5A8]'
-            : 'border-[#6C2B27] text-[#F0D4D2] hover:border-[#DE3B34]'
+            : 'border-[#2B3B55] text-[#E9E2D3] hover:border-[#B38D42]'
         } ${className}`}
         aria-label={t.search}
       >
@@ -237,7 +237,7 @@ export default function SiteSearch({
               className={`absolute top-1/2 z-10 -translate-y-1/2 flex items-center justify-center rounded-full text-white transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42] ${
                 isGoldHero || isGoldPage
                   ? 'h-[38px] w-[38px] cursor-pointer bg-[#B38D42] hover:bg-[#9A7635] shadow-[0_0_12px_rgba(179,141,66,0.35)]'
-                  : 'h-9 w-9 cursor-pointer bg-[#DE3B34] hover:bg-[#c73731]'
+                  : 'h-9 w-9 cursor-pointer bg-[#B38D42] hover:bg-[#9A7635]'
               } ${isRTL ? 'left-1.5' : 'right-1.5'}`}
               aria-label={t.search}
             >
@@ -282,7 +282,7 @@ export default function SiteSearch({
                     clearRecentSearches(locale);
                     setRecentSearches([]);
                   }}
-                  className={`text-[10px] font-medium transition hover:text-white ${isGoldHero ? 'text-[#B38D42]' : 'text-[#F0716B]'}`}
+                  className={`text-[10px] font-medium transition hover:text-white ${isGoldHero ? 'text-[#B38D42]' : 'text-[#C9A24B]'}`}
                 >
                   {t.clearRecent}
                 </button>
@@ -325,18 +325,18 @@ export default function SiteSearch({
             isGoldHero
               ? 'left-0 right-0 border-[rgba(179,141,66,0.40)] bg-[rgba(15,10,10,0.96)] shadow-[0_18px_40px_rgba(0,0,0,0.5)]'
               : isDarkHero
-              ? 'left-0 right-0 border-white/10 bg-[#160A0A]/95 shadow-[0_18px_40px_rgba(0,0,0,0.5)]'
+              ? 'left-0 right-0 border-white/10 bg-[#0E1A2B]/95 shadow-[0_18px_40px_rgba(0,0,0,0.5)]'
               : variant === 'hero'
-              ? 'left-0 right-0 border-[#E6DFD8] bg-white/98 shadow-[0_18px_40px_rgba(22,10,10,0.15)]'
+              ? 'left-0 right-0 border-[#E6DFD8] bg-white/98 shadow-[0_18px_40px_rgba(14,26,43,0.15)]'
               : variant === 'navbar'
-                ? `right-0 w-80 bg-[#1A0D0D]/98 shadow-[0_18px_40px_rgba(0,0,0,0.45)] ${
-                    isGoldNavbar ? 'border border-[#B38D42]/40' : 'border border-[#6C2B27]'
+                ? `right-0 w-80 bg-[#111E31]/98 shadow-[0_18px_40px_rgba(0,0,0,0.45)] ${
+                    isGoldNavbar ? 'border border-[#B38D42]/40' : 'border border-[#2B3B55]'
                   }`
-                : 'left-0 right-0 border border-[#6C2B27] bg-[#1A0D0D]/98 shadow-[0_18px_40px_rgba(0,0,0,0.45)]'
+                : 'left-0 right-0 border border-[#2B3B55] bg-[#111E31]/98 shadow-[0_18px_40px_rgba(0,0,0,0.45)]'
           }`}
         >
           {loading ? (
-            <p className={`px-4 py-3 text-sm ${isLightDropdown ? 'text-slate-500' : 'text-[#CECDCB]'}`}>
+            <p className={`px-4 py-3 text-sm ${isLightDropdown ? 'text-slate-500' : 'text-[#DDD6C8]'}`}>
               {locale === 'ar' ? 'جاري البحث...' : 'Searching...'}
             </p>
           ) : results.length > 0 ? (
@@ -350,10 +350,10 @@ export default function SiteSearch({
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                           isLight
-                            ? 'bg-[#DE3B34]/10 text-[#c73731]'
+                            ? 'bg-[#B38D42]/10 text-[#9A7635]'
                             : isGoldNavbar || isGoldHero
                               ? 'bg-[#B38D42]/20 text-[#B38D42]'
-                              : 'bg-[#DE3B34]/20 text-[#F0D4D2]'
+                              : 'bg-[#B38D42]/20 text-[#E9E2D3]'
                         }`}
                       >
                         {t.type[result.type as keyof typeof t.type] ?? result.type}
@@ -363,17 +363,17 @@ export default function SiteSearch({
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                       ) : null}
-                      <span className={`text-sm font-semibold line-clamp-1 ${isLight ? 'text-[#160A0A]' : 'text-[#F0D4D2]'}`}>
+                      <span className={`text-sm font-semibold line-clamp-1 ${isLight ? 'text-[#0E1A2B]' : 'text-[#E9E2D3]'}`}>
                         {result.title}
                       </span>
                     </div>
-                    <p className={`mt-1 text-xs line-clamp-2 ${isLight ? 'text-slate-500' : 'text-[#CECDCB]'}`}>
+                    <p className={`mt-1 text-xs line-clamp-2 ${isLight ? 'text-slate-500' : 'text-[#DDD6C8]'}`}>
                       {result.description}
                     </p>
                   </>
                 );
 
-                const hoverClass = isLight ? 'hover:bg-[#F1EFF0]' : 'hover:bg-[#2A1414]';
+                const hoverClass = isLight ? 'hover:bg-[#F7F4EE]' : 'hover:bg-[#1C2C44]';
 
                 return (
                   <li key={result.id}>
@@ -407,21 +407,21 @@ export default function SiteSearch({
               })}
             </ul>
           ) : query.trim() ? (
-            <p className={`px-4 py-3 text-sm ${isLightDropdown ? 'text-slate-500' : 'text-[#CECDCB]'}`}>{t.noResults}</p>
+            <p className={`px-4 py-3 text-sm ${isLightDropdown ? 'text-slate-500' : 'text-[#DDD6C8]'}`}>{t.noResults}</p>
           ) : null}
 
           {query.trim() ? (
             <>
-              <p className={`border-t px-4 py-2 text-[11px] ${isLightDropdown ? 'border-[#E6DFD8] text-slate-400' : 'border-white/10 text-[#CECDCB]'}`}>
+              <p className={`border-t px-4 py-2 text-[11px] ${isLightDropdown ? 'border-[#E6DFD8] text-slate-400' : 'border-white/10 text-[#DDD6C8]'}`}>
                 {t.aiHint}
               </p>
               <button
                 type="button"
                 onClick={() => goToSearchPage()}
                 className={`w-full border-t px-4 py-3 text-left text-sm font-semibold transition ${
-                  isLightDropdown ? 'border-[#E6DFD8] hover:bg-[#F1EFF0]' : 'border-white/10 hover:bg-white/5'
+                  isLightDropdown ? 'border-[#E6DFD8] hover:bg-[#F7F4EE]' : 'border-white/10 hover:bg-white/5'
                 }`}
-                style={{ color: isGoldAccent ? accentColor : variant === 'navbar' ? accentColor : '#DE3B34' }}
+                style={{ color: isGoldAccent ? accentColor : variant === 'navbar' ? accentColor : '#B38D42' }}
               >
                 {t.viewAll} →
               </button>

@@ -16,9 +16,9 @@ export default function PricingCtaSection({
   footnote,
 }: PricingCtaSectionProps) {
   return (
-    <section className="border-t border-[#B38D42]/35 bg-[#100B0B] px-4 py-14 md:px-8 md:py-16">
+    <section className="border-t border-[#B38D42]/35 bg-[#0A1422] px-4 py-14 md:px-8 md:py-16">
       <div className={`mx-auto max-w-[1250px] ${isArabic ? 'text-right' : 'text-center'}`}>
-        <h2 className="text-3xl font-bold text-[#B38D42] md:text-4xl" style={{ fontFamily: 'Georgia, serif' }}>
+        <h2 className="text-3xl font-bold text-[#B38D42] md:text-4xl" style={{ fontFamily: 'var(--font-heading)' }}>
           {title}
         </h2>
         <p className={`mt-5 max-w-3xl text-base leading-8 text-white/75 md:text-lg ${isArabic ? 'mr-0 ml-auto' : 'mx-auto'}`}>

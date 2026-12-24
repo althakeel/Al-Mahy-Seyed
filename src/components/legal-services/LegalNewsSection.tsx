@@ -20,7 +20,7 @@ interface LegalNewsSectionProps {
 
 export default function LegalNewsSection({ copy, items, getImageUrl, isArabic }: LegalNewsSectionProps) {
   return (
-    <section id="legal-news" className="relative overflow-hidden bg-[#100B0B] py-14 text-white md:py-16">
+    <section id="legal-news" className="relative overflow-hidden bg-[#0A1422] py-14 text-white md:py-16">
       <div
         className="pointer-events-none absolute -right-16 top-8 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(179,141,66,0.08),transparent_68%)]"
         aria-hidden="true"

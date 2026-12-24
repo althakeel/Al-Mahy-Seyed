@@ -26,7 +26,7 @@ function TeamCard({
   // const role = isRTL ? member.roleAr : member.roleEn;
   const label = name || (isRTL ? "قريباً" : "Coming soon");
 
-  const cardClassName = `group block overflow-hidden rounded-[18px] border border-[#B38D42]/15 bg-white shadow-[0_10px_28px_rgba(20,15,7,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B38D42]/40 hover:shadow-[0_18px_40px_rgba(20,15,7,0.10)] ${className}`;
+  const cardClassName = `group block overflow-hidden rounded-[18px] border border-[#B38D42]/15 bg-white shadow-[0_10px_28px_rgba(14,26,43,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B38D42]/40 hover:shadow-[0_18px_40px_rgba(14,26,43,0.10)] ${className}`;
 
   const body = (
     <>
@@ -45,7 +45,7 @@ function TeamCard({
         {name ? (
           <>
             <h4
-              className={`text-[15px] font-semibold leading-snug text-[#160A0A] transition-colors group-hover:text-[#9A7635] ${
+              className={`text-[15px] font-semibold leading-snug text-[#0E1A2B] transition-colors group-hover:text-[#9A7635] ${
                 !isRTL ? "uppercase tracking-[0.04em]" : ""
               }`}
             >
@@ -56,7 +56,7 @@ function TeamCard({
             ) : null} */}
           </>
         ) : (
-          <p className="text-sm font-medium text-[#160A0A]/40">{label}</p>
+          <p className="text-sm font-medium text-[#0E1A2B]/40">{label}</p>
         )}
       </div>
     </>

@@ -48,7 +48,7 @@ function CountryCard({
   return (
     <Link
       href={`/${lang}/second-passport/${country.slug}`}
-      className={`group flex flex-col overflow-hidden rounded-[18px] border border-[#B38D42]/20 bg-white shadow-[0_12px_28px_rgba(20,15,7,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_36px_rgba(20,15,7,0.1)] ${
+      className={`group flex flex-col overflow-hidden rounded-[18px] border border-[#B38D42]/20 bg-white shadow-[0_12px_28px_rgba(14,26,43,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_36px_rgba(14,26,43,0.1)] ${
         featured ? 'md:col-span-2' : ''
       } ${isArabic ? 'text-right' : 'text-left'}`}
     >
@@ -60,9 +60,9 @@ function CountryCard({
           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100B0B]/75 via-[#100B0B]/20 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1422]/75 via-[#0A1422]/20 to-transparent" aria-hidden="true" />
         <span
-          className={`absolute top-4 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#B38D42]/55 bg-[#100B0B]/80 px-3 text-lg font-bold tracking-wide text-[#B38D42] backdrop-blur-sm ${
+          className={`absolute top-4 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#B38D42]/55 bg-[#0A1422]/80 px-3 text-lg font-bold tracking-wide text-[#B38D42] backdrop-blur-sm ${
             isArabic ? 'left-4' : 'right-4'
           }`}
           aria-hidden="true"
@@ -75,11 +75,11 @@ function CountryCard({
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B38D42]">
           {isArabic ? country.metaAr : country.metaEn}
         </p>
-        <h3 className="mt-2 text-xl font-bold text-[#160A0A] transition-colors group-hover:text-[#9A7635] md:text-2xl">
+        <h3 className="mt-2 text-xl font-bold text-[#0E1A2B] transition-colors group-hover:text-[#9A7635] md:text-2xl">
           {isArabic ? ({"Antigua & Barbuda":"أنتيغوا وبربودا","Dominica":"دومينيكا","Saint Lucia":"سانت لوسيا","St. Kitts & Nevis":"سانت كيتس ونيفيس","Türkiye":"تركيا"} as Record<string, string>)[country.name] ?? country.name : country.name}
         </h3>
         <div className="mt-2 h-px w-10 bg-[#B38D42]/45" aria-hidden="true" />
-        <p className="mt-3 flex-1 text-sm leading-7 text-[#160A0A]/70 md:text-[15px]">
+        <p className="mt-3 flex-1 text-sm leading-7 text-[#0E1A2B]/70 md:text-[15px]">
           {isArabic ? country.arSummary : country.enSummary}
         </p>
         <span
@@ -113,8 +113,8 @@ export default function SecondPassportCountriesSection({
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{eyebrow}</p>
           </div>
-          <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{title}</h2>
-          <p className="mt-3 text-sm leading-7 text-[#160A0A]/70 md:text-[15px]">{description}</p>
+          <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
+          <p className="mt-3 text-sm leading-7 text-[#0E1A2B]/70 md:text-[15px]">{description}</p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -131,7 +131,7 @@ export default function SecondPassportCountriesSection({
           ))}
         </div>
 
-        <p className={`mt-5 text-xs leading-5 text-[#160A0A]/50 ${isArabic ? 'text-right' : 'text-left'}`}>
+        <p className={`mt-5 text-xs leading-5 text-[#0E1A2B]/50 ${isArabic ? 'text-right' : 'text-left'}`}>
           {disclaimer}
         </p>
       </div>

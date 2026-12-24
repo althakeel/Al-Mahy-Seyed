@@ -15,12 +15,12 @@ interface ContactOfficeSectionProps {
 
 export default function ContactOfficeSection({ isArabic, title, details }: ContactOfficeSectionProps) {
   return (
-    <section className="border-y border-[#B38D42]/10 bg-[#F1EFF0] py-10 md:py-12">
+    <section className="border-y border-[#B38D42]/10 bg-[#F7F4EE] py-10 md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className={`mb-7 ${isArabic ? 'text-right' : 'text-left'}`}>
           <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}>
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
-            <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{title}</h2>
+            <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
           </div>
         </div>
 
@@ -42,13 +42,13 @@ export default function ContactOfficeSection({ isArabic, title, details }: Conta
                   </span>
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#B38D42]">{item.label}</p>
                 </div>
-                <div className="space-y-1 text-sm leading-6 text-[#160A0A]/80">
+                <div className="space-y-1 text-sm leading-6 text-[#0E1A2B]/80">
                   {item.lines.map((line, i) =>
                     item.hrefs?.[i] ? (
                       <a
                         key={line}
                         href={item.hrefs[i]}
-                        className="block cursor-pointer font-medium text-[#160A0A] transition hover:text-[#9A7635]"
+                        className="block cursor-pointer font-medium text-[#0E1A2B] transition hover:text-[#9A7635]"
                       >
                         {line}
                       </a>

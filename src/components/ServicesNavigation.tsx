@@ -1,4 +1,5 @@
 'use client';
+import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { translations, type Locale } from '@/lib/translations';
@@ -10,8 +11,8 @@ const services = [
   ['accounting-services', 'Accounting Services', 'الخدمات المحاسبية'],
   ['second-passport', 'Second Passport', 'الجواز الثاني'],
   ['expert-reports', 'Expert Reports', 'تقارير الخبرة'],
-  ['professional-services', 'Professional Services', 'الخدمات المهنية'],
-  ['tax-services', 'Tax Services', 'الخدمات الضريبية'],
+
+
 ];
 const countries = [
   ['antigua-barbuda', 'Antigua & Barbuda', 'أنتيغوا وبربودا'],
@@ -96,7 +97,7 @@ export default function ServicesNavigation({ locale, pathname, mobile = false, o
   const active = pathname === prefix + '/services' || services.some(([slug]) =>
     pathname === prefix + '/' + slug || pathname?.startsWith(prefix + '/' + slug + '/'));
   const focus = 'focus-visible:outline-2 focus-visible:outline-[#E8D5A8] focus-visible:-outline-offset-2';
-  const surface = 'rounded-2xl border border-[#B38D42]/40 bg-[#1A0D0D] p-2 shadow-xl';
+  const surface = 'rounded-2xl border border-[#B38D42]/40 bg-[#111E31] p-2 shadow-xl';
   const scroll = 'overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#B38D42_transparent]';
   const item = `flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[#B38D42]/15 hover:text-[#E8D5A8] motion-safe:transition-colors aria-[current=page]:text-[#E8D5A8] ${focus}`;
   const link = (slug: string, label: string, extra = '') => {
@@ -131,7 +132,7 @@ export default function ServicesNavigation({ locale, pathname, mobile = false, o
       </button>
       <div id={id} hidden={!open} className={mobile ? 'mt-1' : 'pt-3 absolute start-0 top-full z-50'}>
         <div ref={panel} className={`${surface} ${mobile ? '' : 'w-[292px] ' + scroll}`}>
-          {services.map(([slug, en, arabic]) => {
+          {services.filter(([slug]) => SHOW_CORPORATE_SERVICES || slug !== 'corporate-services').map(([slug, en, arabic]) => {
             const parent = slug === 'second-passport';
             return (
               <div key={slug}

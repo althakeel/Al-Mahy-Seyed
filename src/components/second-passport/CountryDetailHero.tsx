@@ -37,7 +37,7 @@ export default function CountryDetailHero({
   heroImage,
 }: CountryDetailHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
+    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#0A1422] pt-24 text-white md:pt-28">
       <FallbackImage
         src={heroImage}
         fallbackSrc={heroImage}
@@ -46,10 +46,10 @@ export default function CountryDetailHero({
         loading="eager"
       />
       <div
-        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/92 via-[#160A0A]/78 to-[#160A0A]/45`}
+        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/92 via-[#0E1A2B]/78 to-[#0E1A2B]/45`}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#100B0B]/75 via-transparent to-[#100B0B]/25" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1422]/75 via-transparent to-[#0A1422]/25" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-10 md:px-8 md:pb-12">
         <div className={`max-w-4xl ${isArabic ? 'ms-auto text-right' : 'text-left'}`}>
@@ -69,7 +69,7 @@ export default function CountryDetailHero({
 
           <h1
             className="text-3xl font-bold leading-[1.08] text-white md:text-4xl lg:text-[2.85rem]"
-            style={{ fontFamily: 'Georgia, serif', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+            style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
           >
             {heroTitle}
           </h1>
