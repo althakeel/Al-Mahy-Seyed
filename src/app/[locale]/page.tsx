@@ -4,7 +4,7 @@ import LatestLegalNews from '@/components/legal-news/LatestLegalNews';
 import JsonLd from '@/components/structured-data/JsonLd';
 import { homepageFaqData } from '@/lib/faq-data';
 import { buildPageMetadata, PAGE_SEO } from '@/lib/site-metadata';
-import { buildFaqSchema, buildLocalBusinessSchema } from '@/lib/structured-data-builders';
+import { buildFaqSchema } from '@/lib/structured-data-builders';
 import { Locale } from '@/lib/translations';
 import { isValidLocale } from '@/lib/utils';
 
@@ -26,7 +26,6 @@ export default async function Home({
 
   return (
     <>
-      <JsonLd id="home-local-business-schema" data={buildLocalBusinessSchema(lang)} />
       <JsonLd id="home-faq-schema" data={buildFaqSchema(homepageFaqData[lang])} />
       <HomePage locale={lang} latestNews={<LatestLegalNews locale={lang} />} />
     </>

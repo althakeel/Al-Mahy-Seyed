@@ -11,6 +11,7 @@ import {
   buildHreflangLanguages,
 } from '@/lib/site-metadata';
 import { team } from '@/data/team';
+import { SERVICE_LANDING_SLUGS } from '@/lib/service-landing-content';
 
 // ========================================
 // SITEMAP CONFIGURATION
@@ -36,7 +37,8 @@ const SERVICE_ROUTES = [
 
 
   '/expert-reports',
-] as const;
+  ...SERVICE_LANDING_SLUGS.map((slug) => `/${slug}`),
+];
 
 // ========================================
 // LOCALIZED URL GENERATOR

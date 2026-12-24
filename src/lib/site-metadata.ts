@@ -16,25 +16,25 @@ export type PageSeoCopy = {
 export const PAGE_SEO = {
    home: {
     en: {
-      title: "Leading Legal Consultants Company since 1987 | Trusted Corporate & Law Services",
+      title: "Leading Legal Consultants in Dubai since 2000 | Trusted Corporate & Law Services",
       description: "Get legal advice & corporate services as notary services, accounting, second passport programs, expert reports to individuals & businesses in Dubai, UAE. Consult best legal advisors today.",
     },
     ar: {
       title:
         'الماحي للخدمات القانونية | مستشار قانوني في دبي',
       description:
-        'مكتب استشارات قانونية في دبي بخبرة تزيد عن 15 عامًا: قضايا، تأسيس شركات، كاتب عدل، محاسبة وتقارير خبرة. احجز استشارتك الآن.',
+        'مكتب استشارات قانونية في دبي بخبرة تزيد عن 25 عامًا: قضايا، تأسيس شركات، كاتب عدل، محاسبة وتقارير خبرة. احجز استشارتك الآن.',
     },
   },
 
   about: {
     en: {
       title: "About Almahy Legal Services | Dubai Legal Consultants",
-      description: "Meet Almahy’s legal consultants and corporate advisors in Dubai with professional 15+ years of legal expertise and services for individuals and businesses. Discover our approach for global network, and team serving UAE and international clients.",
+      description: "Meet Almahy’s legal consultants and corporate advisors in Dubai with 25+ years of legal expertise and services for individuals and businesses. Discover our approach for global network, and team serving UAE and international clients.",
     },
     ar: {
       title:
-        'عن الماحي للخدمات القانونية | أكثر من 15 عامًا في دبي',
+        'عن الماحي للخدمات القانونية | أكثر من 25 عامًا في دبي',
       description:
         'تعرف على فريق المستشارين القانونيين والمحامين والخبراء لدينا، لخدمة الأفراد والشركات في جميع أنحاء الإمارات.',
     },

@@ -638,7 +638,7 @@ const content: Record<Locale, PricingContent> = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const lang: Locale = isValidLocale(locale) ? locale : "en";
-  return buildPageMetadata(lang, "/pricing-table", PAGE_SEO.pricingTable);
+  return buildPageMetadata(lang, "/pricing-table", PAGE_SEO.pricingTable, SHOW_PRICING ? undefined : { robots: { index: false, follow: true } });
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

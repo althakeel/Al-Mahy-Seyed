@@ -71,7 +71,7 @@ export const translations = {
     email: "Email Us",
     phone: "Call Us",
     hours: "Business Hours",
-    hoursWeekdays: "Sunday - Thursday: 9:00 AM - 7:00 PM",
+    hoursWeekdays: "Sunday - Thursday: 8:30 AM - 7:00 PM",
     hoursWeekend: "Friday - Saturday: Closed",
     
     // Footer
@@ -99,14 +99,14 @@ export const translations = {
     aboutHeadline: "We’re Advocates for Justice and Right",
     aboutHeadlineLine1: "We’re Advocates for",
     aboutHeadlineLine2: "Justice and Right",
-    aboutYearsStat: "15+",
+    aboutYearsStat: "25+",
     aboutYearsLabel: "Years Of Experience",
     aboutTrustedLine1: "Trusted By",
     aboutTrustedLine2: "Businesses",
     aboutTrustedLine3: "Individuals",
     aboutTrustedLine4: "Investors",
     aboutDescription:
-      "Almahy Legal Services is a leading law firm in Dubai with over 15 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
+      "Almahy Legal Services is a leading legal consultancy in Dubai with over 25 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
     
   },
   ar: {
@@ -181,7 +181,7 @@ export const translations = {
     email: "راسلنا عبر البريد الإلكتروني",
     phone: "اتصل بنا",
     hours: "ساعات العمل",
-    hoursWeekdays: "الأحد - الخميس: 9:00 صباحاً - 6:00 مساءً",
+    hoursWeekdays: "الأحد - الخميس: 8:30 صباحاً - 7:00 مساءً",
     hoursWeekend: "الجمعة - السبت: مغلق",
     
     // Footer
@@ -217,7 +217,7 @@ export const translations = {
     aboutTrustedLine3: "الأفراد",
     aboutTrustedLine4: "المستثمرين",
     aboutDescription:
-      "الماحي للخدمات القانونية هي شركة محاماة رائدة في دبي بخبرة تزيد عن 15 عامًا، تقدم الاستشارات القانونية وخدمات الشركات والتوثيق وحلولاً قانونية شاملة. نخدم الأفراد والشركات والمستثمرين في جميع أنحاء الإمارات، ونجمع بين الخبرة المحلية وشبكة عالمية من المحامين لتقديم دعم قانوني موثوق يركز على العميل.",
+      "الماحي للخدمات القانونية هي شركة محاماة رائدة في دبي بخبرة تزيد عن 25 عامًا، تقدم الاستشارات القانونية وخدمات الشركات والتوثيق وحلولاً قانونية شاملة. نخدم الأفراد والشركات والمستثمرين في جميع أنحاء الإمارات، ونجمع بين الخبرة المحلية وشبكة عالمية من المحامين لتقديم دعم قانوني موثوق يركز على العميل.",
   },
 };
 

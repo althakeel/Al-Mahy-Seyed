@@ -41,7 +41,7 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
   const heroSlides = getHeroSlides(lang);
   const copy = homepageContent[lang];
   const [profession, location] = copy.headline.split(" in ");
-  const yearsCount = "15+";
+  const yearsCount = "25+";
 
   const credentials = isRTL
     ? [
