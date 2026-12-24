@@ -7,6 +7,7 @@ interface SecondPassportWhySectionProps {
   isArabic: boolean;
   eyebrow: string;
   title: string;
+  intro?: string;
   items: ReasonItem[];
 }
 
@@ -14,6 +15,7 @@ export default function SecondPassportWhySection({
   isArabic,
   eyebrow,
   title,
+  intro,
   items,
 }: SecondPassportWhySectionProps) {
   return (
@@ -26,6 +28,7 @@ export default function SecondPassportWhySection({
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{eyebrow}</p>
             </div>
             <h2 className="text-3xl font-bold leading-tight text-[#0E1A2B] md:text-4xl">{title}</h2>
+          {intro && <p className="mt-3 text-sm leading-7 text-[#0E1A2B]/75 md:text-[15px]">{intro}</p>}
           </div>
 
           <div className="grid gap-4 lg:col-span-8">

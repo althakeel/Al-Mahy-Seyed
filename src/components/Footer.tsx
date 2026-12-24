@@ -346,7 +346,7 @@ export default function Footer({ locale }: { locale: Locale }) {
             <SectionHeading title={t.footerConnectWithUs} />
             <address className="not-italic text-sm leading-7 text-white/65">
               <p>{isRTL ? "الطابق الثاني، برج الصقر للأعمال" : "2nd Floor, Al Saqr Business Tower"}</p>
-              <p>{isRTL ? "شارع الشيخ زايد، دبي، الإمارات العربية المتحدة" : "Sheikh Zayed Road, Dubai, United Arab Emirates"}</p>
+              <p>{isRTL ? "شارع الشيخ زايد، المركز التجاري الثاني، دبي، الإمارات العربية المتحدة" : "Sheikh Zayed Road, Trade Centre 2, Dubai, United Arab Emirates"}</p>
               <p className="mt-2 text-white/45">{isRTL ? "الأحد – الخميس، 08:30 – 19:00" : "Sun – Thu, 08:30 – 19:00"}</p>
             </address>
             <ul className="space-y-2 text-sm text-white/75">

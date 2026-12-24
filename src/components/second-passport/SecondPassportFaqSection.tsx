@@ -36,17 +36,18 @@ export default function SecondPassportFaqSection({
               className="group overflow-hidden rounded-[14px] border border-[#B38D42]/20 bg-[#F7F4EE]/40 transition-colors open:border-[#B38D42]/45 open:bg-white open:shadow-[0_8px_24px_rgba(14,26,43,0.06)]"
             >
               <summary
-                className={`flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden ${
+                className={`flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B38D42] [&::-webkit-details-marker]:hidden ${
                   isArabic ? 'flex-row-reverse text-right' : ''
                 }`}
               >
-                <span className="font-semibold text-[#0E1A2B]">{item.q}</span>
+                <h3 className="flex w-full min-w-0 items-center justify-between gap-4 font-semibold leading-relaxed text-[#0E1A2B]"><span>{item.q}</span>
                 <span
                   className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B38D42]/45 bg-[#B38D42]/10 text-lg font-light leading-none text-[#B38D42] transition-all duration-200 group-open:rotate-45 group-open:bg-[#B38D42] group-open:text-white"
                   aria-hidden="true"
                 >
                   +
                 </span>
+                </h3>
               </summary>
               <div className={`border-t border-[#B38D42]/15 px-5 pb-4 pt-3 ${isArabic ? 'text-right' : 'text-left'}`}>
                 <p className="text-sm leading-7 text-[#0E1A2B]/70">{item.a}</p>

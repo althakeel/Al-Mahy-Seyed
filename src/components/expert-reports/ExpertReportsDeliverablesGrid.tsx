@@ -2,12 +2,14 @@ interface ExpertReportsDeliverablesGridProps {
   isArabic: boolean;
   title: string;
   items: string[];
+  description?: string;
 }
 
 export default function ExpertReportsDeliverablesGrid({
   isArabic,
   title,
   items,
+  description,
 }: ExpertReportsDeliverablesGridProps) {
   return (
     <section className="bg-white py-10 md:py-12">
@@ -17,6 +19,7 @@ export default function ExpertReportsDeliverablesGrid({
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
             <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
           </div>
+          {description && <p className="mt-3 max-w-3xl text-sm leading-7 text-[#0E1A2B]/75 md:text-[15px]">{description}</p>}
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">

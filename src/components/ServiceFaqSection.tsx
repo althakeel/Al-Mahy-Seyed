@@ -4,10 +4,25 @@ import type { FaqItem } from '@/lib/faq-data';
 interface ServiceFaqSectionProps {
   isArabic: boolean;
   legal?: boolean;
+  headingQuestions?: boolean;
   items: FaqItem[];
 }
 
-export default function ServiceFaqSection({ isArabic, legal, items }: ServiceFaqSectionProps) {
+function QuestionContent({ question }: { question: string }) {
+  return (
+    <>
+      <span className="font-semibold text-[#0E1A2B]">{question}</span>
+      <span
+        aria-hidden="true"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B38D42]/45 text-xl text-[#B38D42] transition-transform group-open:rotate-45"
+      >
+        +
+      </span>
+    </>
+  );
+}
+
+export default function ServiceFaqSection({ isArabic, legal, items, headingQuestions = false }: ServiceFaqSectionProps) {
   return (
     <section dir={isArabic ? 'rtl' : 'ltr'} className="bg-[#FAF8F5] py-10 md:py-14">
       <div className="mx-auto max-w-[1000px] px-4 md:px-8">
@@ -45,14 +60,13 @@ export default function ServiceFaqSection({ isArabic, legal, items }: ServiceFaq
                 aria-controls={legal ? 'legal-answer-' + index : undefined}
                 className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden"
               >
-                <span className="font-semibold text-[#0E1A2B]">{item.question}</span>
-
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B38D42]/45 text-xl text-[#B38D42] transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
+                {headingQuestions ? (
+                  <h3 className="flex w-full items-center justify-between gap-4 text-base">
+                    <QuestionContent question={item.question} />
+                  </h3>
+                ) : (
+                  <QuestionContent question={item.question} />
+                )}
               </summary>
 
               <div

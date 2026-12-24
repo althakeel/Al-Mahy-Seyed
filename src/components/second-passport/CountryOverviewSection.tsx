@@ -2,7 +2,7 @@ interface CountryOverviewSectionProps {
   isArabic: boolean;
   overviewLabel: string;
   title: string;
-  heroBody: string;
+  heroBody: string | string[];
   subtitle: string;
   benefitsLabel: string;
   benefits: string[];
@@ -26,7 +26,7 @@ export default function CountryOverviewSection({
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{overviewLabel}</p>
           </div>
           <h2 className="text-3xl font-bold leading-tight text-[#0E1A2B] md:text-4xl">{title}</h2>
-          <p className="mt-4 text-sm leading-7 text-[#0E1A2B]/75 md:text-[15px]">{heroBody}</p>
+          {(Array.isArray(heroBody) ? heroBody : [heroBody]).map(paragraph => <p key={paragraph} className="mt-4 text-sm leading-7 text-[#0E1A2B]/75 md:text-[15px]">{paragraph}</p>)}
           <p className="mt-4 text-sm leading-7 text-[#0E1A2B]/70 md:text-[15px]">{subtitle}</p>
         </div>
 

@@ -7,6 +7,7 @@ interface SecondPassportProcessSectionProps {
   isArabic: boolean;
   eyebrow: string;
   title: string;
+  intro?: string;
   steps: ProcessStep[];
 }
 
@@ -14,6 +15,7 @@ export default function SecondPassportProcessSection({
   isArabic,
   eyebrow,
   title,
+  intro,
   steps,
 }: SecondPassportProcessSectionProps) {
   return (
@@ -25,6 +27,7 @@ export default function SecondPassportProcessSection({
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{eyebrow}</p>
           </div>
           <h2 className="text-3xl font-bold md:text-4xl">{title}</h2>
+          {intro && <p className="mt-3 text-sm leading-7 text-white/75 md:text-[15px]">{intro}</p>}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
