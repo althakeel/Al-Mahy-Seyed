@@ -1,6 +1,7 @@
 
 import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import type { MetadataRoute } from 'next';
+import { INDUSTRY_SLUGS } from '@/lib/industries-content';
 import { listLegalNews } from '@/lib/legal-news-server';
 import { SHOW_PRICING } from '@/lib/feature-flags';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
@@ -111,6 +112,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         baseUrl,
         route,
         0.8,
+      ),
+    );
+  }
+
+  // Industry pages (who we serve)
+
+  entries.push(
+    ...createLocalizedEntries(
+      baseUrl,
+      '/industries',
+      0.8,
+    ),
+  );
+
+  for (const slug of INDUSTRY_SLUGS) {
+    entries.push(
+      ...createLocalizedEntries(
+        baseUrl,
+        `/industries/${slug}`,
+        0.7,
       ),
     );
   }
