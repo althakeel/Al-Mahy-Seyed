@@ -156,7 +156,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
     slug: 'rental-disputes-dubai',
     seo: {
       en: {
-        title: 'Rental Dispute Lawyer Dubai | RDC Cases | Almahy',
+        title: 'Rental Dispute Legal Consultation Dubai | RDC Cases | Almahy',
         description:
           'Help for landlords and tenants in Dubai rental disputes: unpaid rent, eviction, deposits, rent increases and Rental Disputes Centre cases through to execution.',
       },
