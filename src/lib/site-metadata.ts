@@ -16,7 +16,7 @@ export type PageSeoCopy = {
 export const PAGE_SEO = {
    home: {
     en: {
-      title: "Leading Legal Consultants in Dubai since 2000 | Trusted Corporate & Law Services",
+      title: "Leading Legal Consultants Company since 2000 | Trusted Corporate & Law Services",
       description: "Get legal advice & corporate services as notary services, accounting, second passport programs, expert reports to individuals & businesses in Dubai, UAE. Consult best legal advisors today.",
     },
     ar: {

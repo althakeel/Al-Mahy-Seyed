@@ -30,12 +30,12 @@ export default function GoogleReviews({ locale }: { locale: Locale }) {
           <div>
             <p className="ed-eyebrow">{isAr ? 'آراء عملائنا' : 'Client reviews'}</p>
             <h2 id="client-reviews-title" className="mt-5 max-w-2xl text-[clamp(28px,3.4vw,44px)] font-medium leading-[1.12] text-[#0E1A2B] [html[lang=ar]_&]:font-bold [html[lang=ar]_&]:leading-[1.4]">
-              {isAr ? 'اقرأ تجارب عملائنا الحقيقية على Google' : 'Read real client experiences on Google'}
+              {isAr ? 'ماذا يقول عملاؤنا عن الماحي' : 'What Our Clients Say About Almahy'}
             </h2>
             <p className="mt-4 max-w-2xl text-[15.5px] leading-8 text-[#0E1A2B]/70">
               {isAr
-                ? 'نعرض تقييمات عملائنا كما كتبوها على ملفنا في Google. وإذا تعاملت معنا، يسعدنا أن تشاركنا رأيك هناك.'
-                : 'Our client reviews are published as written on our Google business profile. If you have worked with us, we would value your feedback there.'}
+                ? 'اطّلع على تجارب عملائنا مع فريقنا. نحظى بثقة الأفراد والشركات في جميع أنحاء الإمارات لتقديم الاستشارات القانونية وخدمات الشركات والاستشارات المهنية.'
+                : 'Read what our clients say about their experience with our team. Trusted by individuals and businesses across the UAE for their legal consultations, corporate requirements and professional advisory needs.'}
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">

@@ -1,3 +1,4 @@
+import { countryPassportContent } from '@/lib/second-passport-seo-content';
 
 import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import type { MetadataRoute } from 'next';
@@ -21,13 +22,7 @@ const LOCALES = ['en', 'ar'] as const;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-const SECOND_PASSPORT_COUNTRIES = [
-  'antigua-barbuda',
-  'st-kitts-nevis',
-  'saint-lucia',
-  'dominica',
-  'turkiye',
-] as const;
+const SECOND_PASSPORT_COUNTRIES = Object.keys(countryPassportContent);
 
 const SERVICE_ROUTES = [
   '/legal-services',

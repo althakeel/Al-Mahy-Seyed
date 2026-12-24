@@ -11,10 +11,10 @@ export const homepageContent = {
       "Professional Guidance",
       "Personalised Solutions"
     ],
-    "about": "Your Trusted Legal and Corporate Advisory Partner in Dubai,UAE",
+    "about": "Your Trusted Legal and Corporate Advisory Partner in Dubai, UAE",
     "paragraphs": [
       "Almahy Legal Services is a multidisciplinary legal consultancy company in Dubai. We offer professional advisory and business solutions for individuals, entrepreneurs, investors and organisations across the United Arab Emirates.",
-      "As an established corporate service provider in Dubai, we help clients with setting up a business, resolve disputes and meet legal requirements.",
+      "As an established corporate service provider in Dubai, we help clients set up businesses, resolve disputes and meet legal requirements.",
       "Our approach is built on integrity, confidentiality, professionalism and clear communication. From initial consultation to ongoing support, we focus on practical solutions aligned with your objectives."
     ],
     "discover": "Discover More About Almahy",
