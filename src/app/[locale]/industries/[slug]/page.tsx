@@ -21,6 +21,7 @@ import {
   getIndustry,
   getIndustryCopy,
 } from '@/lib/industries-content';
+import { DEEP_LABELS, getDeepCopy } from '@/lib/industries-deep-content';
 
 export function generateStaticParams() {
   return INDUSTRIES.map((industry) => ({ slug: industry.slug }));
@@ -53,7 +54,9 @@ export default async function IndustryPage({ params }: PageParams) {
   const whatsapp = buildWhatsappLink(copy.whatsappText);
   const logos = industry.logoKeys.map((key) => industryClientLogos[key]).filter(Boolean);
   const totalServices = copy.desks.reduce((sum, desk) => sum + desk.items.length, 0);
-  const otherIndustries = INDUSTRIES.filter((item) => item.slug !== industry.slug);
+  const otherIndustries = INDUSTRIES.filter((item) => item.slug !== industry.slug && item.focus === industry.focus);
+  const deep = getDeepCopy(industry.slug, lang);
+  const dl = DEEP_LABELS[lang];
 
   const jsonLd = [
     buildServiceSchema(lang, `/industries/${industry.slug}`, copy.seoTitle, copy.seoDescription),
@@ -185,6 +188,113 @@ export default async function IndustryPage({ params }: PageParams) {
         </div>
       </section>
 
+      {deep && (
+        <>
+          {/* Business cycle */}
+          <section className="border-y border-[#E6DFD2] bg-white">
+            <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9A7635]">{dl.cycleEyebrow}</p>
+              <h2 className="mt-3 max-w-3xl text-3xl font-semibold md:text-4xl">{deep.cycleTitle}</h2>
+              <p className="mt-4 max-w-3xl leading-8 text-[#0E1A2B]/70">{deep.cycleIntro}</p>
+              <ol className="mt-12 grid gap-6 md:grid-cols-5">
+                {deep.cycle.map((step, i) => (
+                  <li key={step.stage} className="relative rounded-2xl bg-[#F7F4EE] p-6">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0E1A2B] text-sm font-semibold text-[#E8D5A8]">
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-4 text-lg font-semibold">{step.stage}</h3>
+                    <ul className="mt-3 space-y-2">
+                      {step.items.map((item) => (
+                        <li key={item} className="flex gap-2 text-sm leading-6 text-[#0E1A2B]/75">
+                          <span aria-hidden="true" className="mt-2 h-1 w-3 shrink-0 bg-[#B38D42]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          {/* Collections & enforcement */}
+          <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9A7635]">{dl.recoveryEyebrow}</p>
+            <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{deep.recoveryTitle}</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {deep.recovery.map((tool, i) => (
+                <div key={tool.title} className="rounded-2xl border-t-4 border-[#B38D42] bg-white p-6 shadow-sm">
+                  <span className="text-sm font-semibold text-[#9A7635]">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="mt-2 text-lg font-semibold">{tool.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#0E1A2B]/70">{tool.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+              <div className="rounded-2xl bg-[#0E1A2B] p-8 text-white">
+                <h3 className="flex items-center gap-3 text-xl font-semibold">
+                  <IndustryIcon name="stamp" className="h-6 w-6 text-[#C9A24B]" />
+                  {dl.noticesTitle}
+                </h3>
+                <ul className="mt-6 space-y-3">
+                  {deep.notices.map((notice) => (
+                    <li key={notice} className="flex gap-3 text-sm leading-6 text-white/80">
+                      <span aria-hidden="true" className="text-[#C9A24B]">✓</span>
+                      {notice}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-[#E6DFD2] bg-white p-8">
+                <h3 className="flex items-center gap-3 text-xl font-semibold">
+                  <IndustryIcon name="contract" className="h-6 w-6 text-[#B38D42]" />
+                  {dl.contractsTitle}
+                </h3>
+                <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {deep.contracts.map((contract) => (
+                    <li key={contract} className="flex gap-3 border-b border-[#E6DFD2] pb-3 text-sm leading-6 text-[#0E1A2B]/80">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B38D42]" />
+                      {contract}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Forums & regulatory framework */}
+          <section className="border-t border-[#E6DFD2] bg-white">
+            <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
+              <div>
+                <h2 className="text-2xl font-semibold md:text-3xl">{dl.forumsTitle}</h2>
+                <dl className="mt-8 space-y-6">
+                  {deep.forums.map((forum) => (
+                    <div key={forum.name} className="border-s-2 border-[#B38D42] ps-5">
+                      <dt className="font-semibold">{forum.name}</dt>
+                      <dd className="mt-1 text-sm leading-7 text-[#0E1A2B]/70">{forum.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-8 rounded-xl bg-[#F7F4EE] p-5 text-sm leading-7 text-[#0E1A2B]/75">{dl.litigationNote}</p>
+              </div>
+              <div>
+                <h2 className="text-2xl font-semibold md:text-3xl">{dl.lawsTitle}</h2>
+                <dl className="mt-8 space-y-6">
+                  {deep.laws.map((law) => (
+                    <div key={law.name} className="border-s-2 border-[#0E1A2B] ps-5">
+                      <dt className="font-semibold">{law.name}</dt>
+                      <dd className="mt-1 text-sm leading-7 text-[#0E1A2B]/70">{law.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-8 text-xs leading-6 text-[#0E1A2B]/55">{dl.lawsNote}</p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* Risks */}
       <section className="bg-[#0E1A2B] text-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
@@ -258,7 +368,7 @@ export default async function IndustryPage({ params }: PageParams) {
       {/* Other industries + CTA */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <h2 className="text-2xl font-semibold">{t.otherIndustriesTitle}</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {otherIndustries.map((item) => {
             const other = getIndustryCopy(item, lang);
             return (

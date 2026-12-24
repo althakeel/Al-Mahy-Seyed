@@ -31,6 +31,8 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
   const lang: Locale = isValidLocale(locale) ? locale : 'en';
   const t = INDUSTRIES_HUB_COPY[lang];
   const isAr = lang === 'ar';
+  const focus = INDUSTRIES.filter((industry) => industry.focus);
+  const more = INDUSTRIES.filter((industry) => !industry.focus);
 
   const breadcrumb = buildBreadcrumbSchema([
     { name: t.breadcrumbHome, path: `/${lang}` },
@@ -58,8 +60,8 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
           <div className="my-8 h-px w-24 bg-[#B38D42]" />
           <p className="max-w-2xl text-base leading-8 text-white/75 md:text-lg">{t.intro}</p>
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {INDUSTRIES.map((industry) => {
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            {focus.map((industry, i) => {
               const copy = getIndustryCopy(industry, lang);
               return (
                 <a
@@ -68,7 +70,7 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
                   className="group rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white/85 transition hover:border-[#B38D42] hover:text-white"
                 >
                   <span className="block text-[11px] uppercase tracking-[0.18em] text-[#C9A24B]">
-                    {String(INDUSTRIES.indexOf(industry) + 1).padStart(2, '0')}
+                    {String(i + 1).padStart(2, '0')}
                   </span>
                   {copy.shortName}
                 </a>
@@ -80,10 +82,12 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
 
       {/* Industry cards */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
-          {INDUSTRIES.map((industry, index) => {
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9A7635]">{t.focusEyebrow}</p>
+        <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{t.focusTitle}</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {focus.map((industry, index) => {
             const copy = getIndustryCopy(industry, lang);
-            const wide = index === 0 || (index === INDUSTRIES.length - 1 && INDUSTRIES.length % 2 === 0);
+            const wide = index === 0 || (index === focus.length - 1 && focus.length % 2 === 0);
             return (
               <article
                 id={industry.slug}
@@ -139,6 +143,30 @@ export default async function IndustriesPage({ params }: { params: Promise<{ loc
           })}
         </div>
       </section>
+
+      {/* More sectors */}
+      {more.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
+          <h2 className="text-2xl font-semibold">{t.moreTitle}</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {more.map((industry) => {
+              const copy = getIndustryCopy(industry, lang);
+              return (
+                <Link
+                  key={industry.slug}
+                  id={industry.slug}
+                  href={`/${lang}/industries/${industry.slug}`}
+                  className="rounded-xl border border-[#E6DFD2] bg-white p-6 transition hover:border-[#B38D42] hover:shadow-md"
+                >
+                  <IndustryIcon name={industry.icon} className="h-6 w-6 text-[#B38D42]" />
+                  <p className="mt-4 font-semibold">{copy.name}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#0E1A2B]/65">{copy.cardSummary}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* How we start */}
       <section className="border-y border-[#E6DFD2] bg-white">

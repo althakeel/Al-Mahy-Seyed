@@ -23,8 +23,8 @@ export default function HomeIndustriesStrip({ locale }: { locale: Locale }) {
             {isAr ? 'كل القطاعات ←' : 'All industries →'}
           </Link>
         </div>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
-          {INDUSTRIES.map((industry, i) => {
+        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {INDUSTRIES.filter((industry) => industry.focus).map((industry, i) => {
             const copy = getIndustryCopy(industry, locale);
             return (
               <Link
@@ -44,6 +44,16 @@ export default function HomeIndustriesStrip({ locale }: { locale: Locale }) {
               </Link>
             );
           })}
+          <Link
+            href={`/${locale}/industries`}
+            className="group flex flex-col justify-between bg-[#B38D42] p-7 text-white transition hover:bg-[#9A7635]"
+          >
+            <span className="text-lg font-semibold">{isAr ? 'كل القطاعات' : 'All industries'}</span>
+            <span className="mt-6 text-sm leading-6 text-white/85">
+              {isAr ? 'التجارة، المطاعم، إدارة العقارات، الشركات العائلية والمستثمرون الأجانب' : 'Trading, restaurants, property management, family businesses and foreign investors'}
+            </span>
+            <span className="mt-5 text-sm font-semibold">{isAr ? '←' : '→'}</span>
+          </Link>
         </div>
       </div>
     </section>
