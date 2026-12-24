@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { translations, Locale } from '@/lib/translations';
 import { getLocalizedPathname, resolveLocale } from '@/lib/utils';
 import Logo from '@/assets/logo/logo.webp';
+import { homepageContent } from '@/lib/homepage-content';
 
 const contactLinks = [
   {
@@ -100,16 +101,16 @@ const socialLinks = [
 
 function SectionHeading({ title }: { title: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <h3 className="text-lg font-semibold tracking-tight sm:text-xl">{title}</h3>
-      <span className="h-px w-10 bg-[#B38D42]" aria-hidden />
+    <div className="space-y-3">
+      <h3 className="text-[22px] font-medium leading-none text-white [html[lang=ar]_&]:text-[20px] [html[lang=ar]_&]:font-bold">{title}</h3>
+      <span className="block h-px w-10 bg-[#B38D42]" aria-hidden />
     </div>
   );
 }
 
 function FeatureIcon({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#B38D42]/70 text-[#B38D42] sm:h-11 sm:w-11 [&_svg]:h-3.5 [&_svg]:w-3.5 sm:[&_svg]:h-5 sm:[&_svg]:w-5">
+    <span className="flex h-10 w-10 flex-none items-center justify-center border border-[#B38D42]/60 text-[#B38D42] [&_svg]:h-4 [&_svg]:w-4">
       {children}
     </span>
   );
@@ -202,10 +203,34 @@ export default function Footer({ locale }: { locale: Locale }) {
     },
   ];
 
+  const serviceLinks = homepageContent[lang].services.map((service) => ({
+    href: `/${lang}/${service.slug}`,
+    label: service.title,
+  }));
+
+  const firmLinks = [
+    { href: `/${lang}/about`, label: t.whoAreWe },
+    { href: `/${lang}/services`, label: t.ourServices },
+    { href: `/${lang}/blogs`, label: t.blogs },
+    { href: `/${lang}/legal-news`, label: isRTL ? 'الأخبار القانونية' : 'Legal News' },
+    { href: `/${lang}/court-fees-calculator`, label: isRTL ? 'حاسبة رسوم المحاكم' : 'Court Fee Calculator' },
+    { href: `/${lang}/contact`, label: t.contactUs },
+  ];
+
+  const socials = socialLinks.map((social) =>
+    social.label === 'WhatsApp Channel'
+      ? {
+          ...social,
+          label: isRTL ? 'قناة واتساب' : 'WhatsApp Channel',
+          href: isRTL ? 'https://whatsapp.com/channel/0029VaFbXEoHFxOxO8VDzS10' : social.href,
+        }
+      : social,
+  );
+
   return (
-    <footer className="relative overflow-hidden bg-black text-white [&_a]:cursor-pointer [&_button]:cursor-pointer" dir={isRTL ? 'rtl' : 'ltr'}>
+    <footer className="relative overflow-hidden bg-[#0A1422] text-white [&_a]:cursor-pointer [&_button]:cursor-pointer" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* CTA Section */}
-      <section className="relative min-h-[420px] overflow-hidden">
+      <section className="relative overflow-hidden">
         <Image
           src="/assets/footer-cta-bg.webp"
           alt=""
@@ -214,39 +239,25 @@ export default function Footer({ locale }: { locale: Locale }) {
           className="object-cover object-center"
           sizes="(max-width: 1920px) 100vw, 1920px"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/45" aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" aria-hidden />
+        <div className={`absolute inset-0 ${isRTL ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422] via-[#0A1422]/90 to-[#0A1422]/55`} aria-hidden />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <div className="space-y-8">
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold uppercase tracking-[0.28em] text-[#B38D42]">
-                    {t.footerGetInTouch}
-                  </span>
-                  <span className="h-px w-12 bg-[#B38D42]" aria-hidden />
-                </div>
-                <h2 className="max-w-2xl text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-                  {t.footerCtaHeadingBefore}{' '}
-                  <span className="text-[#B38D42]">{t.footerCtaHeadingHighlight}</span>
-                </h2>
-                <p className="max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                  {t.servicesCTADesc}
-                </p>
-              </div>
+        <div className="ed-container relative z-10 py-20 lg:py-28">
+          <div className="grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+            <div>
+              <p className="ed-eyebrow">{t.footerGetInTouch}</p>
+              <h2 className="mt-6 max-w-3xl text-[clamp(36px,4.6vw,64px)] font-medium leading-[1.04] [html[lang=ar]_&]:font-bold [html[lang=ar]_&]:leading-[1.35]">
+                {t.footerCtaHeadingBefore}{' '}
+                <span className="italic text-[#E8D5A8] [html[lang=ar]_&]:not-italic">{t.footerCtaHeadingHighlight}</span>
+              </h2>
+              <p className="mt-6 max-w-xl text-[15px] leading-7 text-white/70">{t.servicesCTADesc}</p>
 
-              <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:gap-6">
+              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
                 {ctaFeatures.map((feature) => (
-                  <div key={feature.title} className="min-w-0 space-y-1.5 sm:space-y-3">
+                  <div key={feature.title} className="flex items-start gap-3">
                     <FeatureIcon>{feature.icon}</FeatureIcon>
-                    <div className="space-y-0.5 sm:space-y-1">
-                      <p className="text-[13px] font-semibold leading-snug text-white sm:text-sm sm:leading-normal">
-                        {feature.title}
-                      </p>
-                      <p className="text-[11px] leading-[1.55] text-white/60 sm:text-xs sm:leading-relaxed sm:text-white/65">
-                        {feature.desc}
-                      </p>
+                    <div>
+                      <p className="text-sm font-semibold text-white">{feature.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-white/55">{feature.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -254,166 +265,171 @@ export default function Footer({ locale }: { locale: Locale }) {
             </div>
 
             <div className="flex flex-col items-start gap-4 lg:items-end">
-              <Link
-                href={`/${lang}/contact`}
-                className="inline-flex cursor-pointer items-center gap-3 rounded-md bg-[#B38D42] px-8 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-lg shadow-[#B38D42]/25 transition hover:bg-[#9A7635]"
-              >
+              <Link href={`/${lang}/contact`} className="ed-btn ed-btn-gold">
                 {t.contactUs}
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={`h-4 w-4 ${isRTL ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14" />
                   <path d="m13 6 6 6-6 6" />
                 </svg>
               </Link>
-              <p className="text-sm text-white/70 lg:text-right">{t.footerCtaConversation}</p>
+              <a
+                href="https://wa.me/971504096028"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ed-btn ed-btn-ghost-light"
+              >
+                {isRTL ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
+              </a>
+              <p className="text-sm text-white/55">{t.footerCtaConversation}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="h-px bg-[#B38D42]/70" aria-hidden />
+      <div className="h-px bg-gradient-to-r from-transparent via-[#B38D42]/60 to-transparent" aria-hidden />
 
       {/* Main Footer */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-5">
-            <SectionHeading title={t.footerOurAddress} />
-            <div className="flex items-start gap-3 text-sm leading-relaxed text-white/85">
-              <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#B38D42]/15 text-[#B38D42] ring-1 ring-[#B38D42]/30">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M12 21s6-4.35 6-10a6 6 0 1 0-12 0c0 5.65 6 10 6 10Z" />
-                  <circle cx="12" cy="11" r="2.5" />
-                </svg>
-              </span>
-              <div className="space-y-1">
-                <p>{lang === "ar" ? "الطابق الثاني، برج الصقر للأعمال" : "2nd Floor, Al Saqr Business Tower"}</p>
-                <p>{lang === "ar" ? "شارع الشيخ زايد، المركز التجاري الثاني" : "Sheikh Zayed Rd, Trade Centre 2"}</p>
-                <p>{lang === "ar" ? "دبي، الإمارات العربية المتحدة" : "Dubai, United Arab Emirates"}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-5">
-            <SectionHeading title={t.footerConnectWithUs} />
-            <ul className="space-y-3 text-sm text-white/85">
-              {contactLinks.map((item) => (
-                <li key={item.label} className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#B38D42]/15 text-[#B38D42] ring-1 ring-[#B38D42]/30">
-                    {item.icon}
-                  </span>
-                  <a href={item.href} className="cursor-pointer transition hover:text-[#B38D42]">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-5">
-            <SectionHeading title={t.footerNewsletter} />
-            <p className="text-sm text-white/80">{t.footerNewsletterDesc}</p>
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="flex max-w-md items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 shadow-inner shadow-black/20"
-            >
-              <input
-                type="email"
-                name="newsletter"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder={t.footerEmailPlaceholder}
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
-                required
-              />
-              <button
-                type="submit"
-                disabled={newsletterStatus === 'sending'}
-                className="flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-full bg-[#B38D42] text-white shadow-lg shadow-[#B38D42]/30 transition hover:bg-[#9A7635] focus:outline-none focus:ring-2 focus:ring-[#B38D42] focus:ring-offset-2 focus:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60"
-                aria-label={isRTL ? "اشترك في النشرة البريدية" : "Subscribe"}
-              >
-                {newsletterStatus === 'sending' ? (
-                  <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                  </svg>
-                ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="m4 10 7 3 9-7-16 4-1 7 4-4" />
-                  </svg>
-                )}
-              </button>
-            </form>
-            {newsletterFeedback && (
-              <p className={`text-sm ${newsletterStatus === 'success' ? 'text-emerald-300' : 'text-[#E8D5A8]'}`}>
-                {newsletterFeedback}
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3 pt-1">
-              {socialLinks.map((social) => {
-  const item = social.label === 'WhatsApp Channel'
-    ? {
-        ...social,
-        label: isRTL ? 'قناة واتساب' : 'WhatsApp Channel',
-        href: isRTL
-          ? 'https://whatsapp.com/channel/0029VaFbXEoHFxOxO8VDzS10'
-          : social.href,
-      }
-    : social;
-
-  return (
+      <div className="ed-container relative z-10 py-16">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.2fr]">
+          {/* Brand */}
+          <div className="space-y-6">
+            <Link href={`/${lang}`} className="inline-flex">
+              <Image src={Logo} alt={isRTL ? "الماحي للخدمات القانونية" : "Almahy Legal Services"} className="h-12 w-auto" />
+            </Link>
+            <p className="max-w-sm text-sm leading-7 text-white/60">
+              {isRTL
+                ? 'شركة استشارات قانونية وخدمات مؤسسية متعددة التخصصات في دبي، نخدم الأفراد والشركات والمستثمرين في جميع أنحاء الإمارات.'
+                : 'A multidisciplinary legal consultancy and corporate services company in Dubai, advising individuals, businesses and investors across the UAE.'}
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {socials.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.label}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/8 text-white/80 ring-1 ring-white/10 transition hover:bg-[#B38D42] hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/75 transition hover:border-[#B38D42] hover:bg-[#B38D42] hover:text-white"
                 >
                   {item.icon}
                 </a>
-              );
-              })}
+              ))}
+            </div>
+          </div>
+
+          {/* Services */}
+          <div className="space-y-5">
+            <SectionHeading title={t.ourServices} />
+            <ul className="space-y-2.5 text-sm text-white/65">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="transition hover:text-[#E8D5A8]">{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Firm */}
+          <div className="space-y-5">
+            <SectionHeading title={isRTL ? 'الشركة' : 'The Firm'} />
+            <ul className="space-y-2.5 text-sm text-white/65">
+              {firmLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="transition hover:text-[#E8D5A8]">{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact + newsletter */}
+          <div className="space-y-5">
+            <SectionHeading title={t.footerConnectWithUs} />
+            <address className="not-italic text-sm leading-7 text-white/65">
+              <p>{isRTL ? "الطابق الثاني، برج الصقر للأعمال" : "2nd Floor, Al Saqr Business Tower"}</p>
+              <p>{isRTL ? "شارع الشيخ زايد، المركز التجاري الثاني، دبي، الإمارات العربية المتحدة" : "Sheikh Zayed Road, Trade Centre 2, Dubai, United Arab Emirates"}</p>
+              <p className="mt-2 text-white/45">{isRTL ? "الأحد – الخميس، 08:30 – 19:00" : "Sun – Thu, 08:30 – 19:00"}</p>
+            </address>
+            <ul className="space-y-2 text-sm text-white/75">
+              {contactLinks.map((item) => (
+                <li key={item.label} className="flex items-center gap-3">
+                  <span className="text-[#B38D42]">{item.icon}</span>
+                  <a href={item.href} className="transition hover:text-[#E8D5A8]" dir="ltr">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42] [html[lang=ar]_&]:tracking-normal">{t.footerNewsletter}</p>
+              <p className="mt-2 text-sm text-white/55">{t.footerNewsletterDesc}</p>
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="mt-3 flex items-center gap-2 border-b border-white/25 pb-2 focus-within:border-[#B38D42]"
+              >
+                <input
+                  type="email"
+                  name="newsletter"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder={t.footerEmailPlaceholder}
+                  className="w-full bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
+                  required
+                />
+                <button
+                  type="submit"
+                  disabled={newsletterStatus === 'sending'}
+                  className="flex h-9 w-9 flex-none items-center justify-center text-[#B38D42] transition hover:text-[#E8D5A8] disabled:cursor-not-allowed disabled:opacity-60"
+                  aria-label={isRTL ? "اشترك في النشرة البريدية" : "Subscribe"}
+                >
+                  {newsletterStatus === 'sending' ? (
+                    <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                    </svg>
+                  ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className={`h-4 w-4 ${isRTL ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  )}
+                </button>
+              </form>
+              {newsletterFeedback && (
+                <p className={`mt-2 text-sm ${newsletterStatus === 'success' ? 'text-emerald-300' : 'text-[#E8D5A8]'}`}>
+                  {newsletterFeedback}
+                </p>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="relative mt-12 flex w-full flex-col items-center gap-5 border-t border-white/10 pt-8 pb-2 text-center text-sm text-white/60 max-lg:px-2 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:pe-24 lg:text-start">
-          <Link href={`/${lang}`} className="mx-auto flex shrink-0 cursor-pointer items-center justify-center lg:mx-0">
-            <Image src={Logo} alt={isRTL ? "الماحي للخدمات القانونية" : "Almahy Legal Services"} className="h-10 w-auto" />
-          </Link>
+        <div className="mt-14 flex flex-col items-center gap-5 border-t border-white/10 pt-8 text-center text-xs text-white/50 lg:flex-row lg:justify-between lg:pe-24 lg:text-start">
+          <p>{t.footerText}</p>
 
-          <p className="w-full max-w-md text-center lg:flex-1">{t.footerText}</p>
-
-          <div className="flex w-full flex-nowrap items-center justify-center gap-x-2 gap-y-0 text-xs text-white/70 sm:gap-x-4 sm:text-sm lg:w-auto lg:justify-end">
-            <Link href={`/${lang}/privacy`} className="shrink-0 cursor-pointer transition hover:text-[#B38D42]">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href={`/${lang}/privacy`} className="transition hover:text-[#E8D5A8]">
               {t.footerPrivacy}
             </Link>
-            <span className="shrink-0 text-white/30" aria-hidden>
-              |
-            </span>
-            <Link href={`/${lang}/terms`} className="shrink-0 cursor-pointer transition hover:text-[#B38D42]">
+            <Link href={`/${lang}/terms`} className="transition hover:text-[#E8D5A8]">
               {t.footerTerms}
             </Link>
-            <div className="relative flex shrink-0 items-center gap-1.5 ps-1 sm:gap-2 lg:border-s lg:border-white/20 lg:ps-4">
-              <Link
-                href={getLocalizedPathname(currentPath, 'en')}
-                aria-label="Switch to English"
-                aria-current={lang === 'en' ? 'true' : undefined}
-                className={`cursor-pointer rounded px-2 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
-                  lang === 'en' ? 'bg-[#B38D42] text-white' : 'bg-white/10 text-white hover:bg-white/20'
-                }`}
-              >
-                ENG
-              </Link>
-              <Link
-                href={getLocalizedPathname(currentPath, 'ar')}
-                aria-label={isRTL ? "التبديل إلى العربية" : "Switch to Arabic"}
-                aria-current={lang === 'ar' ? 'true' : undefined}
-                className={`cursor-pointer rounded px-2 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
-                  lang === 'ar' ? 'bg-[#B38D42] text-white' : 'bg-white/10 text-white hover:bg-white/20'
-                }`}
-              >
-                العربي
-              </Link>
-            </div>
+            <span className="h-3 w-px bg-white/20" aria-hidden />
+            <Link
+              href={getLocalizedPathname(currentPath, 'en')}
+              aria-label="Switch to English"
+              aria-current={lang === 'en' ? 'true' : undefined}
+              className={`font-semibold transition-colors ${lang === 'en' ? 'text-[#B38D42]' : 'hover:text-white'}`}
+            >
+              ENG
+            </Link>
+            <Link
+              href={getLocalizedPathname(currentPath, 'ar')}
+              aria-label={isRTL ? "التبديل إلى العربية" : "Switch to Arabic"}
+              aria-current={lang === 'ar' ? 'true' : undefined}
+              className={`font-semibold transition-colors ${lang === 'ar' ? 'text-[#B38D42]' : 'hover:text-white'}`}
+            >
+              العربي
+            </Link>
           </div>
         </div>
       </div>

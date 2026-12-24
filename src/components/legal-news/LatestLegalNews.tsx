@@ -26,15 +26,15 @@ export default function LatestLegalNews({ locale }: { locale: Locale }) {
     return () => controller.abort();
   }, []);
   if (unavailable) return (
-    <p role="status" className="bg-[#F1EFF0] px-4 py-6 text-center">{newsUnavailableMessage(locale)}</p>
+    <p role="status" className="bg-[#F7F4EE] px-4 py-6 text-center">{newsUnavailableMessage(locale)}</p>
   );
   if (!news.length) return null;
   const ar = locale === 'ar';
   return (
-    <section dir={ar ? 'rtl' : 'ltr'} className="border-t border-[#B38D42]/10 bg-[#F1EFF0]">
+    <section dir={ar ? 'rtl' : 'ltr'} className="border-t border-[#B38D42]/10 bg-[#F7F4EE]">
       <div className="mx-auto max-w-[1250px] px-4 py-12 md:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-2xl font-bold text-[#160A0A] md:text-3xl">{ar ? 'آخر الأخبار القانونية' : 'Latest Legal News'}</h2>
+          <h2 className="text-2xl font-bold text-[#0E1A2B] md:text-3xl">{ar ? 'آخر الأخبار القانونية' : 'Latest Legal News'}</h2>
           <Link href={`/${locale}/legal-news`} className="font-semibold text-[#9A7635] hover:underline">
             {ar ? 'عرض جميع الأخبار' : 'View All News'}
           </Link>

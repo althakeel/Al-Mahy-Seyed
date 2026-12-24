@@ -141,7 +141,7 @@ export default async function LegalServicesPage({ params }: { params: Promise<{ 
   return (
     <>
       <JsonLd id="legal-graph" data={buildLegalGraph(lang, legalAreas, additionalContent.faqs)} />
-      <main className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
+      <main className="min-h-screen bg-white text-[#0E1A2B]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
         <LegalServicesHero locale={lang} copy={copy} />
 
         <LegalPracticeNav areas={legalAreas.map(({ id, title }) => ({ id, title }))} isArabic={isArabic} />

@@ -33,7 +33,7 @@ export default async function ServicesPage({
     <>
       <ServicePageSeo locale={lang} path="/services" copy={PAGE_SEO.services} />
     <main
-      className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? "text-right" : "text-left"}`}
+      className={`min-h-screen bg-white text-[#0E1A2B] ${isArabic ? "text-right" : "text-left"}`}
       dir={isArabic ? "rtl" : "ltr"}
       lang={lang}
     >

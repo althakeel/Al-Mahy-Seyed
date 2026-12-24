@@ -56,7 +56,7 @@ function TypeIcon({ type }: { type: SearchResultType }) {
 function badgeClasses(type: SearchResultType, surface: 'dark' | 'light'): string {
   if (type === 'external') {
     return surface === 'light'
-      ? 'border-[#160A0A]/15 bg-[#160A0A]/5 text-[#160A0A]/55'
+      ? 'border-[#0E1A2B]/15 bg-[#0E1A2B]/5 text-[#0E1A2B]/55'
       : 'border-white/15 bg-white/5 text-white/55';
   }
 
@@ -86,14 +86,14 @@ export default function SearchResultItem({
 
   const cardClasses = isExternal
     ? isLight
-      ? 'border-[#160A0A]/10 bg-[#160A0A]/[0.03] hover:border-[#160A0A]/20 hover:bg-[#160A0A]/[0.05]'
-      : 'border-white/10 bg-[#160A0A]/80 hover:border-[#B38D42]/25 hover:bg-[#160A0A]'
+      ? 'border-[#0E1A2B]/10 bg-[#0E1A2B]/[0.03] hover:border-[#0E1A2B]/20 hover:bg-[#0E1A2B]/[0.05]'
+      : 'border-white/10 bg-[#0E1A2B]/80 hover:border-[#B38D42]/25 hover:bg-[#0E1A2B]'
     : isLight
-      ? 'border-[#B38D42]/20 bg-white shadow-[0_8px_24px_rgba(20,15,7,0.05)] hover:border-[#B38D42]/40 hover:shadow-[0_12px_28px_rgba(20,15,7,0.08)]'
-      : 'border-[#B38D42]/20 bg-[#160A0A] hover:border-[#B38D42]/35 hover:bg-[#160A0A]/90';
+      ? 'border-[#B38D42]/20 bg-white shadow-[0_8px_24px_rgba(14,26,43,0.05)] hover:border-[#B38D42]/40 hover:shadow-[0_12px_28px_rgba(14,26,43,0.08)]'
+      : 'border-[#B38D42]/20 bg-[#0E1A2B] hover:border-[#B38D42]/35 hover:bg-[#0E1A2B]/90';
 
-  const titleClass = isLight && !isExternal ? 'text-[#160A0A]' : 'text-white';
-  const descClass = isLight && !isExternal ? 'text-[#160A0A]/65' : 'text-white/65';
+  const titleClass = isLight && !isExternal ? 'text-[#0E1A2B]' : 'text-white';
+  const descClass = isLight && !isExternal ? 'text-[#0E1A2B]/65' : 'text-white/65';
   const cardLayout = `flex h-full min-h-[176px] flex-col p-4 ${className}`;
 
   const content = (
@@ -112,7 +112,7 @@ export default function SearchResultItem({
 
       <h2
         className={`line-clamp-2 text-base font-bold leading-snug ${titleClass}`}
-        style={{ fontFamily: isLight && !isExternal ? 'Georgia, serif' : undefined }}
+        style={{ fontFamily: isLight && !isExternal ? 'var(--font-heading)' : undefined }}
       >
         {result.title}
       </h2>

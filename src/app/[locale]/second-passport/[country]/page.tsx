@@ -194,7 +194,7 @@ export default async function SecondPassportCountryPage({
     <>
       <ServiceBreadcrumbs locale={lang} path={`/second-passport/${countryKey}`} country={content.heroTitle} />
       <JsonLd id={`country-faq-schema-${countryKey}`} data={buildFaqSchema(content.faqs.map(item => ({ question: item.q, answer: item.a })))} />
-      <div dir={isArabic ? "rtl" : "ltr"} className={`min-h-screen bg-white text-[#160A0A] ${isArabic ? "text-right" : "text-left"}`} lang={lang}>
+      <div dir={isArabic ? "rtl" : "ltr"} className={`min-h-screen bg-white text-[#0E1A2B] ${isArabic ? "text-right" : "text-left"}`} lang={lang}>
         <CountryDetailHero
           isArabic={isArabic} lang={lang}
           backLabel={isArabic ? "← العودة إلى البرامج" : "← Back to programs"}

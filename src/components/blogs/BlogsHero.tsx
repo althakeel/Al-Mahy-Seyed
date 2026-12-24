@@ -9,7 +9,7 @@ interface BlogsHeroProps {
 
 export default function BlogsHero({ isRTL, bannerUrl, bannerAlt, eyebrow, title, subtitle }: BlogsHeroProps) {
   return (
-    <section className="relative min-h-[480px] overflow-hidden bg-[#100B0B] pt-28 md:min-h-[540px] md:pt-32">
+    <section className="relative min-h-[480px] overflow-hidden bg-[#0A1422] pt-28 md:min-h-[540px] md:pt-32">
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={bannerUrl}
@@ -22,10 +22,10 @@ export default function BlogsHero({ isRTL, bannerUrl, bannerAlt, eyebrow, title,
         />
       </div>
       <div
-        className={`absolute inset-0 ${isRTL ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/88 via-[#160A0A]/72 to-[#160A0A]/25`}
+        className={`absolute inset-0 ${isRTL ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/88 via-[#0E1A2B]/72 to-[#0E1A2B]/25`}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-[#100B0B]/18" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#0A1422]/18" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-14 md:px-8 md:pb-16">
         <div className={`max-w-2xl ${isRTL ? 'mr-0 ml-auto text-right' : 'text-left'}`}>
@@ -35,7 +35,7 @@ export default function BlogsHero({ isRTL, bannerUrl, bannerAlt, eyebrow, title,
           </div>
           <h1
             className="text-3xl font-bold leading-tight text-white md:text-4xl lg:text-[2.75rem]"
-            style={{ fontFamily: 'Georgia, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {title}
           </h1>

@@ -27,13 +27,13 @@ export default function AboutCtaSection({
   const isArabic = locale === 'ar';
 
   return (
-    <section className="mb-6 border-t border-[#B38D42]/15 bg-[#F1EFF0] py-10 md:mb-8 md:py-12">
+    <section className="mb-6 border-t border-[#B38D42]/15 bg-[#F7F4EE] py-10 md:mb-8 md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className={`max-w-3xl ${isArabic ? 'ml-auto text-right' : 'mx-auto text-center'}`}>
-          <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl" style={{ fontFamily: 'Georgia, serif' }}>
+          <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl" style={{ fontFamily: 'var(--font-heading)' }}>
             {title}
           </h2>
-          <p className={`mt-3 max-w-2xl text-sm leading-7 text-[#160A0A]/70 md:text-[15px] ${isArabic ? '' : 'mx-auto'}`}>
+          <p className={`mt-3 max-w-2xl text-sm leading-7 text-[#0E1A2B]/70 md:text-[15px] ${isArabic ? '' : 'mx-auto'}`}>
             {description}
           </p>
           <div
@@ -49,7 +49,7 @@ export default function AboutCtaSection({
             </Link>
             <a
               href="tel:+971504096028"
-              className="hero-btn-glow-outline inline-flex h-[52px] max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#160A0A] transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
+              className="hero-btn-glow-outline inline-flex h-[52px] max-sm:w-full max-sm:justify-center cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0E1A2B] transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
             >
               {callLabel}
               <ArrowIcon className={`h-4 w-4 text-[#B38D42] ${isArabic ? 'rotate-180' : ''}`} />

@@ -37,8 +37,8 @@ function isNavLinkActive(pathname: string | null, href: string, exact = false) {
 }
 
 function navLinkClass(isActive: boolean) {
-  return `text-xs font-medium transition-colors whitespace-nowrap lg:text-sm ${
-    isActive ? 'text-[#B38D42]' : 'text-white hover:text-[#B38D42]'
+  return `relative py-2 text-[13px] font-medium tracking-[0.02em] transition-colors whitespace-nowrap after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:bg-[#B38D42] after:transition-transform after:duration-300 ${
+    isActive ? 'text-[#E8D5A8] after:scale-x-100' : 'text-white/90 hover:text-white after:scale-x-0 hover:after:scale-x-100'
   }`;
 }
 
@@ -282,6 +282,8 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
     return () => window.removeEventListener('click', closeMenu);
   }, [accountMenuOpen]);
 
+  const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
+
   const navLinks = [
     { href: `/${lang}`, label: t.home, exact: true },
     { href: `/${lang}/services`, label: t.ourServices },
@@ -297,8 +299,8 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
   const languageButtonClass = (active: boolean) =>
     active
-      ? 'bg-[#B38D42]/25 text-[#B38D42]'
-      : 'text-[#E8D5A8]/55 hover:bg-[#241212] hover:text-[#B38D42]';
+      ? 'text-[#B38D42] underline decoration-[#B38D42] underline-offset-[6px]'
+      : 'text-white/60 hover:text-white';
 
   return (
     <>
@@ -307,29 +309,55 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
         setMobileMenuOpen(false);
         hamburger.current?.focus();
       }
-    }} className="fixed top-0 z-[170] flex w-full justify-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    }} className="fixed top-0 z-[170] w-full" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      {/* Utility bar — international-firm style contact strip */}
       <div
-        className={`
-          w-full max-w-[1250px] px-4 md:px-8 transition-all duration-300
-          border border-white/20
-          shadow-xl text-white
-          rounded-b-[18px]
-          bg-gradient-to-r from-[#160A0A] via-[#160A0A] to-[#160A0A]
-          backdrop-blur-2xl bg-opacity-60
-        `}
-        style={{ WebkitBackdropFilter: 'blur(16px) saturate(140%)', backdropFilter: 'blur(16px) saturate(140%)' }}
+        className={`hidden overflow-hidden bg-[#0A1422] text-[11.5px] text-white/70 transition-[max-height,opacity] duration-300 lg:block ${
+          isScrolled || !isHomePage ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
+        }`}
       >
-        <div className="flex items-center justify-between py-2 md:py-2.5">
-          {/* Logo always on the left */}
+        <div className="ed-container flex h-9 items-center justify-between gap-6 border-b border-white/10">
+          <p className="flex items-center gap-2 tracking-wide">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B38D42]" aria-hidden />
+            {lang === 'ar'
+              ? 'الأحد – الخميس، 08:30 – 19:00 · برج الصقر للأعمال، شارع الشيخ زايد، دبي'
+              : 'Sun – Thu, 08:30 – 19:00 · Al Saqr Business Tower, Sheikh Zayed Road, Dubai'}
+          </p>
+          <div className="flex items-center gap-5">
+            <a href="tel:+97142648831" className="transition-colors hover:text-[#B38D42]" dir="ltr">+971 4 264 8831</a>
+            <span className="h-3 w-px bg-white/20" aria-hidden />
+            <a href="mailto:info@almahy.com" className="transition-colors hover:text-[#B38D42]">info@almahy.com</a>
+            <span className="h-3 w-px bg-white/20" aria-hidden />
+            <a
+              href="https://wa.me/971504096028"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E8D5A8] transition-colors hover:text-[#B38D42]"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className={`w-full text-white transition-all duration-300 ${
+          isScrolled || !isHomePage
+            ? 'border-b border-[#B38D42]/25 bg-[#0E1A2B]/[0.97] shadow-[0_10px_30px_rgba(8,16,30,0.35)]'
+            : 'border-b border-white/10 bg-gradient-to-b from-[#0A1422]/80 to-[#0A1422]/0'
+        }`}
+        style={{ WebkitBackdropFilter: 'blur(14px) saturate(140%)', backdropFilter: 'blur(14px) saturate(140%)' }}
+      >
+        <div className="ed-container flex items-center justify-between gap-6 py-2.5 md:py-3">
           <Link
             href={`/${lang}`}
-            className={`flex items-center gap-2 md:gap-3 cursor-pointer ${lang === 'ar' ? 'order-1' : 'order-1'}`}
+            className="order-1 flex shrink-0 cursor-pointer items-center gap-2 md:gap-3"
           >
-            <Image src={Logo} alt="Almahy Legal Services Logo" width={150} height={100} className="h-10 w-auto object-contain sm:h-11 md:h-[55px] md:w-[150px]" priority />
+            <Image src={Logo} alt="Almahy Legal Services Logo" width={150} height={100} className="h-10 w-auto object-contain sm:h-11 md:h-[52px] md:w-[150px]" priority />
           </Link>
 
           {/* Center: Navigation Links */}
-          <div className={`hidden xl:flex items-center gap-5 order-2 ${lang === 'ar' ? 'justify-end' : 'justify-start'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <div className={`order-2 hidden items-center gap-6 xl:flex 2xl:gap-8 ${lang === 'ar' ? 'justify-end' : 'justify-start'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             {visibleNavLinks.map((link) => link.href === `/${lang}/services` ? (
               <ServicesNavigation key={'services-' + pathname} locale={lang} pathname={pathname} />
             ) : (
@@ -346,9 +374,9 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
           {/* Right: Search, Language Switcher, Account */}
           <div className={`flex items-center gap-2 md:gap-3 lg:gap-4 ${lang === 'ar' ? 'order-3' : 'order-3'}`}>
-            <SiteSearch locale={lang} variant="navbar" accentColor={NAV_ACCENT} className="cursor-pointer [&:has(form)]:absolute [&:has(form)]:end-5 [&:has(form)]:top-full [&:has(form)]:mt-2 [&:has(form)]:rounded-xl [&:has(form)]:bg-[#160A0A] [&:has(form)]:p-2"/>
+            <SiteSearch locale={lang} variant="navbar" accentColor={NAV_ACCENT} className="cursor-pointer [&:has(form)]:absolute [&:has(form)]:end-5 [&:has(form)]:top-full [&:has(form)]:mt-2 [&:has(form)]:rounded-xl [&:has(form)]:bg-[#0E1A2B] [&:has(form)]:p-2"/>
 
-            <div className="hidden xl:flex items-center rounded-full border border-[#B38D42] bg-[#170C0C]/95 p-1 backdrop-blur">
+            <div className="hidden xl:flex items-center gap-0.5 border-s border-white/15 ps-3">
               <button
                 onClick={() => switchLanguage('en')}
                 className={`px-3 py-1.5 text-xs cursor-pointer font-semibold rounded-full transition-all ${languageButtonClass(lang === 'en')}`}
@@ -379,18 +407,18 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                   }}
                   className="font-bold px-4 py-2.5 md:py-3 rounded-full text-xs md:text-sm transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-lg hover:shadow-xl"
                   style={{
-                    backgroundColor: '#231111',
+                    backgroundColor: '#16243A',
                     color: '#E8D5A8',
                     border: '1px solid rgba(179, 141, 66, 0.45)',
                     boxShadow: '0 6px 16px rgba(0,0,0,0.35)'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#2A1414';
+                    e.currentTarget.style.backgroundColor = '#1C2C44';
                     e.currentTarget.style.borderColor = '#B38D42';
                     e.currentTarget.style.boxShadow = '0 8px 20px rgba(0,0,0,0.45)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = '#231111';
+                    e.currentTarget.style.backgroundColor = '#16243A';
                     e.currentTarget.style.borderColor = 'rgba(179, 141, 66, 0.45)';
                     e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.35)';
                   }}
@@ -415,7 +443,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
                 {accountMenuOpen ? (
                   <div
-                    className="absolute end-0 top-[calc(100%-2px)] w-56 overflow-hidden rounded-2xl border border-[#B38D42]/40 bg-[#1A0D0D]/95 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+                    className="absolute end-0 top-[calc(100%-2px)] w-56 overflow-hidden rounded-2xl border border-[#B38D42]/40 bg-[#111E31]/95 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
                     onClick={(event) => event.stopPropagation()}
                   >
                     <button
@@ -424,7 +452,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                         setAccountMenuOpen(false);
                         router.push(`/${lang}/profile`);
                       }}
-                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#F0D4D2] transition-colors hover:bg-[#2A1414]"
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#E9E2D3] transition-colors hover:bg-[#1C2C44]"
                     >
                       <span>{lang === 'ar' ? 'الملف الشخصي' : 'Profile'}</span>
                       <span className="text-[#B38D42]/60">/</span>
@@ -435,7 +463,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                         setAccountMenuOpen(false);
                         router.push(`/${lang}/dashboard`);
                       }}
-                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#F0D4D2] transition-colors hover:bg-[#2A1414]"
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#E9E2D3] transition-colors hover:bg-[#1C2C44]"
                     >
                       <span>{lang === 'ar' ? 'لوحة التحكم' : 'Dashboard'}</span>
                       <span className="text-[#B38D42]/60">/</span>
@@ -443,7 +471,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                     <button
                       type="button"
                       onClick={() => void handleLogout()}
-                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#E8D5A8] transition-colors hover:bg-[#341313]"
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#E8D5A8] transition-colors hover:bg-[#1C2C44]"
                     >
                       <span>{lang === 'ar' ? 'تسجيل الخروج' : 'Logout'}</span>
                       <span className="text-[#B38D42]/60">/</span>
@@ -453,10 +481,17 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
               </div>
             ) : null}
 
+            <Link
+              href={`/${lang}/contact`}
+              className="ed-btn ed-btn-gold hidden !min-h-[44px] !px-5 !text-[11px] min-[1360px]:inline-flex"
+            >
+              {lang === 'ar' ? 'احجز استشارة' : 'Book a Consultation'}
+            </Link>
+
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-lg hover:bg-gray-800 transition-colors"
+              className="xl:hidden p-2 rounded-md border border-white/15 hover:border-[#B38D42] transition-colors"
               ref={hamburger}
               aria-expanded={mobileMenuOpen}
               aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
@@ -475,7 +510,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div id="mobile-navigation" className="xl:hidden [scrollbar-width:thin] [scrollbar-color:#B38D42_transparent] overscroll-contain max-h-[calc(100dvh-80px)] overflow-y-auto backdrop-blur-lg border-t -mx-4 px-4" style={{backgroundColor: `rgba(24, 24, 24, ${isScrolled ? 0.95 : 0.85})`, borderTopColor: `rgba(128, 128, 128, ${isScrolled ? 1 : 0.5})`}}>
+          <div id="mobile-navigation" className="xl:hidden [scrollbar-width:thin] [scrollbar-color:#B38D42_transparent] overscroll-contain max-h-[calc(100dvh-80px)] overflow-y-auto backdrop-blur-lg border-t px-5 md:px-10" style={{backgroundColor: 'rgba(10, 20, 34, 0.97)', borderTopColor: 'rgba(179, 141, 66, 0.3)'}}>
             <div className="py-3 space-y-2">
               {visibleNavLinks.map((link) => link.href === `/${lang}/services` ? (
                 <ServicesNavigation key={'services-' + pathname} locale={lang} pathname={pathname} mobile onNavigate={() => setMobileMenuOpen(false)} />
@@ -510,6 +545,13 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                   العربي
                 </button>
               </div>
+              <Link
+                href={`/${lang}/contact`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="ed-btn ed-btn-gold mt-3 w-full"
+              >
+                {lang === 'ar' ? 'احجز استشارة' : 'Book a Consultation'}
+              </Link>
               {currentUser ? (
                 <button
                   type="button"
@@ -517,9 +559,9 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                     setMobileMenuOpen(false);
                     router.push(`/${lang}/dashboard`);
                   }}
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center text-sm font-bold text-[#F0D4D2] transition-all duration-200 shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center text-sm font-bold text-[#E9E2D3] transition-all duration-200 shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
                   style={{
-                    backgroundColor: '#231111',
+                    backgroundColor: '#16243A',
                     border: '1px solid rgba(179, 141, 66, 0.85)',
                     color: '#E8D5A8',
                   }}
@@ -547,7 +589,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                       setMobileMenuOpen(false);
                       router.push(`/${lang}/profile`);
                     }}
-                    className="block w-full rounded-xl border px-4 py-2.5 text-left text-sm font-semibold text-[#F0D4D2] transition-colors hover:bg-[#241212]"
+                    className="block w-full rounded-xl border px-4 py-2.5 text-left text-sm font-semibold text-[#E9E2D3] transition-colors hover:bg-[#18273D]"
                     style={{ borderColor: 'rgba(179, 141, 66, 0.85)' }}
                   >
                     {lang === 'ar' ? 'الملف الشخصي' : 'Profile'}
@@ -558,7 +600,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                       setMobileMenuOpen(false);
                       void handleLogout();
                     }}
-                    className="block w-full rounded-xl border px-4 py-2.5 text-left text-sm font-semibold text-[#E8D5A8] transition-colors hover:bg-[#241212]"
+                    className="block w-full rounded-xl border px-4 py-2.5 text-left text-sm font-semibold text-[#E8D5A8] transition-colors hover:bg-[#18273D]"
                     style={{ borderColor: 'rgba(179, 141, 66, 0.85)' }}
                   >
                     {lang === 'ar' ? 'تسجيل الخروج' : 'Logout'}
@@ -577,12 +619,12 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
         onClick={() => setAuthModalOpen(false)}
       >
         <div
-          className="w-full max-w-3xl flex rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(22,10,10,0.35)]"
+          className="w-full max-w-3xl flex rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(14,26,43,0.35)]"
           onClick={(e) => e.stopPropagation()}
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
         >
           {/* Left: Red Gradient Brand Side */}
-          <div className="hidden md:flex w-1/2 bg-gradient-to-br from-[#DE3B34] to-[#9B0F09] p-14 flex-col justify-center items-center text-center text-white relative">
+          <div className="hidden md:flex w-1/2 bg-gradient-to-br from-[#B38D42] to-[#7A5C28] p-14 flex-col justify-center items-center text-center text-white relative">
             <div className="mb-16 px-2 py-4">
               <Image src={Logo} alt="Almahy Logo" width={160} height={60} className="object-contain" />
             </div>
@@ -596,7 +638,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
           <div className="w-full md:w-1/2 bg-white p-8 md:p-10 relative">
             <button
               type="button"
-              className="absolute top-3 right-3 md:hidden text-slate-500 hover:text-[#160A0A] text-2xl leading-none"
+              className="absolute top-3 right-3 md:hidden text-slate-500 hover:text-[#0E1A2B] text-2xl leading-none"
               onClick={() => setAuthModalOpen(false)}
               aria-label="Close"
             >
@@ -624,14 +666,14 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
             <input
               type="text"
               placeholder={authText.contact}
-              className="w-full rounded-xl border-2 border-[#CECDCB] bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 placeholder:font-medium outline-none transition-all focus:border-[#DE3B34] focus:shadow-[0_0_0_3px_rgba(222,59,52,0.1)]"
+              className="w-full rounded-xl border-2 border-[#DDD6C8] bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 placeholder:font-medium outline-none transition-all focus:border-[#B38D42] focus:shadow-[0_0_0_3px_rgba(179,141,66,0.1)]"
               value={authContact}
               onChange={(e) => setAuthContact(e.target.value)}
             />
             <input
               type="password"
               placeholder={authText.password}
-              className="w-full rounded-xl border-2 border-[#CECDCB] bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 placeholder:font-medium outline-none transition-all focus:border-[#DE3B34] focus:shadow-[0_0_0_3px_rgba(222,59,52,0.1)]"
+              className="w-full rounded-xl border-2 border-[#DDD6C8] bg-white px-4 py-3.5 text-slate-900 placeholder:text-slate-400 placeholder:font-medium outline-none transition-all focus:border-[#B38D42] focus:shadow-[0_0_0_3px_rgba(179,141,66,0.1)]"
               value={authPassword}
               onChange={(e) => setAuthPassword(e.target.value)}
             />
@@ -643,12 +685,12 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full rounded-xl py-3.5 font-bold text-white transition-all duration-200 disabled:opacity-70 shadow-[0_8px_18px_rgba(22,10,10,0.25)] hover:shadow-[0_10px_22px_rgba(22,10,10,0.32)]"
+              className="w-full rounded-xl py-3.5 font-bold text-white transition-all duration-200 disabled:opacity-70 shadow-[0_8px_18px_rgba(14,26,43,0.25)] hover:shadow-[0_10px_22px_rgba(14,26,43,0.32)]"
               style={{
-                backgroundColor: '#DE3B34'
+                backgroundColor: '#B38D42'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#C93028'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#DE3B34'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#9A7635'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#B38D42'}
             >
               {authLoading ? (lang === 'ar' ? 'جارٍ المعالجة...' : 'Processing...') : authText.login}
             </button>
@@ -658,7 +700,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                 void runGoogleSignIn();
               }}
               disabled={authLoading}
-              className="w-full rounded-xl border-2 border-[#CECDCB] bg-white py-3 font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2"
+              className="w-full rounded-xl border-2 border-[#DDD6C8] bg-white py-3 font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.4l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12S6.8 21.5 12 21.5c6.9 0 9.2-4.8 9.2-7.3 0-.5-.1-.9-.1-1.3H12z"/>
@@ -671,7 +713,7 @@ export default function Navbar({ locale: localeProp }: NavbarProps) {
                 void runAuthAction('register');
               }}
               disabled={authLoading}
-              className="w-full rounded-xl border-2 border-[#DE3B34] bg-white py-3 font-bold text-[#DE3B34] hover:bg-[#FFB6B6]/20 transition-all"
+              className="w-full rounded-xl border-2 border-[#B38D42] bg-white py-3 font-bold text-[#B38D42] hover:bg-[#E8D5A8]/20 transition-all"
             >
               {authText.register}
             </button>

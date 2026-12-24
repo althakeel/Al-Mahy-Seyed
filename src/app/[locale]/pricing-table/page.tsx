@@ -655,7 +655,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const isArabic = lang === "ar";
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#100B0B] max-lg:overflow-x-hidden">
+    <main className="min-h-screen overflow-x-hidden bg-[#0A1422] max-lg:overflow-x-hidden">
       <PricingHero
         isArabic={isArabic}
         title={isArabic ? "باقات خدماتنا" : "Legal Service Packages"}

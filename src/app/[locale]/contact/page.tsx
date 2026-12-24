@@ -99,7 +99,7 @@ export default async function ContactPage({
           },
         ])}
       />
-    <main dir={dir} className="bg-[#100B0B] text-white">
+    <main dir={dir} className="bg-[#0A1422] text-white">
       <ContactHero
         isArabic={isAr}
         eyebrow={isAr ? "تواصل معنا" : "Contact"}

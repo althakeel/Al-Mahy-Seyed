@@ -32,7 +32,7 @@ export default function CorporateServicesHero({
   secondaryHref,
 }: CorporateServicesHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-28 text-white md:pt-32">
+    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#0A1422] pt-28 text-white md:pt-32">
       <div className="absolute inset-0 md:hidden">
         <Image
           src="/assets/services/corporate-team.webp"
@@ -53,12 +53,12 @@ export default function CorporateServicesHero({
           sizes="52vw"
         />
         <div
-          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/95 via-[#100B0B]/70 to-transparent`}
+          className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/95 via-[#0A1422]/70 to-transparent`}
           aria-hidden="true"
         />
       </div>
       <div
-        className={`absolute inset-0 hidden md:block ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/92 via-[#160A0A]/80 to-transparent`}
+        className={`absolute inset-0 hidden md:block ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/92 via-[#0E1A2B]/80 to-transparent`}
         aria-hidden="true"
       />
 
@@ -71,7 +71,7 @@ export default function CorporateServicesHero({
 
           <h1
             className="text-3xl font-bold leading-[1.08] text-white md:text-4xl lg:text-[2.85rem]"
-            style={{ fontFamily: 'Georgia, serif' }}
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {title}
           </h1>
@@ -81,7 +81,7 @@ export default function CorporateServicesHero({
             {highlights.map((item) => (
               <div
                 key={item}
-                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#160A0A]/55 px-4 py-3 backdrop-blur-sm ${
+                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#0E1A2B]/55 px-4 py-3 backdrop-blur-sm ${
                   isArabic ? 'flex-row-reverse text-right' : ''
                 }`}
               >

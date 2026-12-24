@@ -49,7 +49,7 @@ export default function LegalPracticeNav({ areas, isArabic }: LegalPracticeNavPr
     <nav
       aria-label={isArabic ? 'مجالات الممارسة' : 'Practice areas'}
       id="legal-practice-areas"
-      className="scroll-mt-24 sticky top-14 lg:top-20 z-30 border-b border-[#B38D42]/15 bg-[#F1EFF0]/95 backdrop-blur-md"
+      className="scroll-mt-24 sticky top-14 lg:top-20 z-30 border-b border-[#B38D42]/15 bg-[#F7F4EE]/95 backdrop-blur-md"
     >
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div
@@ -68,7 +68,7 @@ export default function LegalPracticeNav({ areas, isArabic }: LegalPracticeNavPr
                 className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-200 ${
                   isActive
                     ? 'border-[#B38D42] bg-[#876224] text-white shadow-[0_4px_14px_rgba(179,141,66,0.35)]'
-                    : 'border-transparent bg-white/70 text-[#160A0A]/65 hover:border-[#B38D42]/35 hover:bg-white hover:text-[#B38D42]'
+                    : 'border-transparent bg-white/70 text-[#0E1A2B]/65 hover:border-[#B38D42]/35 hover:bg-white hover:text-[#B38D42]'
                 }`}
               >
                 {area.id === 'arbitration'

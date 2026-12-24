@@ -46,32 +46,32 @@ export async function POST(request: Request) {
       invitationType === 'invite'
         ? locale === 'ar'
           ? `
-            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #160A0A; direction: rtl; text-align: right;">
+            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #0E1A2B; direction: rtl; text-align: right;">
               <h2 style="margin: 0 0 12px;">دعوة للوصول إلى لوحة الإدارة</h2>
               <p>مرحباً،</p>
               <p>تمت دعوتك لطلب الوصول إلى لوحة الإدارة.</p>
               <p>قم بإنشاء حساب أو تسجيل الدخول باستخدام نفس البريد من الرابط التالي:</p>
               <p>
-                <a href="${loginUrl}" style="color: #DE3B34; font-weight: 700;">${loginUrl}</a>
+                <a href="${loginUrl}" style="color: #B38D42; font-weight: 700;">${loginUrl}</a>
               </p>
               <p>بعد تسجيل الدخول، سيظهر طلبك بانتظار موافقة المدير.</p>
             </div>
           `
           : `
-            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #160A0A;">
+            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #0E1A2B;">
               <h2 style="margin: 0 0 12px;">Invitation to access admin panel</h2>
               <p>Hello,</p>
               <p>You are invited to request access to the admin panel.</p>
               <p>Create an account or sign in with this same email using the link below:</p>
               <p>
-                <a href="${loginUrl}" style="color: #DE3B34; font-weight: 700;">${loginUrl}</a>
+                <a href="${loginUrl}" style="color: #B38D42; font-weight: 700;">${loginUrl}</a>
               </p>
               <p>After login, your request will appear for admin approval.</p>
             </div>
           `
         : locale === 'ar'
           ? `
-            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #160A0A; direction: rtl; text-align: right;">
+            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #0E1A2B; direction: rtl; text-align: right;">
               <h2 style="margin: 0 0 12px;">تمت الموافقة على الوصول</h2>
               <p>مرحباً،</p>
               <p>تمت الموافقة على بريدك الإلكتروني للوصول إلى لوحة الإدارة.</p>
@@ -79,13 +79,13 @@ export async function POST(request: Request) {
               ${password ? `<p><strong>كلمة المرور:</strong> ${password}</p>` : ''}
               <p>
                 يمكنك تسجيل الدخول من هنا:
-                <a href="${loginUrl}" style="color: #DE3B34; font-weight: 700;">${loginUrl}</a>
+                <a href="${loginUrl}" style="color: #B38D42; font-weight: 700;">${loginUrl}</a>
               </p>
               <p>شكراً لك.</p>
             </div>
           `
           : `
-            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #160A0A;">
+            <div style="font-family: Arial, sans-serif; line-height: 1.7; color: #0E1A2B;">
               <h2 style="margin: 0 0 12px;">Access Approved</h2>
               <p>Hello,</p>
               <p>Your email has been approved to access the admin panel.</p>
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
               ${password ? `<p><strong>Password:</strong> ${password}</p>` : ''}
               <p>
                 You can log in here:
-                <a href="${loginUrl}" style="color: #DE3B34; font-weight: 700;">${loginUrl}</a>
+                <a href="${loginUrl}" style="color: #B38D42; font-weight: 700;">${loginUrl}</a>
               </p>
               <p>Thank you.</p>
             </div>

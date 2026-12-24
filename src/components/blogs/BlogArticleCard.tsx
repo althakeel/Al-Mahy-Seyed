@@ -45,7 +45,7 @@ export default function BlogArticleCard({
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-[16px] border border-[#B38D42]/20 bg-white shadow-[0_8px_24px_rgba(20,15,7,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B38D42]/40 hover:shadow-[0_14px_32px_rgba(20,15,7,0.08)] ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-[16px] border border-[#B38D42]/20 bg-white shadow-[0_8px_24px_rgba(14,26,43,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B38D42]/40 hover:shadow-[0_14px_32px_rgba(14,26,43,0.08)] ${className}`}
     >
       <Link href={href} className="block w-full overflow-hidden">
         <img
@@ -64,8 +64,8 @@ export default function BlogArticleCard({
       >
         <Link href={href}>
           <h3
-            className="mb-2 line-clamp-2 text-base font-bold leading-snug text-[#160A0A] transition-colors group-hover:text-[#9A7635] md:text-[17px]"
-            style={{ fontFamily: 'Georgia, serif' }}
+            className="mb-2 line-clamp-2 text-base font-bold leading-snug text-[#0E1A2B] transition-colors group-hover:text-[#9A7635] md:text-[17px]"
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             {cardTitle}
           </h3>
@@ -74,7 +74,7 @@ export default function BlogArticleCard({
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{categoryLabel ? `${categoryLabel} · ` : ''}{blog.date}</p>
         <div className={`mb-3 h-px w-8 bg-[#B38D42] ${isRTL ? 'ml-auto' : ''}`} aria-hidden="true" />
 
-        <div className="mb-4 flex-1 text-sm leading-relaxed text-[#160A0A]/65">
+        <div className="mb-4 flex-1 text-sm leading-relaxed text-[#0E1A2B]/65">
           <FormattedText text={cardShortDescription} compact />
         </div>
 

@@ -190,7 +190,7 @@ export default async function SecondPassportPage({
       <ServicePageSeo locale={lang} path="/second-passport" copy={PAGE_SEO.secondPassport} />
     <main
       dir={isArabic ? 'rtl' : 'ltr'}
-      className={`min-h-screen bg-[#F1EFF0] text-[#160A0A] ${isArabic ? 'text-right' : 'text-left'}`}
+      className={`min-h-screen bg-[#F7F4EE] text-[#0E1A2B] ${isArabic ? 'text-right' : 'text-left'}`}
     >
       <SecondPassportHero
         isArabic={isArabic}

@@ -58,27 +58,27 @@ export default function ContactForm({
   const [topic, setTopic] = useState(copy.topics[0]);
 
   const inputClass = light
-    ? "w-full rounded-lg border border-[#160A0A]/15 bg-[#f7f4f1] px-4 py-3 text-[#160A0A] placeholder:text-[#160A0A]/40 outline-none transition focus:border-[#B38D42] focus:bg-white"
-    : "w-full rounded-lg border border-[#B38D42]/20 bg-[#100B0B]/60 px-4 py-3 text-white placeholder:text-white/40 outline-none transition focus:border-[#B38D42] focus:bg-[#100B0B]/80 focus:ring-1 focus:ring-[#B38D42]/25";
+    ? "w-full rounded-lg border border-[#0E1A2B]/15 bg-[#f7f4f1] px-4 py-3 text-[#0E1A2B] placeholder:text-[#0E1A2B]/40 outline-none transition focus:border-[#B38D42] focus:bg-white"
+    : "w-full rounded-lg border border-[#B38D42]/20 bg-[#0A1422]/60 px-4 py-3 text-white placeholder:text-white/40 outline-none transition focus:border-[#B38D42] focus:bg-[#0A1422]/80 focus:ring-1 focus:ring-[#B38D42]/25";
 
   const labelClass = light
     ? "space-y-1.5 text-sm font-medium text-[#3f3832]"
     : "space-y-1.5 text-sm font-medium text-white/80";
 
   const selectBtnClass = light
-    ? "cursor-pointer border-[#160A0A]/15 bg-[#f7f4f1] text-[#160A0A] hover:bg-white"
-    : "cursor-pointer border-[#B38D42]/20 bg-[#100B0B]/60 text-white hover:bg-[#100B0B]/80";
+    ? "cursor-pointer border-[#0E1A2B]/15 bg-[#f7f4f1] text-[#0E1A2B] hover:bg-white"
+    : "cursor-pointer border-[#B38D42]/20 bg-[#0A1422]/60 text-white hover:bg-[#0A1422]/80";
 
   const menuClass = light
-    ? "border-[#160A0A]/10 bg-white shadow-xl"
-    : "border-[#B38D42]/20 bg-[#100B0B] shadow-2xl shadow-black/50";
+    ? "border-[#0E1A2B]/10 bg-white shadow-xl"
+    : "border-[#B38D42]/20 bg-[#0A1422] shadow-2xl shadow-black/50";
 
   const menuItemIdle = light
     ? "cursor-pointer text-[#3f3832] hover:bg-[#f7f4f1]"
     : "cursor-pointer text-white/80 hover:bg-white/5";
 
   const menuItemActive = light
-    ? "cursor-pointer bg-[#B38D42]/10 text-[#160A0A]"
+    ? "cursor-pointer bg-[#B38D42]/10 text-[#0E1A2B]"
     : "cursor-pointer bg-[#B38D42]/15 text-white";
 
   useEffect(() => {
@@ -140,13 +140,13 @@ export default function ContactForm({
         hideHeader
           ? ""
           : light
-            ? "rounded-2xl border border-[#160A0A]/10 bg-white p-7 sm:p-8"
+            ? "rounded-2xl border border-[#0E1A2B]/10 bg-white p-7 sm:p-8"
             : "rounded-2xl border border-white/10 bg-white/[0.03] p-7 sm:p-8"
       }
     >
       {!hideHeader ? (
         <div className="mb-6">
-          <h2 className={`text-xl font-semibold ${light ? "text-[#160A0A]" : "text-white"}`}>
+          <h2 className={`text-xl font-semibold ${light ? "text-[#0E1A2B]" : "text-white"}`}>
             {t.sendMessage}
           </h2>
           <p className={`mt-1.5 text-sm ${light ? "text-[#6b625a]" : "text-white/60"}`}>
@@ -181,7 +181,7 @@ export default function ContactForm({
                 <svg
                   viewBox="0 0 24 24"
                   className={`h-3.5 w-3.5 flex-none transition-transform ${countryOpen ? "rotate-180" : ""} ${
-                    light ? "text-[#160A0A]/45" : "text-white/50"
+                    light ? "text-[#0E1A2B]/45" : "text-white/50"
                   }`}
                   fill="none"
                   stroke="currentColor"
@@ -202,8 +202,8 @@ export default function ContactForm({
                       placeholder={isAr ? "ابحث عن دولة..." : "Search country..."}
                       className={
                         light
-                          ? "w-full rounded-md border border-[#160A0A]/15 bg-[#f7f4f1] px-3 py-2 text-sm text-[#160A0A] outline-none focus:border-[#B38D42]"
-                          : "w-full rounded-md border border-[#B38D42]/20 bg-[#100B0B]/60 px-3 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:border-[#B38D42]"
+                          ? "w-full rounded-md border border-[#0E1A2B]/15 bg-[#f7f4f1] px-3 py-2 text-sm text-[#0E1A2B] outline-none focus:border-[#B38D42]"
+                          : "w-full rounded-md border border-[#B38D42]/20 bg-[#0A1422]/60 px-3 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:border-[#B38D42]"
                       }
                     />
                   </div>
@@ -224,13 +224,13 @@ export default function ContactForm({
                             }`}
                           >
                             <span className="flex-1 truncate">{c.name}</span>
-                            <span className={light ? "text-[#160A0A]/45" : "text-white/50"}>{c.dial}</span>
+                            <span className={light ? "text-[#0E1A2B]/45" : "text-white/50"}>{c.dial}</span>
                           </button>
                         </li>
                       );
                     })}
                     {filteredCountries.length === 0 && (
-                      <li className={`px-3 py-3 text-center text-sm ${light ? "text-[#160A0A]/40" : "text-white/40"}`}>
+                      <li className={`px-3 py-3 text-center text-sm ${light ? "text-[#0E1A2B]/40" : "text-white/40"}`}>
                         {isAr ? "لا توجد نتائج" : "No results"}
                       </li>
                     )}
@@ -264,7 +264,7 @@ export default function ContactForm({
               <svg
                 viewBox="0 0 24 24"
                 className={`h-4 w-4 flex-none transition-transform ${topicOpen ? "rotate-180" : ""} ${
-                  light ? "text-[#160A0A]/45" : "text-white/50"
+                  light ? "text-[#0E1A2B]/45" : "text-white/50"
                 }`}
                 fill="none"
                 stroke="currentColor"

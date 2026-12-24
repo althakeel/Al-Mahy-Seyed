@@ -27,7 +27,7 @@ export default function LegalServicesHero({ locale, copy }: LegalServicesHeroPro
     ? ['خبرة قانونية في دولة الإمارات', 'استشارات بسرية تامة', 'دعم مصمم وفق احتياجاتك']
     : ['UAE Legal Expertise', 'Confidential Consultation', 'Personalised Support'];
   return (
-    <section className="relative min-h-[420px] overflow-hidden bg-[#100B0B] pt-28 text-white md:min-h-[480px] md:pt-32">
+    <section className="relative min-h-[420px] overflow-hidden bg-[#0A1422] pt-28 text-white md:min-h-[480px] md:pt-32">
       <Image
         src={LEGAL_SERVICES_HERO_BG}
         alt=""
@@ -39,10 +39,10 @@ export default function LegalServicesHero({ locale, copy }: LegalServicesHeroPro
       <div
         className={`absolute inset-0 ${
           isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'
-        } from-[#100B0B]/92 via-[#160A0A]/78 to-[#160A0A]/25`}
+        } from-[#0A1422]/92 via-[#0E1A2B]/78 to-[#0E1A2B]/25`}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-[#100B0B]/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#0A1422]/20" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-14 md:px-8 md:pb-16">
         <ServiceBreadcrumbs locale={locale} path="/legal-services" hero />
@@ -57,7 +57,7 @@ export default function LegalServicesHero({ locale, copy }: LegalServicesHeroPro
 
             <h1
               className="max-w-3xl text-3xl font-bold leading-tight text-balance text-white md:text-4xl lg:text-[2.85rem]"
-              style={{ fontFamily: 'Georgia, serif' }}
+              style={{ fontFamily: 'var(--font-heading)' }}
             >
               {isArabic ? 'خدمات قانونية متخصصة في دبي' : 'Professional Legal Services in Dubai'}
             </h1>

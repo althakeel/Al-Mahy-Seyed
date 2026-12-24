@@ -235,7 +235,7 @@ export default async function CorporateServicesPage({
   return (
     <>
       <ServicePageSeo locale={lang} path="/corporate-services" copy={PAGE_SEO.corporateServices} faqs={additionalContent.faqs} />
-    <main className="min-h-screen bg-white text-[#160A0A]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
+    <main className="min-h-screen bg-white text-[#0E1A2B]" dir={isArabic ? 'rtl' : 'ltr'} lang={lang}>
       <CorporateServicesHero
         isArabic={isArabic}
         badge={isArabic ? 'الماحي للخدمات القانونية' : 'Almahy Legal Services'}

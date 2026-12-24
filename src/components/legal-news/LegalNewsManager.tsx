@@ -34,7 +34,7 @@ import type { Locale } from '@/lib/translations';
 const panel = 'rounded-2xl bg-white p-6 md:p-8 shadow-sm';
 
 const inputBase =
-  'w-full rounded-xl border border-[#CECDCB] bg-white px-4 text-slate-900 outline-none focus:border-[#DE3B34]';
+  'w-full rounded-xl border border-[#DDD6C8] bg-white px-4 text-slate-900 outline-none focus:border-[#B38D42]';
 
 const input = inputBase + ' py-3';
 
@@ -42,16 +42,16 @@ const fileInput =
   inputBase + ' py-2.5 disabled:opacity-60';
 
 const button =
-  'rounded-lg border border-[#CECDCB] px-3 py-2 text-xs font-semibold text-[#160A0A] hover:bg-[#F1EFF0] transition-colors disabled:opacity-60';
+  'rounded-lg border border-[#DDD6C8] px-3 py-2 text-xs font-semibold text-[#0E1A2B] hover:bg-[#F7F4EE] transition-colors disabled:opacity-60';
 
 const danger =
   'rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors disabled:opacity-60';
 
 const primary =
-  'rounded-xl bg-[#DE3B34] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9B0F09] transition-colors disabled:opacity-60';
+  'rounded-xl bg-[#B38D42] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7A5C28] transition-colors disabled:opacity-60';
 
 const sortSelect =
-  'rounded-lg border border-[#CECDCB] bg-white px-3 py-2 text-xs font-semibold text-[#160A0A] outline-none focus:border-[#DE3B34]';
+  'rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-xs font-semibold text-[#0E1A2B] outline-none focus:border-[#B38D42]';
 
 const emptyArticle = (): LegalNews => ({
   id: '',
@@ -466,7 +466,7 @@ export default function LegalNewsManager({
       {/* Create / Edit */}
       <section className={panel}>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-2xl font-bold text-[#160A0A] md:text-3xl">
+          <h2 className="text-2xl font-bold text-[#0E1A2B] md:text-3xl">
             {form?.id
               ? t('Edit News Article', 'تعديل الخبر')
               : t('Create News Article', 'إضافة خبر جديد')}
@@ -623,7 +623,7 @@ export default function LegalNewsManager({
                     .map((key) => (
                       <div
                         key={key}
-                        className="w-fit rounded-xl border border-[#CECDCB] p-2"
+                        className="w-fit rounded-xl border border-[#DDD6C8] p-2"
                       >
                         <p className="mb-1 text-xs text-slate-500">
                           {labels[key]}
@@ -757,7 +757,7 @@ export default function LegalNewsManager({
             </fieldset>
           </form>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#CECDCB] bg-[#F8F7F7] p-6">
+          <div className="rounded-2xl border border-dashed border-[#DDD6C8] bg-[#F8F7F7] p-6">
             <button
               className={primary}
               type="button"
@@ -843,7 +843,7 @@ export default function LegalNewsManager({
       {/* News List */}
       <section className={panel}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-          <h3 className="text-xl font-bold text-[#160A0A]">
+          <h3 className="text-xl font-bold text-[#0E1A2B]">
             {t(
               'Drafts and Published News',
               'المسودات والأخبار المنشورة'
@@ -894,7 +894,7 @@ export default function LegalNewsManager({
 
             <Link
               href={`/${locale}/legal-news`}
-              className="text-sm font-semibold text-[#DE3B34] hover:text-[#9B0F09]"
+              className="text-sm font-semibold text-[#B38D42] hover:text-[#7A5C28]"
             >
               {t(
                 'View News Page',
@@ -928,7 +928,7 @@ export default function LegalNewsManager({
           {ordered.map((item) => (
             <article
               key={item.id}
-              className="rounded-xl border border-[#CECDCB] p-4"
+              className="rounded-xl border border-[#DDD6C8] p-4"
             >
               <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {[
@@ -957,9 +957,9 @@ export default function LegalNewsManager({
                   ({ label, url }) => (
                     <div
                       key={label}
-                      className="overflow-hidden rounded-lg border border-[#CECDCB]"
+                      className="overflow-hidden rounded-lg border border-[#DDD6C8]"
                     >
-                      <p className="bg-[#F1EFF0] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
+                      <p className="bg-[#F7F4EE] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
                         {label}
                       </p>
 
@@ -994,7 +994,7 @@ export default function LegalNewsManager({
                     )}
               </p>
 
-              <h4 className="mb-2 line-clamp-2 text-lg font-semibold text-[#160A0A]">
+              <h4 className="mb-2 line-clamp-2 text-lg font-semibold text-[#0E1A2B]">
                 {getBlogLocalizedField(
                   item,
                   'title',

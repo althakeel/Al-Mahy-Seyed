@@ -27,7 +27,7 @@ type RichTextFieldProps = {
 const btnBase =
   'inline-flex h-8 items-center justify-center rounded-md border px-2.5 text-xs font-semibold transition-colors disabled:opacity-40';
 const btnDefault = `${btnBase} border-[#d4d4d4] bg-[#f3f3f3] text-[#222] hover:bg-white`;
-const btnActive = `${btnBase} border-[#DE3B34] bg-[#DE3B34] text-white`;
+const btnActive = `${btnBase} border-[#B38D42] bg-[#B38D42] text-white`;
 const btnBlue = `${btnBase} min-w-8 border-[#3b82f6] bg-[#3b82f6] text-white hover:bg-[#2563eb]`;
 const btnGreen = `${btnBase} border-[#22c55e] bg-[#22c55e] text-white hover:bg-[#16a34a]`;
 const btnPurple = `${btnBase} border-[#c084fc] bg-[#d8b4fe] text-[#4c1d95] hover:bg-[#c084fc]`;
@@ -73,7 +73,7 @@ export default function RichTextField({
         openOnClick: false,
         autolink: true,
         HTMLAttributes: {
-          class: 'text-[#DE3B34] underline font-semibold',
+          class: 'text-[#B38D42] underline font-semibold',
         },
       }),
       Image.configure({
@@ -136,7 +136,7 @@ export default function RichTextField({
 
   if (!editor) {
     return (
-      <div className="w-full rounded-xl border border-[#CECDCB] bg-white px-4 py-6 text-sm text-slate-500">
+      <div className="w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-6 text-sm text-slate-500">
         Loading editor...
       </div>
     );
@@ -161,7 +161,7 @@ export default function RichTextField({
     <div className="w-full">
       {label ? <p className="mb-2 text-xs font-semibold text-slate-600">{label}</p> : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#CECDCB] bg-white">
+      <div className="overflow-hidden rounded-xl border border-[#DDD6C8] bg-white">
         <div className="space-y-2 border-b border-[#ECECEC] bg-[#fafafa] p-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <button type="button" className={toolClass(editor.isActive('bold'))} title="Bold" onClick={() => editor.chain().focus().toggleBold().run()}>
@@ -254,7 +254,7 @@ export default function RichTextField({
                 ▦ Table
               </button>
               {showTablePicker ? (
-                <div className="absolute left-0 z-20 mt-2 w-64 rounded-xl border border-[#CECDCB] bg-white p-3 shadow-xl">
+                <div className="absolute left-0 z-20 mt-2 w-64 rounded-xl border border-[#DDD6C8] bg-white p-3 shadow-xl">
                   <p className="mb-2 text-xs font-semibold text-slate-700">Insert table</p>
                   <div className="mb-3 grid grid-cols-2 gap-2">
                     <label className="text-[11px] text-slate-500">
@@ -265,7 +265,7 @@ export default function RichTextField({
                         max={10}
                         value={tableRows}
                         onChange={(event) => setTableRows(Number(event.target.value) || 2)}
-                        className="mt-1 w-full rounded-lg border border-[#CECDCB] px-2 py-1.5 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DDD6C8] px-2 py-1.5 text-sm"
                       />
                     </label>
                     <label className="text-[11px] text-slate-500">
@@ -276,13 +276,13 @@ export default function RichTextField({
                         max={8}
                         value={tableCols}
                         onChange={(event) => setTableCols(Number(event.target.value) || 2)}
-                        className="mt-1 w-full rounded-lg border border-[#CECDCB] px-2 py-1.5 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DDD6C8] px-2 py-1.5 text-sm"
                       />
                     </label>
                   </div>
                   <div className="mb-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.min(tableCols, 8)}, minmax(0, 1fr))` }}>
                     {Array.from({ length: Math.min(tableRows, 10) * Math.min(tableCols, 8) }).map((_, index) => (
-                      <div key={index} className="h-4 rounded-sm border border-[#DE3B34]/40 bg-[#fff5f4]" />
+                      <div key={index} className="h-4 rounded-sm border border-[#B38D42]/40 bg-[#fff5f4]" />
                     ))}
                   </div>
                   <div className="flex gap-2">
@@ -444,13 +444,13 @@ export function FormattedText({
         remarkPlugins={[remarkGfm]}
         components={{
           h1: ({ children }) => (
-            <h2 className={`font-bold text-[#160A0A] ${compact ? 'mb-2 text-xl' : 'mb-4 text-3xl'}`}>{children}</h2>
+            <h2 className={`font-bold text-[#0E1A2B] ${compact ? 'mb-2 text-xl' : 'mb-4 text-3xl'}`}>{children}</h2>
           ),
           h2: ({ children }) => (
-            <h2 className={`font-bold text-[#160A0A] ${compact ? 'mb-2 text-lg' : 'mb-3 text-2xl'}`}>{children}</h2>
+            <h2 className={`font-bold text-[#0E1A2B] ${compact ? 'mb-2 text-lg' : 'mb-3 text-2xl'}`}>{children}</h2>
           ),
           h3: ({ children }) => (
-            <h3 className={`font-semibold text-[#160A0A] ${compact ? 'mb-1 text-base' : 'mb-2 text-xl'}`}>{children}</h3>
+            <h3 className={`font-semibold text-[#0E1A2B] ${compact ? 'mb-1 text-base' : 'mb-2 text-xl'}`}>{children}</h3>
           ),
           p: ({ children }) => <p className={`${compact ? 'mb-2' : 'mb-4'} leading-[1.8] text-inherit`}>{children}</p>,
           strong: ({ children }) => <strong className="font-bold text-inherit">{children}</strong>,
@@ -460,7 +460,7 @@ export function FormattedText({
           ol: ({ children }) => <ol className={`${compact ? 'mb-2' : 'mb-4'} list-decimal space-y-1 ps-5`}>{children}</ol>,
           li: ({ children }) => <li className="leading-relaxed">{children}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="my-4 border-s-4 border-[#B38D42] bg-[#B38D42]/8 px-4 py-3 text-[#160A0A]/85">{children}</blockquote>
+            <blockquote className="my-4 border-s-4 border-[#B38D42] bg-[#B38D42]/8 px-4 py-3 text-[#0E1A2B]/85">{children}</blockquote>
           ),
           hr: () => <hr className="my-6 border-[#e5e5e5]" />,
           a: ({ href, children }) => {
@@ -502,7 +502,7 @@ export function FormattedText({
           th: ({ children }) => <th className="border border-[#e5e5e5] px-3 py-2 font-semibold">{children}</th>,
           td: ({ children }) => <td className="border border-[#e5e5e5] px-3 py-2 align-top">{children}</td>,
           code: ({ children }) => (
-            <code className="rounded bg-[#f1efef] px-1.5 py-0.5 text-[0.9em] text-[#160A0A]">{children}</code>
+            <code className="rounded bg-[#f1efef] px-1.5 py-0.5 text-[0.9em] text-[#0E1A2B]">{children}</code>
           ),
         }}
       >

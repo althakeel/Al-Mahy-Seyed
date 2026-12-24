@@ -46,7 +46,7 @@ const contactChannels = [
 
 export default function ContactPage() {
   return (
-    <div className="relative bg-gradient-to-b from-[#160A0A] via-[#160A0A] to-[#160A0A] text-white">
+    <div className="relative bg-gradient-to-b from-[#0E1A2B] via-[#0E1A2B] to-[#0E1A2B] text-white">
       <div className="absolute inset-0 opacity-50 pointer-events-none" aria-hidden>
         <div className="absolute -top-32 left-10 h-72 w-72 rounded-full bg-[#C9A24B]/30 blur-3xl" />
         <div className="absolute top-10 right-10 h-60 w-60 rounded-full bg-sky-600/30 blur-3xl" />
@@ -133,22 +133,22 @@ export default function ContactPage() {
                 Topic
                 <select
                   name="topic"
-                  className="w-full rounded-xl border border-white/20 bg-[#160A0A] px-4 py-3 text-white shadow-inner shadow-black/30 focus:border-[#C9A24B] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]/50"
+                  className="w-full rounded-xl border border-white/20 bg-[#0E1A2B] px-4 py-3 text-white shadow-inner shadow-black/30 focus:border-[#C9A24B] focus:outline-none focus:ring-2 focus:ring-[#C9A24B]/50"
                   defaultValue="consultation"
                 >
-                  <option value="consultation" style={{ color: "#160A0A", backgroundColor: "#f8fafc" }}>
+                  <option value="consultation" style={{ color: "#0E1A2B", backgroundColor: "#f8fafc" }}>
                     Consultation
                   </option>
-                  <option value="case" style={{ color: "#160A0A", backgroundColor: "#f8fafc" }}>
+                  <option value="case" style={{ color: "#0E1A2B", backgroundColor: "#f8fafc" }}>
                     Case review
                   </option>
-                  <option value="corporate" style={{ color: "#160A0A", backgroundColor: "#f8fafc" }}>
+                  <option value="corporate" style={{ color: "#0E1A2B", backgroundColor: "#f8fafc" }}>
                     Corporate services
                   </option>
-                  <option value="litigation" style={{ color: "#160A0A", backgroundColor: "#f8fafc" }}>
+                  <option value="litigation" style={{ color: "#0E1A2B", backgroundColor: "#f8fafc" }}>
                     Litigation support
                   </option>
-                  <option value="other" style={{ color: "#160A0A", backgroundColor: "#f8fafc" }}>
+                  <option value="other" style={{ color: "#0E1A2B", backgroundColor: "#f8fafc" }}>
                     Other
                   </option>
                 </select>
@@ -169,7 +169,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A24B] px-6 py-3 text-sm font-semibold text-black shadow-lg shadow-[#C9A24B]/30 transition hover:translate-y-[-1px] hover:bg-[#E6C878] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#160A0A] focus:ring-[#C9A24B]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C9A24B] px-6 py-3 text-sm font-semibold text-black shadow-lg shadow-[#C9A24B]/30 transition hover:translate-y-[-1px] hover:bg-[#E6C878] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#0E1A2B] focus:ring-[#C9A24B]"
                 >
                   Send message
                   <span aria-hidden className="text-lg">→</span>
@@ -181,7 +181,7 @@ export default function ContactPage() {
               {contactChannels.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-white/12 bg-[#160A0A] px-5 py-5 text-sm text-white/85 shadow-[0_18px_45px_-24px_rgba(0,0,0,0.9)] flex items-start gap-4"
+                  className="rounded-2xl border border-white/12 bg-[#0E1A2B] px-5 py-5 text-sm text-white/85 shadow-[0_18px_45px_-24px_rgba(0,0,0,0.9)] flex items-start gap-4"
                 >
                   <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-white/10 text-[#C9A24B] ring-1 ring-white/12">
                     {item.icon}

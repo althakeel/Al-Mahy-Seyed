@@ -61,10 +61,10 @@ export async function POST(request: Request) {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f2f0ee;padding:32px 12px;">
         <tr>
           <td align="center">
-            <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(22,10,10,0.08);font-family:Arial,Helvetica,sans-serif;">
+            <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(14,26,43,0.08);font-family:Arial,Helvetica,sans-serif;">
               <!-- Header -->
               <tr>
-                <td style="background-color:#160A0A;padding:28px 32px;">
+                <td style="background-color:#0E1A2B;padding:28px 32px;">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td>
@@ -88,8 +88,8 @@ export async function POST(request: Request) {
                       .map(([label, value, href], i) => {
                         const safeVal = escapeHtml(value);
                         const cell = href
-                          ? `<a href="${escapeHtml(href)}" style="color:#160A0A;text-decoration:none;font-weight:bold;">${safeVal}</a>`
-                          : `<span style="color:#160A0A;font-weight:bold;">${safeVal}</span>`;
+                          ? `<a href="${escapeHtml(href)}" style="color:#0E1A2B;text-decoration:none;font-weight:bold;">${safeVal}</a>`
+                          : `<span style="color:#0E1A2B;font-weight:bold;">${safeVal}</span>`;
                         return `
                     <tr>
                       <td style="padding:14px 18px;width:110px;background-color:#faf9f7;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8a8580;font-weight:bold;border-bottom:${i === rows.length - 1 ? '0' : '1px solid #eeece9'};">${label}</td>
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
                   <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:28px;">
                     <tr>
                       <td style="border-radius:8px;background-color:#C9A24B;">
-                        <a href="mailto:${escapeHtml(email)}" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:bold;color:#160A0A;text-decoration:none;">Reply to ${escapeHtml(name)}</a>
+                        <a href="mailto:${escapeHtml(email)}" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:bold;color:#0E1A2B;text-decoration:none;">Reply to ${escapeHtml(name)}</a>
                       </td>
                     </tr>
                   </table>
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
               </tr>
               <!-- Footer -->
               <tr>
-                <td style="background-color:#160A0A;padding:20px 32px;">
+                <td style="background-color:#0E1A2B;padding:20px 32px;">
                   <p style="margin:0;font-size:12px;color:#a8a29e;">Submitted ${escapeHtml(submittedAt)} (Dubai time)</p>
                   <p style="margin:6px 0 0;font-size:12px;color:#78716c;">This message was sent from the Almahy website contact form.</p>
                 </td>
