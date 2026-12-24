@@ -1,5 +1,6 @@
 import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { Locale } from '@/lib/translations';
+import { INDUSTRIES } from '@/lib/industries-content';
 
 export type SearchResultType = 'page' | 'service' | 'blog' | 'external';
 
@@ -151,7 +152,28 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     descriptionAr: 'تواصل مع الماحي للخدمات القانونية لحجز استشارة في دبي.',
     keywords: ['contact', 'consultation', 'phone', 'email'],
   },
-
+  {
+    id: 'industries',
+    type: 'page',
+    path: '/industries',
+    titleEn: 'Industries We Serve',
+    titleAr: 'القطاعات التي نخدمها',
+    descriptionEn: 'Legal services for clinics, contractors, real estate developers, car showrooms and financial brokers.',
+    descriptionAr: 'خدمات قانونية للعيادات وشركات المقاولات والمطورين العقاريين ومعارض السيارات والوسطاء الماليين.',
+    keywords: ['industries', 'sectors', 'clinic', 'contractor', 'developer', 'showroom', 'broker'],
+  },
+  ...INDUSTRIES.map(
+    (industry): StaticSearchEntry => ({
+      id: `industry-${industry.slug}`,
+      type: 'service',
+      path: `/industries/${industry.slug}`,
+      titleEn: industry.en.name,
+      titleAr: industry.ar.name,
+      descriptionEn: industry.en.cardSummary,
+      descriptionAr: industry.ar.cardSummary,
+      keywords: [industry.en.shortName, industry.ar.shortName],
+    }),
+  ),
 ];
 
 const normalize = (value: string) =>
