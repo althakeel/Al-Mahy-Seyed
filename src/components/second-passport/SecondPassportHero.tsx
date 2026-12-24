@@ -15,6 +15,7 @@ interface SecondPassportHeroProps {
   subtitle: string;
   expertLabel: string;
   browseLabel: string;
+  highlights?: string[];
 }
 
 export default function SecondPassportHero({
@@ -24,6 +25,7 @@ export default function SecondPassportHero({
   subtitle,
   expertLabel,
   browseLabel,
+  highlights = [],
 }: SecondPassportHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
@@ -56,6 +58,11 @@ export default function SecondPassportHero({
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/85 md:text-[15px]">{subtitle}</p>
 
+          {highlights.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {highlights.map(item => <li key={item} className="rounded-md border border-[#B38D42]/35 bg-[#100B0B]/45 px-3 py-2 text-xs font-semibold text-[#E8D5A8]">{item}</li>)}
+            </ul>
+          )}
           <div className={`mt-6 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-stretch ${isArabic ? 'justify-end' : ''}`}>
             <a
               href="https://wa.me/971504096028?text=Hello%2C%20I%20want%20help%20with%20a%20second%20passport%20program"

@@ -101,15 +101,14 @@ export const PAGE_SEO = {
     },
   },
   secondPassport: {
-    en: {
-      title: "Second Passport Programs | Citizenship by Investment in Dubai",
-      description: "Get second passport and citizenship by investment guidance for Caribbean and Turkey CBI programs applications, eligibility, timelines, and expert advisory UAE residents in Dubai.",
-    },
-    ar: {
-      title: 'برامج الجواز الثاني | جنسية عبر الاستثمار',
-      description:
-        'إرشاد الجواز الثاني والجنسية عبر الاستثمار — برامج الكاريبي وتركيا، الأهلية والمدة الزمنية واستشارات خبراء من دبي.',
-    },
+      "en": {
+          "title": "Second Passport Programs | Citizenship by Investment in Dubai",
+          "description": "Get second passport and citizenship by investment guidance for Caribbean and Turkey CBI programs applications, eligibility, timelines, and expert advisory UAE residents in Dubai."
+      },
+      "ar": {
+          "title": "برامج الجواز الثاني والجنسية عبر الاستثمار في دبي",
+          "description": "احصل على استشارات الجواز الثاني والجنسية عبر الاستثمار لمقيمي الإمارات في دبي، بما يشمل برامج الكاريبي وتركيا والأهلية والمواعيد وإجراءات التقديم."
+      }
   },
   expertReports: {
     en: {

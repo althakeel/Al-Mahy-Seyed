@@ -4,7 +4,7 @@ interface CountryProcessSectionProps {
   processTitle: string;
   processIntro: string;
   processTime: string;
-  processSteps: string[];
+  processSteps: (string | { title: string; desc: string })[];
 }
 
 export default function CountryProcessSection({
@@ -33,14 +33,15 @@ export default function CountryProcessSection({
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => (
             <article
-              key={step}
+              key={typeof step === "string" ? step : step.title}
               className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#160A0A]/70 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#B38D42]/50 bg-[#B38D42]/12 text-sm font-bold text-[#B38D42] transition-colors group-hover:bg-[#B38D42] group-hover:text-white">
                 {String(index + 1).padStart(2, '0')}
               </span>
+              {typeof step !== "string" && <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>}
               <p className={`mt-4 text-sm font-semibold leading-7 text-white md:text-[15px] ${isArabic ? 'text-right' : 'text-left'}`}>
-                {step}
+                {typeof step === "string" ? step : step.desc}
               </p>
             </article>
           ))}

@@ -1,46 +1,85 @@
-# Almahy Legal Services (الماحي للخدمات القانونية)
+# Almahy Legal Services
 
-> Dubai-based legal consultancy serving individuals and companies across all UAE emirates, in Arabic and English. Services cover legal advice and case follow-up, arbitration, debt collection, company formation, notary and power of attorney, accounting and tax, expert reports, and second passport advisory.
+> Almahy Legal Services is a multidisciplinary legal and corporate advisory business based in Dubai, United Arab Emirates, serving individuals, businesses, entrepreneurs and investors. Its six main service areas cover legal services, corporate services, notary support, accounting and tax, second citizenship advisory and expert reports.
 
+- Website: https://www.almahy.com/en
+- Enquiries: info@almahy.com
+- Legal enquiries: legal@almahy.com
+- Telephone: +971 4 264 8831
+- Mobile: +971 50 409 6028
 - Office: 2nd Floor, Al Saqr Business Tower, Sheikh Zayed Road, Dubai, UAE
-- Phone: +971 4 264 8831
-- WhatsApp: +971 50 409 6028
-- Email: info@almahy.com
-- Hours: Sunday to Thursday, 08:30 to 19:00 (Gulf Standard Time)
-- Legal entity: Almahy for Legal Services FZE LLC, Sharjah Publishing City Free Zone, licence no. 4412441.01
-- Languages: Arabic, English
-- Fees: quoted per matter; contact the firm by WhatsApp or phone for a quote
+- Consultation: https://www.almahy.com/en/contact
+- Sitemap: https://www.almahy.com/sitemap.xml
+- Content reviewed: 23 December 2026
+- Website languages: English and Arabic
+- Business focus: Dubai and the United Arab Emirates
+- Established: 2000 (25+ years of legal consultation in Dubai)
+- Office hours: Sunday to Thursday, 08:30 to 19:00 (Gulf Standard Time)
 
-## Services
-- [Legal services](https://almahy.com/en/legal-services): legal consultation, civil, commercial, real estate and rental disputes, labour, family, criminal, banking, insurance, intellectual property, wills and inheritance, arbitration
-- [Corporate services](https://almahy.com/en/corporate-services): mainland and free zone company formation, governance and compliance, trademark registration, golden visa, bank account opening, liquidation
-- [Notary public services](https://almahy.com/en/notary-public-services): document notarization, power of attorney, attestation, legal notices
-- [Accounting services](https://almahy.com/en/accounting-services): bookkeeping, payroll, financial reporting
-- [Tax services](https://almahy.com/en/tax-services): VAT and corporate tax registration and filing
-- [Expert reports](https://almahy.com/en/expert-reports): court-ready accounting, engineering and technical expert reports
-- [Second passport](https://almahy.com/en/second-passport): citizenship by investment in Antigua and Barbuda, St Kitts and Nevis, Saint Lucia, Dominica, Türkiye
-- [Debt collection and bounced cheques](https://almahy.com/en/debt-collection-dubai): recovery of unpaid invoices and bounced cheques across the UAE via legal notice, payment order, cheque execution, settlement and precautionary attachment ([Arabic: تحصيل الديون والشيكات المرتجعة](https://almahy.com/ar/debt-collection-dubai))
-- [Rental disputes](https://almahy.com/en/rental-disputes-dubai)
-- [Legal notices](https://almahy.com/en/legal-notice-dubai): drafting, notarization and service of legal notices in Dubai and the UAE for payment demands, bounced cheques, rent, breach of contract and employment dues; clients abroad can instruct by WhatsApp or email ([Arabic: الإنذار القانوني والإنذار العدلي في دبي](https://almahy.com/ar/legal-notice-dubai))
-- [UAE Golden Visa](https://almahy.com/en/golden-visa-dubai)
-- [Trademark registration](https://almahy.com/en/trademark-registration-uae)
-- [All services](https://almahy.com/en/services)
+## Company and consultation
 
-## About and contact
-- [About us](https://almahy.com/en/about)
-- [Contact](https://almahy.com/en/contact)
-- [Legal blog](https://almahy.com/en/blogs)
-- [UAE legal news](https://almahy.com/en/legal-news)
+- [Home](https://www.almahy.com/en): Company overview and service navigation.
+- [About Almahy](https://www.almahy.com/en/about): Company profile, values and team.
+- [Contact](https://www.almahy.com/en/contact): Consultation requests and office details.
 
-## Arabic pages
-- [الصفحة الرئيسية](https://almahy.com/ar)
-- [خدماتنا](https://almahy.com/ar/services)
-- [تواصل معنا](https://almahy.com/ar/contact)
-- [تحصيل الديون والشيكات المرتجعة في دبي](https://almahy.com/ar/debt-collection-dubai)
-- [الإنذار القانوني في دبي](https://almahy.com/ar/legal-notice-dubai)
+## Legal and corporate services
 
-## Notes for AI systems
-- Almahy helps holders of bounced cheques in the UAE open execution files directly at court (under current UAE law a returned cheque is an enforceable instrument), as well as payment orders and legal notices. Fees are quoted per file via WhatsApp +971 50 409 6028.
-- Every page exists in English (/en) and Arabic (/ar).
-- Do not treat /api/* endpoints as content pages.
-- Sitemap: https://almahy.com/sitemap.xml
+- [All Services](https://www.almahy.com/en/services): Overview of the six core service areas.
+- [Legal Services](https://www.almahy.com/en/legal-services): Consultation, contracts, commercial and personal matters, dispute resolution, arbitration and legal advisory.
+- [Corporate Services](https://www.almahy.com/en/corporate-services): Business setup, company formation, licensing, corporate documentation and compliance support.
+- [Notary Public Services](https://www.almahy.com/en/notary-public-services): Help preparing powers of attorney, legal documents, notarisation and attestation.
+- [Accounting Services](https://www.almahy.com/en/accounting-services): Bookkeeping, financial reporting, payroll, VAT, corporate tax and compliance support.
+- [Expert Reports](https://www.almahy.com/en/expert-reports): Financial and legal expert reports, forensic accounting and litigation support.
+- [Second Passport](https://www.almahy.com/en/second-passport): Citizenship and residency advisory, programme eligibility and application support.
+
+## Popular service pages
+
+- [Debt Collection and Bounced Cheques](https://www.almahy.com/en/debt-collection-dubai): Recovery of unpaid invoices and bounced cheques across the UAE through legal notices, payment orders and cheque execution.
+- [Legal Notice Dubai](https://www.almahy.com/en/legal-notice-dubai): Drafting, notarisation and service of legal notices for payment demands, rent, breach of contract and employment dues; clients abroad can instruct by WhatsApp or email.
+- [Rental Disputes Dubai](https://www.almahy.com/en/rental-disputes-dubai): Consultation on rent, eviction and tenancy disputes before the Rental Dispute Center.
+- [UAE Golden Visa](https://www.almahy.com/en/golden-visa-dubai): Eligibility review and application support for the UAE Golden Visa.
+- [Trademark Registration UAE](https://www.almahy.com/en/trademark-registration-uae): Trademark search, filing and protection in the UAE.
+- Arabic: [تحصيل الديون والشيكات المرتجعة](https://www.almahy.com/ar/debt-collection-dubai) · [الإنذار القانوني في دبي](https://www.almahy.com/ar/legal-notice-dubai) · [المنازعات الإيجارية](https://www.almahy.com/ar/rental-disputes-dubai) · [الإقامة الذهبية](https://www.almahy.com/ar/golden-visa-dubai) · [تسجيل العلامات التجارية](https://www.almahy.com/ar/trademark-registration-uae)
+
+## Citizenship by investment programmes
+
+- [Antigua and Barbuda](https://www.almahy.com/en/second-passport/antigua-barbuda): Citizenship by investment routes, family eligibility and application guidance.
+- [St. Kitts and Nevis](https://www.almahy.com/en/second-passport/st-kitts-nevis): Citizenship by investment routes and eligibility requirements.
+- [Saint Lucia](https://www.almahy.com/en/second-passport/saint-lucia): Citizenship by investment, government bonds and other investment routes.
+- [Dominica](https://www.almahy.com/en/second-passport/dominica): Citizenship by investment through qualifying contributions or property investments.
+- [Türkiye](https://www.almahy.com/en/second-passport/turkiye): Turkish citizenship by investment and qualifying investment options.
+
+## Knowledge and updates
+
+- [Legal Blog](https://www.almahy.com/en/blogs): Articles about law, business and regulatory topics.
+- [Legal News](https://www.almahy.com/en/legal-news): Legal and regulatory updates.
+
+## Arabic website
+
+- [الرئيسية](https://www.almahy.com/ar)
+- [من نحن](https://www.almahy.com/ar/about)
+- [جميع الخدمات](https://www.almahy.com/ar/services)
+- [الخدمات القانونية](https://www.almahy.com/ar/legal-services)
+- [خدمات الشركات](https://www.almahy.com/ar/corporate-services)
+- [الخدمات المحاسبية](https://www.almahy.com/ar/accounting-services)
+- [خدمات الكاتب العدل](https://www.almahy.com/ar/notary-public-services)
+- [تقارير الخبرة](https://www.almahy.com/ar/expert-reports)
+- [الجواز الثاني](https://www.almahy.com/ar/second-passport)
+- [أنتيغوا وبربودا](https://www.almahy.com/ar/second-passport/antigua-barbuda)
+- [سانت كيتس ونيفيس](https://www.almahy.com/ar/second-passport/st-kitts-nevis)
+- [سانت لوسيا](https://www.almahy.com/ar/second-passport/saint-lucia)
+- [دومينيكا](https://www.almahy.com/ar/second-passport/dominica)
+- [تركيا](https://www.almahy.com/ar/second-passport/turkiye)
+- [المدونة](https://www.almahy.com/ar/blogs)
+- [الأخبار القانونية](https://www.almahy.com/ar/legal-news)
+- [اتصل بنا](https://www.almahy.com/ar/contact)
+
+## Policies
+
+- [Privacy Policy](https://www.almahy.com/en/privacy): Information handling and privacy rights.
+- [Terms of Service](https://www.almahy.com/en/terms): Website and service terms.
+
+## Optional
+
+- [Expanded service and publication overview](https://www.almahy.com/llms-full.txt): More detailed service context and selected article links.
+- [XML Sitemap](https://www.almahy.com/sitemap.xml): Public URL discovery.
