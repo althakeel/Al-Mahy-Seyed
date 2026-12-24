@@ -27,6 +27,16 @@ import ubi from "./logo-400-px.png";
 import tabarak from "./tabarak_logo_03.png";
 import qashio from "./Qashio.png";
 
+import alThakeel from "./Al Thakeel General Trading.png";
+import sedco from "./SEDCO Grain.png";
+import iTech from "./iTech Distribution.png";
+import dntFoods from "./DNT Foods.png";
+import gulfBeam from "./Gulf Beam Cargo.png";
+import trendLogistics from "./Trend Logistics.png";
+import alAmoudi from "./Al Amoudi Business Group.png";
+import azemco from "./AZEMCO \u2013 Al Zarooni.png";
+import nikols from "./Nikols Group.png";
+
 /** Client logos grouped for the industry pages (all already shown on the site as clients). */
 export const industryClientLogos: Record<string, { src: StaticImageData; alt: string }> = {
   rosmetic: { src: rosmetic, alt: "Rosmetic Medical Center" },
@@ -56,4 +66,13 @@ export const industryClientLogos: Record<string, { src: StaticImageData; alt: st
   ubi: { src: ubi, alt: "United Bank for Investment (UBI)" },
   tabarak: { src: tabarak, alt: "Tabarak Investment" },
   qashio: { src: qashio, alt: "Qashio" },
+  alThakeel: { src: alThakeel, alt: "Al Thakeel General Trading" },
+  sedco: { src: sedco, alt: "SEDCO Grain" },
+  iTech: { src: iTech, alt: "iTech Distribution" },
+  dntFoods: { src: dntFoods, alt: "DNT Foods" },
+  gulfBeam: { src: gulfBeam, alt: "Gulf Beam Cargo" },
+  trendLogistics: { src: trendLogistics, alt: "Trend Logistics" },
+  alAmoudi: { src: alAmoudi, alt: "Al Amoudi Business Group" },
+  azemco: { src: azemco, alt: "AZEMCO Al Zarooni" },
+  nikols: { src: nikols, alt: "Nikols Group" },
 };
