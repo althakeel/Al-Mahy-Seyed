@@ -54,7 +54,7 @@ export default function ExpertReportsHero({
   secondaryHref,
 }: ExpertReportsHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#100B0B] pt-24 text-white md:pt-28">
+    <section className="relative overflow-hidden border-b border-[#B38D42]/15 bg-[#0A1422] pt-24 text-white md:pt-28">
       <Image
         src={EXPERT_REPORTS_HERO_BG}
         alt="Professional legal expert reports in Dubai"
@@ -64,16 +64,16 @@ export default function ExpertReportsHero({
         sizes="(max-width: 1920px) 100vw, 1920px"
       />
       <div
-        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#100B0B]/90 via-[#100B0B]/55 to-[#100B0B]/15`}
+        className={`absolute inset-0 ${isArabic ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#0A1422]/90 via-[#0A1422]/55 to-[#0A1422]/15`}
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#100B0B]/80 via-transparent to-[#100B0B]/30" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A1422]/80 via-transparent to-[#0A1422]/30" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1250px] px-4 pb-10 md:px-8 md:pb-12">
         <div className={`max-w-3xl ${isArabic ? 'ms-auto text-right' : 'mx-auto text-center md:mx-0 md:text-left'}`}>
           <h1
             className="text-3xl font-bold leading-[1.08] text-white md:text-4xl lg:text-[2.85rem]"
-            style={{ fontFamily: 'Georgia, serif', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
+            style={{ fontFamily: 'var(--font-heading)', textShadow: '0 2px 18px rgba(0,0,0,0.45)' }}
           >
             {title}
           </h1>
@@ -88,7 +88,7 @@ export default function ExpertReportsHero({
             {highlights.map((item, index) => (
               <div
                 key={item}
-                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#160A0A]/55 px-4 py-3 backdrop-blur-sm ${
+                className={`flex items-start gap-3 rounded-xl border border-[#B38D42]/25 bg-[#0E1A2B]/55 px-4 py-3 backdrop-blur-sm ${
                   isArabic ? 'flex-row-reverse text-right' : ''
                 }`}
               >

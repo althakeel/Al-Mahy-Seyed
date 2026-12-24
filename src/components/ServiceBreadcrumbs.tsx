@@ -42,7 +42,7 @@ export function ServiceBreadcrumbs({
       <nav
         aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}
         dir={ar ? 'rtl' : 'ltr'}
-        className={hero ? 'mb-6 text-white' : 'relative z-20 bg-[#160a0a] px-4 pt-24 pb-3 text-white md:px-8'}
+        className={hero ? 'mb-6 text-white' : 'relative z-20 bg-[#0E1A2B] px-4 pt-24 pb-3 text-white md:px-8'}
       >
         <ol className="mx-auto flex max-w-[1186px] flex-wrap items-center gap-2 text-xs leading-5">
           {items.map(({ name, path }, i) => (

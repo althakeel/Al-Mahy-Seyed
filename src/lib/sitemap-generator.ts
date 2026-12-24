@@ -281,6 +281,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ======================================
 
 const otherRoutes = [
+  '/court-fees-calculator',
   '/privacy',
   '/terms',
 ] as const;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Cormorant_Garamond, Amiri, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
@@ -22,6 +23,28 @@ const montserrat = localFont({
     { path: "./fonts/montserrat-700.woff2", weight: "700", style: "normal" },
     { path: "./fonts/montserrat-800.woff2", weight: "800", style: "normal" },
   ],
+});
+
+// Editorial display serif (EN) + Arabic display/body faces for the international redesign.
+const displaySerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const arabicDisplay = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-display-ar",
+  display: "swap",
+});
+
+const arabicSans = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans-ar",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -51,7 +74,7 @@ export default async function RootLayout({
       lang={locale}
       dir={dir}
       translate="no"
-      className="notranslate"
+      className={`notranslate ${montserrat.variable} ${displaySerif.variable} ${arabicDisplay.variable} ${arabicSans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -78,7 +101,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body
-        className={`${montserrat.variable} ${montserrat.className} antialiased`}
+        className="antialiased"
         suppressHydrationWarning
       >
         <noscript>

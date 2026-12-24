@@ -42,7 +42,7 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
   const [showVideo, setShowVideo] = useState(false);
 
   return (
-    <section className="flex w-full justify-center overflow-x-hidden bg-[#F3F1EE] px-4 py-16 md:px-6 md:py-20">
+    <section className="flex w-full justify-center overflow-x-hidden bg-[#F7F4EE] px-4 py-20 md:px-6 md:py-28">
       {showVideo ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
@@ -67,7 +67,7 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
               onClick={() => setShowVideo(false)}
               aria-label="Close video"
             >
-              <svg width="24" height="24" fill="none" stroke="#160A0A" strokeWidth="2" viewBox="0 0 24 24">
+              <svg width="24" height="24" fill="none" stroke="#0E1A2B" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M6 18L18 6" />
               </svg>
             </button>
@@ -76,7 +76,7 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
       ) : null}
 
       <div
-        className="relative w-full max-w-[1240px] overflow-hidden rounded-[28px] border border-[#E8E4DF] bg-[#FAFAF8] shadow-[0_24px_60px_rgba(22,10,10,0.08)]"
+        className="relative w-full max-w-[1240px] overflow-hidden border border-[#E6DFD2] bg-white"
         dir={isRTL ? "rtl" : "ltr"}
       >
         <div className="pointer-events-none absolute inset-y-8 left-1/2 hidden w-px -translate-x-1/2 bg-[#E8E4DF] lg:block" aria-hidden="true" />
@@ -92,18 +92,18 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
               >
                 <p
                   className="text-[clamp(36px,3.6vw,48px)] font-bold leading-none text-[#B38D42]"
-                  style={{ fontFamily: "Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-heading)" }}
                 >
                   {t.aboutYearsStat}
                 </p>
                 <span className="my-2 block h-px w-full max-w-[108px] bg-[#B38D42]" aria-hidden="true" />
-                <p className="max-w-[96px] text-[9px] font-semibold uppercase leading-[1.45] tracking-[0.13em] text-[#160A0A]">
+                <p className="max-w-[96px] text-[9px] font-semibold uppercase leading-[1.45] tracking-[0.13em] text-[#0E1A2B]">
                   {t.aboutYearsLabel}
                 </p>
               </div>
 
               {/* Circular video thumbnail */}
-              <div className="relative z-[1] shrink-0 rounded-full border border-[#B38D42]/35 p-[4px] shadow-[0_10px_32px_rgba(22,10,10,0.10)]">
+              <div className="relative z-[1] shrink-0 rounded-full border border-[#B38D42]/35 p-[4px] shadow-[0_10px_32px_rgba(14,26,43,0.10)]">
                 <div className="h-[208px] w-[208px] rounded-full border-[2.5px] border-[#B38D42] bg-white p-[3px] sm:h-[228px] sm:w-[228px] md:h-[248px] md:w-[248px]">
                   <div className="relative h-full w-full overflow-hidden rounded-full">
                     <Image
@@ -134,7 +134,7 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
                 <div className="min-w-0 pt-1">
                   <TrustedPeopleIcon />
                   <div
-                    className={`mt-2 text-[9px] font-semibold uppercase leading-[1.5] tracking-[0.11em] text-[#160A0A] ${
+                    className={`mt-2 text-[9px] font-semibold uppercase leading-[1.5] tracking-[0.11em] text-[#0E1A2B] ${
                       isRTL ? "text-right" : "text-left"
                     }`}
                   >
@@ -151,11 +151,11 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
             {/* Mobile stats row */}
             <div className="mt-5 flex w-full max-w-[540px] min-w-0 items-start justify-between gap-4 pb-2 sm:hidden">
               <div className={`min-w-0 shrink ${isRTL ? "text-left" : "text-right"}`}>
-                <p className="text-4xl font-bold leading-none text-[#B38D42]" style={{ fontFamily: "Georgia, serif" }}>
+                <p className="text-4xl font-bold leading-none text-[#B38D42]" style={{ fontFamily: "var(--font-heading)" }}>
                   {t.aboutYearsStat}
                 </p>
                 <span className="my-1.5 block h-px w-16 bg-[#B38D42]" aria-hidden="true" />
-                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#160A0A]">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#0E1A2B]">
                   {t.aboutYearsLabel}
                 </p>
               </div>
@@ -163,7 +163,7 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
                 <div className="min-w-0">
                   <TrustedPeopleIcon />
                   <div
-                    className={`mt-1.5 text-[8px] font-semibold uppercase leading-[1.45] tracking-[0.08em] text-[#160A0A] min-[360px]:text-[9px] min-[360px]:tracking-[0.1em] ${
+                    className={`mt-1.5 text-[8px] font-semibold uppercase leading-[1.45] tracking-[0.08em] text-[#0E1A2B] min-[360px]:text-[9px] min-[360px]:tracking-[0.1em] ${
                       isRTL ? "text-right" : "text-left"
                     }`}
                   >
@@ -179,13 +179,13 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
 
             {/* Overlapping testimonial card — stack below stats on mobile; overlap from sm+ only */}
             <div className="relative z-[3] mt-5 w-full max-w-[400px] px-2 sm:-mt-12 sm:mt-0">
-              <div className="relative rounded-2xl border border-[rgba(179,141,66,0.18)] bg-[rgba(179,141,66,0.10)] px-6 pb-6 pt-10 shadow-[0_14px_36px_rgba(22,10,10,0.08)] backdrop-blur-[2px]">
+              <div className="relative rounded-2xl border border-[rgba(179,141,66,0.18)] bg-[rgba(179,141,66,0.10)] px-6 pb-6 pt-10 shadow-[0_14px_36px_rgba(14,26,43,0.08)] backdrop-blur-[2px]">
                 <div className="absolute left-1/2 top-0 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#B38D42] text-sm font-bold leading-none text-white shadow-md">
                   &ldquo;
                 </div>
                 <blockquote
-                  className="mt-3 text-center text-[14px] italic leading-[1.75] text-[#160A0A]/82 md:text-[15px]"
-                  style={{ fontFamily: "Georgia, serif" }}
+                  className="mt-3 text-center text-[14px] italic leading-[1.75] text-[#0E1A2B]/82 md:text-[15px]"
+                  style={{ fontFamily: "var(--font-heading)" }}
                 >
                   {t.aboutTestimonial}
                 </blockquote>
@@ -203,8 +203,8 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
             </div>
 
             <h2
-              className="max-w-[480px] text-[clamp(28px,3.2vw,42px)] font-normal leading-[1.12] text-[#160A0A]"
-              style={{ fontFamily: "Georgia, serif" }}
+              className="max-w-[480px] text-[clamp(28px,3.2vw,42px)] font-normal leading-[1.12] text-[#0E1A2B]"
+              style={{ fontFamily: "var(--font-heading)" }}
             >
               {t.aboutHeadline}
             </h2>
@@ -212,9 +212,9 @@ export default function AboutSectionWithVideo({ t, isRTL }: AboutSectionWithVide
             <div className={`my-6 h-px w-full max-w-[480px] bg-[#B38D42]/55 ${isRTL ? "mr-0 ml-auto" : ""}`} aria-hidden="true" />
 
             {t.aboutDescription.map(text => (
-              <p key={text} className="mb-4 max-w-[480px] text-[15px] leading-[1.85] text-[#160A0A]/80 md:text-[16px]">{text}</p>
+              <p key={text} className="mb-4 max-w-[480px] text-[15px] leading-[1.85] text-[#0E1A2B]/80 md:text-[16px]">{text}</p>
             ))}
-            <Link href={isRTL ? "/ar/about" : "/en/about"} className="inline-flex rounded-md bg-[#B38D42] px-6 py-4 text-sm font-semibold text-white hover:bg-[#9A7635]">
+            <Link href={isRTL ? "/ar/about" : "/en/about"} className="ed-btn ed-btn-ink">
               {t.discover}
             </Link>
           </div>

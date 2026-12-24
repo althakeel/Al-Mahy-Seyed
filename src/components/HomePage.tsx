@@ -7,6 +7,7 @@ import Link from "next/link";
 import { translations, Locale } from "@/lib/translations";
 
 import FAQ from "@/components/FAQ";
+import CourtFeesCta from "@/components/CourtFeesCta";
 import ServicesSection from "@/components/ServicesSection";
 import GoogleReviews from "@/components/GoogleReviews";
 import Stats from "@/components/Stats";
@@ -14,6 +15,8 @@ import ClientLogosMarquee from "@/components/ClientLogosMarquee";
 import AboutSectionWithVideo from "@/components/AboutSectionWithVideo";
 import HeroLegalSearchPanel from "@/components/HeroLegalSearchPanel";
 import HeroBackgroundSlider from "@/components/HeroBackgroundSlider";
+import GlobalNetworkSection from "@/components/GlobalNetworkSection";
+import LinkedInFeedSection from "@/components/linkedin/LinkedInFeedSection";
 import { getHeroSlides } from "@/lib/hero-slides";
 
 function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -39,75 +42,68 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
   const [profession, location] = copy.headline.split(" in ");
   const yearsCount = "15+";
 
-  const heroOverlayGradient = isRTL
-    ? "linear-gradient(270deg, rgba(10,6,6,0.94) 0%, rgba(10,6,6,0.82) 43%, rgba(10,6,6,0.58) 70%, rgba(10,6,6,0.42) 100%)"
-    : "linear-gradient(90deg, rgba(10,6,6,0.94) 0%, rgba(10,6,6,0.82) 43%, rgba(10,6,6,0.58) 70%, rgba(10,6,6,0.42) 100%)";
+  const credentials = isRTL
+    ? [
+        { value: yearsCount, label: "عامًا من الخبرة القانونية" },
+        { value: String(copy.services.length), label: "مجالات خدمة متكاملة" },
+        { value: "عربي · EN", label: "استشارات بلغتين" },
+        { value: "دبي", label: "خدماتنا في جميع أنحاء الإمارات" },
+      ]
+    : [
+        { value: yearsCount, label: "Years of legal excellence" },
+        { value: String(copy.services.length), label: "Integrated service lines" },
+        { value: "AR · EN", label: "Bilingual advisory" },
+        { value: "Dubai", label: "Serving clients across the UAE" },
+      ];
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} lang={lang} className="w-full overflow-x-hidden">
-      {/* HERO SECTION */}
-      <section className="relative flex min-h-[680px] w-full items-center overflow-hidden bg-[#100B0B] max-md:min-h-[580px] md:min-h-[720px]">
+    <div dir={isRTL ? "rtl" : "ltr"} lang={lang} className="w-full overflow-x-hidden bg-[#F7F4EE]">
+      {/* HERO — full-bleed editorial */}
+      <section className="relative isolate flex min-h-[760px] w-full flex-col overflow-hidden bg-[#0A1422] md:min-h-[860px]">
         <HeroBackgroundSlider slides={heroSlides} activeIndex={0} isRTL={isRTL} />
 
-        <div className="absolute inset-0" style={{ background: heroOverlayGradient }} aria-hidden="true" />
-        <div className="absolute inset-0 bg-[rgba(10,6,6,0.22)] min-[901px]:hidden" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#100B0B] to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: isRTL
+              ? "linear-gradient(270deg, rgba(8,16,30,0.94) 0%, rgba(8,16,30,0.80) 42%, rgba(8,16,30,0.45) 75%, rgba(8,16,30,0.30) 100%)"
+              : "linear-gradient(90deg, rgba(8,16,30,0.94) 0%, rgba(8,16,30,0.80) 42%, rgba(8,16,30,0.45) 75%, rgba(8,16,30,0.30) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0A1422] via-[#0A1422]/70 to-transparent" aria-hidden="true" />
 
-        <div className="relative z-10 w-full px-4 py-24 max-md:py-24 md:px-8 md:py-32">
-          <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-8 min-[901px]:grid-cols-[minmax(0,1fr)_380px] min-[901px]:gap-10">
-            {/* Left copy */}
-            <div
-              className={`hero-fade-up ${isRTL ? "text-right min-[901px]:order-2 min-[901px]:pl-6 lg:pl-10" : "text-left min-[901px]:order-1 min-[901px]:pl-6 lg:pl-10"}`}
-            >
-              <div className={`mb-5 flex items-center gap-3 ${isRTL ? "flex-row-reverse justify-end" : ""}`}>
-                <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">
-                  {copy.tagline}
-                </p>
-              </div>
+        <div className="relative z-10 flex flex-1 items-center pt-32 pb-14 md:pt-40">
+          <div className="ed-container grid grid-cols-1 items-end gap-12 min-[1101px]:grid-cols-[minmax(0,1fr)_400px]">
+            <div className="hero-fade-up text-start">
+              <p className="ed-eyebrow">{copy.tagline}</p>
 
-              <h1
-                className="max-w-[740px] text-[clamp(30px,3.6vw,48px)] font-semibold leading-[1.08] text-white lg:text-[48px]"
-                style={{
-                  fontFamily: "Georgia, serif",
-                }}
-              >
+              <h1 className="mt-7 max-w-[820px] text-[clamp(44px,6vw,84px)] font-medium leading-[0.98] text-white [html[lang=ar]_&]:font-bold [html[lang=ar]_&]:leading-[1.3] [html[lang=ar]_&]:text-[clamp(38px,5vw,72px)]">
                 {isRTL || !location ? copy.headline : (
-                  <>{profession}{" "}<span className="xl:block">in {location}</span></>
+                  <>
+                    {profession}
+                    <span className="mt-2 block italic text-[#E8D5A8]">in {location}</span>
+                  </>
                 )}
               </h1>
 
-              <div className={`mt-5 h-px max-w-[620px] bg-[rgba(179,141,66,0.35)] ${isRTL ? "mr-0 ml-auto" : ""}`} aria-hidden="true" />
-
-              <p className="mt-5 max-w-[580px] text-[15px] leading-[1.65] text-[rgba(255,255,255,0.78)] md:text-[16px]">
+              <p className="mt-8 max-w-[560px] text-[15.5px] leading-[1.85] text-white/75 md:text-[17px]">
                 {copy.intro}
               </p>
 
-              <div className="mt-8 flex flex-wrap justify-start gap-3.5 max-sm:flex-col max-sm:items-stretch">
-                <Link
-                  href={`/${lang}/contact`}
-                  translate="no"
-                  className="notranslate hero-btn-glow-solid inline-flex h-[52px] max-sm:w-full max-sm:justify-center items-center gap-2 rounded-md bg-[#B38D42] px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-[#9A7635] hover:bg-[#9A7635] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
-                >
-                  <span translate="no" className="notranslate">
-                    {copy.book}
-                  </span>
+              <div className="mt-10 flex flex-wrap gap-4 max-sm:flex-col max-sm:items-stretch">
+                <Link href={`/${lang}/contact`} translate="no" className="notranslate ed-btn ed-btn-gold">
+                  <span translate="no" className="notranslate">{copy.book}</span>
                   <ArrowIcon className={`h-3.5 w-3.5 ${isRTL ? "rotate-180" : ""}`} />
                 </Link>
-                <a
-                  href="#services"
-                  translate="no"
-                  className="notranslate hero-btn-glow-outline inline-flex h-[52px] max-sm:w-full max-sm:justify-center items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[rgba(179,141,66,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
-                >
-                  <span translate="no" className="notranslate">
-                    {copy.explore}
-                  </span>
-                  <ArrowIcon className={`h-4 w-4 text-[#B38D42] ${isRTL ? "rotate-180" : ""}`} />
+                <a href="#services" translate="no" className="notranslate ed-btn ed-btn-ghost-light">
+                  <span translate="no" className="notranslate">{copy.explore}</span>
                 </a>
               </div>
-              <ul className="mt-6 flex flex-wrap gap-4 text-sm text-white">
+
+              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[13px] text-white/80">
                 {copy.trust.map(label => (
-                  <li key={label} className="flex items-center gap-2">
+                  <li key={label} className="flex items-center gap-2.5">
                     <span aria-hidden className="text-[#B38D42]"><FeatureIcon type="shield" /></span>
                     {label}
                   </li>
@@ -115,37 +111,39 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
               </ul>
             </div>
 
-            {/* Right glass panel */}
-            <div className={`hero-fade-up-delay relative min-[901px]:mt-10 min-[901px]:translate-y-3 ${isRTL ? "min-[901px]:order-1" : "min-[901px]:order-2"}`}>
-              <div
-                className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(179,141,66,0.12),transparent_68%)]"
-                aria-hidden="true"
-              />
-
-              <div className="hero-glass-card-wrap mx-auto w-full max-w-[380px] min-[901px]:ml-auto min-[901px]:mr-0">
-                <div className="hero-glass-card w-full rounded-[15px] p-5 min-[901px]:p-6">
-                  <div className={`relative z-[1] ${isRTL ? "text-right" : "text-left"}`}>
-                    <p
-                      className="text-[clamp(52px,5.5vw,64px)] font-bold leading-none text-[#B38D42]"
-                      style={{ fontFamily: '"Mizra", Georgia, serif' }}
-                    >
-                      {yearsCount}
-                    </p>
-                    <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-                      {isRTL ? "عامًا من التميز القانوني" : "Years of Legal Excellence"}
-                    </p>
-                    <p className="mt-1.5 text-[13px] text-[#D0CACA]">
-                      {isRTL ? "موثوقون في دبي وجميع الإمارات" : "Trusted across Dubai & the UAE"}
-                    </p>
-                  </div>
-
-                  <div className="relative z-[1] my-5 h-px w-full bg-[rgba(179,141,66,0.35)]" aria-hidden="true" />
-
-                  <HeroLegalSearchPanel locale={lang} align={isRTL ? "end" : "start"} />
-                </div>
+            {/* Search panel */}
+            <div className="hero-fade-up-delay w-full max-w-[420px] justify-self-start min-[1101px]:justify-self-end">
+              <div className="border border-white/15 border-t-[#B38D42] border-t-2 bg-[#0A1422]/70 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl md:p-7">
+                <p className="font-[family-name:var(--font-heading)] text-[26px] leading-tight text-white">
+                  {isRTL ? "ابحث في خدماتنا أو اطرح سؤالك القانوني" : "Search our services or ask a legal question"}
+                </p>
+                <div className="my-5 h-px w-full bg-white/10" aria-hidden="true" />
+                <HeroLegalSearchPanel locale={lang} align={isRTL ? "end" : "start"} />
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Credentials band */}
+        <div className="relative z-10 border-t border-white/10 bg-[#0A1422]/60 backdrop-blur-md">
+          <dl className="ed-container grid grid-cols-2 lg:grid-cols-4">
+            {credentials.map((item, index) => (
+              <div
+                key={item.label}
+                className={`py-6 md:py-8 ${index > 0 ? "lg:border-s lg:border-white/10 lg:ps-8" : ""} ${index % 2 === 1 ? "max-lg:border-s max-lg:border-white/10 max-lg:ps-5" : ""} ${index > 1 ? "max-lg:border-t max-lg:border-white/10" : ""}`}
+              >
+                <dt className="sr-only">{item.label}</dt>
+                <dd>
+                  <span className="block font-[family-name:var(--font-heading)] text-[34px] [font-variant-numeric:lining-nums] leading-none text-[#E8D5A8] md:text-[42px]">
+                    {item.value}
+                  </span>
+                  <span className="mt-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-white/60 [html[lang=ar]_&]:text-[13px] [html[lang=ar]_&]:tracking-normal">
+                    {item.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -170,14 +168,17 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
 
       <Stats locale={lang} />
       <WhyChooseAlmahy locale={lang} />
+      <GlobalNetworkSection locale={lang} />
       <ClientLogosMarquee locale={lang} />
 
       <GoogleReviews locale={lang} />
 
       <HomeBlogs locale={lang} />
       {latestNews}
+      <LinkedInFeedSection locale={lang} />
 
       <FAQ locale={lang} />
+      <CourtFeesCta locale={lang} />
     </div>
   );
 }

@@ -11,7 +11,7 @@ interface ServiceFaqSectionProps {
 function QuestionContent({ question }: { question: string }) {
   return (
     <>
-      <span className="font-semibold text-[#160A0A]">{question}</span>
+      <span className="font-semibold text-[#0E1A2B]">{question}</span>
       <span
         aria-hidden="true"
         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B38D42]/45 text-xl text-[#B38D42] transition-transform group-open:rotate-45"
@@ -33,7 +33,7 @@ export default function ServiceFaqSection({ isArabic, legal, items, headingQuest
             </p>
           )}
 
-          <h2 className="mt-3 text-3xl font-bold text-[#160A0A] md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold text-[#0E1A2B] md:text-4xl">
             {isArabic ? (legal ? 'الأسئلة الشائعة' : 'الأسئلة المتكررة') : 'Frequently Asked Questions'}
           </h2>
 
@@ -73,7 +73,7 @@ export default function ServiceFaqSection({ isArabic, legal, items, headingQuest
                 id={legal ? 'legal-answer-' + index : undefined}
                 className="border-t border-[#B38D42]/15 px-5 py-4"
               >
-                <p className="text-[15px] leading-8 text-[#160A0A]/75">{item.answer}</p>
+                <p className="text-[15px] leading-8 text-[#0E1A2B]/75">{item.answer}</p>
               </div>
             </details>
           ))}

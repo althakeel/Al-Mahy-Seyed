@@ -21,9 +21,9 @@ export default function CountryDetailNewsSection({
   }
 
   return (
-    <section className="border-t border-[#B38D42]/10 bg-[#F1EFF0] py-10 md:py-12">
+    <section className="border-t border-[#B38D42]/10 bg-[#F7F4EE] py-10 md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
-        <h2 className={`text-3xl font-bold text-[#160A0A] md:text-4xl ${isArabic ? 'text-right' : 'text-left'}`}>
+        <h2 className={`text-3xl font-bold text-[#0E1A2B] md:text-4xl ${isArabic ? 'text-right' : 'text-left'}`}>
           {title}
         </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
@@ -33,9 +33,9 @@ export default function CountryDetailNewsSection({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-[18px] border border-transparent p-3 transition-all hover:border-[#B38D42]/25 hover:bg-white hover:shadow-[0_12px_28px_rgba(20,15,7,0.06)]"
+              className="group block rounded-[18px] border border-transparent p-3 transition-all hover:border-[#B38D42]/25 hover:bg-white hover:shadow-[0_12px_28px_rgba(14,26,43,0.06)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-[#B38D42]/20 bg-[#160A0A]/10">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-[#B38D42]/20 bg-[#0E1A2B]/10">
                 <img
                   src={item.image}
                   alt=""
@@ -43,8 +43,8 @@ export default function CountryDetailNewsSection({
                   loading="lazy"
                 />
               </div>
-              <h3 className="mt-4 text-lg font-bold leading-snug text-[#160A0A]">{item.title}</h3>
-              {item.source ? <p className="mt-2 text-xs text-[#160A0A]/50">{item.source}</p> : null}
+              <h3 className="mt-4 text-lg font-bold leading-snug text-[#0E1A2B]">{item.title}</h3>
+              {item.source ? <p className="mt-2 text-xs text-[#0E1A2B]/50">{item.source}</p> : null}
             </a>
           ))}
         </div>

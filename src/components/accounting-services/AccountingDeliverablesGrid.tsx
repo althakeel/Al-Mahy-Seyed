@@ -55,14 +55,14 @@ export default function AccountingDeliverablesGrid({
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B38D42]">{eyebrow}</p>
           </div>
-          <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{title}</h2>
+          <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{title}</h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
           {services.map((service, index) => (
             <article
               key={service.title}
-              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#F1EFF0]/40 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:bg-white hover:shadow-[0_16px_35px_rgba(20,15,7,0.08)] md:p-6"
+              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#F7F4EE]/40 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:bg-white hover:shadow-[0_16px_35px_rgba(14,26,43,0.08)] md:p-6"
             >
               <div className={`mb-3 flex items-start gap-3 ${isArabic ? 'flex-row-reverse text-right' : ''}`}>
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#B38D42]/50 bg-[#B38D42]/12 text-[#B38D42] transition-colors group-hover:bg-[#B38D42] group-hover:text-white">
@@ -72,11 +72,11 @@ export default function AccountingDeliverablesGrid({
                   <span className="text-xs font-bold tracking-[0.16em] text-[#B38D42]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-1 text-xl font-bold text-[#160A0A]">{service.title}</h3>
+                  <h3 className="mt-1 text-xl font-bold text-[#0E1A2B]">{service.title}</h3>
                   <div className="mt-2 h-px w-10 bg-[#B38D42]/45" aria-hidden="true" />
                 </div>
               </div>
-              <p className={`text-sm leading-7 text-[#160A0A]/70 md:text-[15px] ${isArabic ? 'text-right' : 'text-left'}`}>
+              <p className={`text-sm leading-7 text-[#0E1A2B]/70 md:text-[15px] ${isArabic ? 'text-right' : 'text-left'}`}>
                 {service.desc}
               </p>
             </article>

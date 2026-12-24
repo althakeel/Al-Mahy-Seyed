@@ -24,7 +24,7 @@ async function BlogShowcase({ locale }: { locale: Locale }) {
     : ar ? "استكشف مقالاتنا" : "Explore Our Blogs";
 
   return (
-    <section aria-labelledby="home-blogs-title" className="bg-[#F3F1EE] px-4 py-10 text-[#160A0A] md:px-8 md:py-12">
+    <section aria-labelledby="home-blogs-title" className="bg-[#F3F1EE] px-4 py-10 text-[#0E1A2B] md:px-8 md:py-12">
       <div className="mx-auto max-w-[1250px] text-center">
         {populated ? (
           <div aria-hidden className="mx-auto mb-5 h-px w-16 bg-[#B38D42]" />
@@ -34,7 +34,7 @@ async function BlogShowcase({ locale }: { locale: Locale }) {
           </div>
         )}
         <h2 id="home-blogs-title" className="text-3xl font-bold md:text-4xl">{translations[locale].blogs}</h2>
-        <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#160A0A]/75">{homepageContent[locale].blog}</p>
+        <p className="mx-auto mt-3 max-w-2xl leading-7 text-[#0E1A2B]/75">{homepageContent[locale].blog}</p>
         {populated && (
           <div className="mt-8 grid auto-rows-fr gap-6 text-start md:grid-cols-2 lg:grid-cols-3">
             {blogs.map(blog => (

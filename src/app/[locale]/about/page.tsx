@@ -1,3 +1,4 @@
+import GlobalNetworkSection from "@/components/GlobalNetworkSection";
 import type { Metadata } from "next";
 import JsonLd from "@/components/structured-data/JsonLd";
 import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
@@ -132,6 +133,8 @@ export default async function AboutPage({
           isAr ? "نقاش فريق الماحي للخدمات القانونية" : "Almahy Legal Services team discussion"
         }
       />
+
+      <GlobalNetworkSection locale={lang} />
 
       <AboutBenefitsSection
         isArabic={isAr}

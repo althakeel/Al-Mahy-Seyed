@@ -32,7 +32,7 @@ export default function BlogsExploreCard({
   viewAllLabel,
 }: BlogsExploreCardProps) {
   return (
-    <div className="relative mb-12 overflow-hidden rounded-[20px] border border-[#B38D42]/20 bg-white px-6 py-8 shadow-[0_12px_40px_rgba(20,15,7,0.06)] md:px-10 md:py-10">
+    <div className="relative mb-12 overflow-hidden rounded-[20px] border border-[#B38D42]/20 bg-white px-6 py-8 shadow-[0_12px_40px_rgba(14,26,43,0.06)] md:px-10 md:py-10">
       <div
         className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-[#B38D42]/8 blur-3xl"
         aria-hidden="true"
@@ -56,18 +56,18 @@ export default function BlogsExploreCard({
               <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">{eyebrow}</p>
             </div>
-            <h2 className="text-2xl font-bold text-[#160A0A] md:text-3xl" style={{ fontFamily: 'Georgia, serif' }}>
+            <h2 className="text-2xl font-bold text-[#0E1A2B] md:text-3xl" style={{ fontFamily: 'var(--font-heading)' }}>
               {title}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#160A0A]/65 md:text-[15px]">{description}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#0E1A2B]/65 md:text-[15px]">{description}</p>
           </div>
         </div>
 
         <div
-          className={`mx-auto flex w-full max-w-fit shrink-0 items-center justify-center gap-4 rounded-2xl border border-[#B38D42]/15 bg-[#F1EFF0] px-5 py-4 lg:mx-0 lg:w-auto lg:justify-start ${isRTL ? 'flex-row-reverse' : ''}`}
+          className={`mx-auto flex w-full max-w-fit shrink-0 items-center justify-center gap-4 rounded-2xl border border-[#B38D42]/15 bg-[#F7F4EE] px-5 py-4 lg:mx-0 lg:w-auto lg:justify-start ${isRTL ? 'flex-row-reverse' : ''}`}
         >
           <div className={`text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
-            <p className="text-3xl font-bold leading-none text-[#160A0A]">{articleCount}</p>
+            <p className="text-3xl font-bold leading-none text-[#0E1A2B]">{articleCount}</p>
             <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B38D42]">
               {articlesCountLabel}
             </p>

@@ -22,16 +22,16 @@ interface LegalServicesCtaProps {
 
 export default function LegalServicesCta({ locale, copy, contactLabel, isArabic }: LegalServicesCtaProps) {
   return (
-    <section className="border-t border-[#B38D42]/15 bg-[#F1EFF0] py-14 md:py-16">
+    <section className="border-t border-[#B38D42]/15 bg-[#F7F4EE] py-14 md:py-16">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div
-          className={`flex flex-col gap-8 rounded-[22px] border border-[#B38D42]/25 bg-white px-6 py-10 shadow-[0_16px_35px_rgba(20,15,7,0.06)] md:flex-row md:items-center md:justify-between md:px-10 md:py-12 ${
+          className={`flex flex-col gap-8 rounded-[22px] border border-[#B38D42]/25 bg-white px-6 py-10 shadow-[0_16px_35px_rgba(14,26,43,0.06)] md:flex-row md:items-center md:justify-between md:px-10 md:py-12 ${
             isArabic ? 'text-right' : 'text-left'
           }`}
         >
           <div className="max-w-xl">
-            <h2 className="text-3xl font-bold text-[#160A0A] md:text-4xl">{copy.title}</h2>
-            <p className="mt-3 text-[15px] leading-7 text-[#160A0A]/70">{copy.subtitle}</p>
+            <h2 className="text-3xl font-bold text-[#0E1A2B] md:text-4xl">{copy.title}</h2>
+            <p className="mt-3 text-[15px] leading-7 text-[#0E1A2B]/70">{copy.subtitle}</p>
           </div>
           <div className={`flex flex-wrap gap-3.5 ${isArabic ? 'justify-end' : ''}`}>
             <a
@@ -45,7 +45,7 @@ export default function LegalServicesCta({ locale, copy, contactLabel, isArabic 
             </a>
             <Link
               href={`/${locale}/contact`}
-              className="hero-btn-glow-outline inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#160A0A] transition-all duration-200 hover:bg-[rgba(179,141,66,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
+              className="hero-btn-glow-outline inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-md bg-transparent px-7 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0E1A2B] transition-all duration-200 hover:bg-[rgba(179,141,66,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B38D42]"
             >
               {contactLabel}
               <ArrowIcon className={`h-4 w-4 text-[#B38D42] ${isArabic ? 'rotate-180' : ''}`} />

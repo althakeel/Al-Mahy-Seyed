@@ -34,7 +34,7 @@ export default function AccountingWhyChooseSection({
   items,
 }: AccountingWhyChooseSectionProps) {
   return (
-    <section className="border-y border-[#B38D42]/10 bg-[#100B0B] py-10 text-white md:py-12">
+    <section className="border-y border-[#B38D42]/10 bg-[#0A1422] py-10 text-white md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <h2 className={`max-w-3xl text-3xl font-bold md:text-4xl ${isArabic ? 'ms-auto text-right' : 'text-left'}`}>
           {title}
@@ -44,7 +44,7 @@ export default function AccountingWhyChooseSection({
           {items.map((item, index) => (
             <article
               key={item.title}
-              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#160A0A]/70 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+              className="group flex flex-col rounded-[18px] border border-[#B38D42]/20 bg-[#0E1A2B]/70 p-5 transition-all duration-250 hover:-translate-y-1 hover:border-[#B38D42]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
             >
               <div className={`mb-3 flex items-center gap-3 ${isArabic ? 'flex-row-reverse justify-end text-right' : ''}`}>
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B38D42]/50 bg-[#B38D42]/12 text-[#B38D42] transition-colors group-hover:bg-[#B38D42] group-hover:text-white">

@@ -113,7 +113,7 @@ export default function ClientLogosMarquee({ locale }: ClientLogosMarqueeProps) 
             <span className="h-px w-8 bg-[#B38D42]" aria-hidden="true" />
           </div>
 
-          <h2 className="mt-3 text-[clamp(1.35rem,2.6vw,1.85rem)] font-bold leading-tight text-[#160A0A]">
+          <h2 className="mt-3 text-[clamp(1.35rem,2.6vw,1.85rem)] font-bold leading-tight text-[#0E1A2B]">
             {isArabic ? "موثوقون من شركات رائدة" : "Trusted by leading companies"}
           </h2>
         </div>

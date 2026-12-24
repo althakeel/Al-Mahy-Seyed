@@ -13,8 +13,8 @@ export default function AboutHeroBackground() {
         sizes="(max-width: 1920px) 100vw, 1920px"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-[#160A0A]/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#160A0A]/35 via-transparent to-[#160A0A]/10" />
+      <div className="absolute inset-0 bg-[#0E1A2B]/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1A2B]/35 via-transparent to-[#0E1A2B]/10" />
     </div>
   );
 }

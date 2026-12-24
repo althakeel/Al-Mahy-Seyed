@@ -60,7 +60,7 @@ export default async function LegalNewsArticle({ params }: Props) {
   const articlePath = `${indexPath}/${news.slug}`;
 
   return (
-    <main className="min-h-screen bg-[#F1EFF0]" dir={isRTL ? 'rtl' : 'ltr'}>
+    <main className="min-h-screen bg-[#F7F4EE]" dir={isRTL ? 'rtl' : 'ltr'}>
       <JsonLd id="legal-news-article-schema" data={{
         ...buildArticleSchema({ locale: lang, slug, headline: title, description, datePublished: news.date, image: newsBanner(news, lang) }),
         '@type': 'NewsArticle',

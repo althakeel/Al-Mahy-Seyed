@@ -10,7 +10,7 @@ interface ContactFormSectionProps {
 
 export default function ContactFormSection({ isArabic, lang, title, subtitle }: ContactFormSectionProps) {
   return (
-    <section className="bg-[#100B0B] py-10 md:py-12">
+    <section className="bg-[#0A1422] py-10 md:py-12">
       <div className="mx-auto max-w-[1250px] px-4 md:px-8">
         <div className="contact-form-border-wrap mx-auto max-w-3xl">
           <div
