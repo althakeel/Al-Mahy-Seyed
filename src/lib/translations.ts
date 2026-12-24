@@ -106,7 +106,7 @@ export const translations = {
     aboutTrustedLine3: "Individuals",
     aboutTrustedLine4: "Investors",
     aboutDescription:
-      "Almahy Legal Services is a leading law firm in Dubai with over 25 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
+      "Almahy Legal Services is a leading legal consultancy in Dubai with over 25 years of experience providing legal consultation, corporate services, notary services, and comprehensive legal solutions. Serving individuals, businesses, and investors across the UAE, we combine local expertise with a global network of legal professionals to deliver trusted, client-focused legal support.",
     
   },
   ar: {
