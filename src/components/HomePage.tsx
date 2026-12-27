@@ -9,6 +9,7 @@ import { translations, Locale } from "@/lib/translations";
 import FAQ from "@/components/FAQ";
 import ServicesSection from "@/components/ServicesSection";
 import GoogleReviews from "@/components/GoogleReviews";
+import HomeIndustriesStrip from "@/components/industries/HomeIndustriesStrip";
 import Stats from "@/components/Stats";
 import ClientLogosMarquee from "@/components/ClientLogosMarquee";
 import AboutSectionWithVideo from "@/components/AboutSectionWithVideo";
@@ -167,6 +168,8 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
       />
 
       <ServicesSection locale={lang} />
+
+      <HomeIndustriesStrip locale={lang} />
 
       <Stats locale={lang} />
       <WhyChooseAlmahy locale={lang} />

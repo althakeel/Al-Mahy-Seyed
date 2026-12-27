@@ -9,6 +9,8 @@ import {
   buildLocalePath,
   buildHreflangLanguages,
 } from '@/lib/site-metadata';
+import { SERVICE_LANDING_SLUGS } from '@/lib/service-landing-content';
+import { INDUSTRY_SLUGS } from '@/lib/industries-content';
 import { team } from '@/data/team';
 
 // ========================================
@@ -113,6 +115,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         0.8,
       ),
     );
+  }
+
+  entries.push(...createLocalizedEntries(baseUrl, '/industries', 0.8));
+  for (const slug of INDUSTRY_SLUGS) {
+    entries.push(...createLocalizedEntries(baseUrl, `/industries/${slug}`, 0.7));
+  }
+
+  for (const slug of SERVICE_LANDING_SLUGS) {
+    entries.push(...createLocalizedEntries(baseUrl, `/${slug}`, 0.8));
   }
 
   // Second passport main page

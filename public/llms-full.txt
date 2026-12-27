@@ -107,3 +107,45 @@ The selected articles are examples from the public archive, not a complete or au
 
 - [Short LLM index](https://www.almahy.com/llms.txt): Concise website directory.
 - [XML Sitemap](https://www.almahy.com/sitemap.xml): Public URL discovery.
+
+## Industries we serve | ???????? ???? ??????
+
+- [Industries we serve](https://www.almahy.com/en/industries)
+- [Clinics & Medical Centres](https://www.almahy.com/en/industries/clinics-healthcare)
+- [Hospitals](https://www.almahy.com/en/industries/hospitals)
+- [Contracting & Construction](https://www.almahy.com/en/industries/contracting-construction)
+- [Real Estate Developers](https://www.almahy.com/en/industries/real-estate-developers)
+- [Car Showrooms & Automotive](https://www.almahy.com/en/industries/car-showrooms-automotive)
+- [Securities Firms & Financial Brokers](https://www.almahy.com/en/industries/financial-brokers-securities)
+- [Banks & Finance Companies](https://www.almahy.com/en/industries/banks-finance-companies)
+- [Trading, Import & Export](https://www.almahy.com/en/industries/trading-import-export)
+- [Restaurants & Cafés](https://www.almahy.com/en/industries/restaurants-cafes)
+- [Property Brokerage & Management](https://www.almahy.com/en/industries/property-brokerage-management)
+- [Family Businesses & Private Wealth](https://www.almahy.com/en/industries/family-businesses)
+- [Foreign Investors & Companies Entering the UAE](https://www.almahy.com/en/industries/foreign-investors)
+- [القطاعات التي نخدمها](https://www.almahy.com/ar/industries)
+- [العيادات والمراكز الطبية](https://www.almahy.com/ar/industries/clinics-healthcare)
+- [المستشفيات](https://www.almahy.com/ar/industries/hospitals)
+- [المقاولات والإنشاءات](https://www.almahy.com/ar/industries/contracting-construction)
+- [المطورون العقاريون](https://www.almahy.com/ar/industries/real-estate-developers)
+- [معارض السيارات وقطاع المركبات](https://www.almahy.com/ar/industries/car-showrooms-automotive)
+- [شركات الأوراق المالية والوسطاء الماليون](https://www.almahy.com/ar/industries/financial-brokers-securities)
+- [البنوك وشركات التمويل](https://www.almahy.com/ar/industries/banks-finance-companies)
+- [التجارة والاستيراد والتصدير](https://www.almahy.com/ar/industries/trading-import-export)
+- [المطاعم والكافيهات](https://www.almahy.com/ar/industries/restaurants-cafes)
+- [الوساطة وإدارة العقارات](https://www.almahy.com/ar/industries/property-brokerage-management)
+- [الشركات العائلية والثروات الخاصة](https://www.almahy.com/ar/industries/family-businesses)
+- [المستثمرون الأجانب والشركات الداخلة إلى الإمارات](https://www.almahy.com/ar/industries/foreign-investors)
+
+## Related services | ????? ??? ???
+
+- [Debt Collection and Bounced Cheque Recovery in Dubai](https://www.almahy.com/en/debt-collection-dubai)
+- [Rental Dispute Services in Dubai](https://www.almahy.com/en/rental-disputes-dubai)
+- [UAE Golden Visa Services in Dubai](https://www.almahy.com/en/golden-visa-dubai)
+- [Trademark Registration in the UAE](https://www.almahy.com/en/trademark-registration-uae)
+- [Legal Notices in Dubai and the UAE](https://www.almahy.com/en/legal-notice-dubai)
+- [تحصيل الديون والشيكات المرتجعة في دبي](https://www.almahy.com/ar/debt-collection-dubai)
+- [قضايا ونزاعات الإيجار في دبي](https://www.almahy.com/ar/rental-disputes-dubai)
+- [خدمات الإقامة الذهبية في دبي والإمارات](https://www.almahy.com/ar/golden-visa-dubai)
+- [تسجيل العلامة التجارية في الإمارات](https://www.almahy.com/ar/trademark-registration-uae)
+- [الإنذارات القانونية في دبي والإمارات](https://www.almahy.com/ar/legal-notice-dubai)
