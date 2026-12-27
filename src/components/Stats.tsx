@@ -228,7 +228,7 @@ export default function Stats({ locale }: { locale: Locale }) {
       badge: 'OUR ACHIEVEMENTS',
       title: 'Our Proven Track Record',
       stats: [
-        { number: '25+', label: 'Years of Experience', icon: 'landmark' },
+        { number: '15+', label: 'Years of Experience', icon: 'landmark' },
         { number: '5000+', label: 'Cases Won', icon: 'award' },
         { number: '98%', label: 'Satisfied Clients', icon: 'scale' },
         { number: '50+', label: 'Professional Team Members', icon: 'users' },
@@ -240,7 +240,7 @@ export default function Stats({ locale }: { locale: Locale }) {
       badge: 'إنجازاتنا',
       title: 'سجلّ إنجازاتنا',
       stats: [
-        { number: '25+', label: 'سنوات من الخبرة', icon: 'landmark' },
+        { number: '15+', label: 'سنوات من الخبرة', icon: 'landmark' },
         { number: '5000+', label: 'قضية فازت بها', icon: 'award' },
         { number: '98%', label: 'عملاء راضون', icon: 'scale' },
         { number: '50+', label: 'أعضاء الفريق المحترف', icon: 'users' },
@@ -291,8 +291,8 @@ export default function Stats({ locale }: { locale: Locale }) {
             </span>
             <span className="h-px w-10 bg-[#B38D42]" aria-hidden="true" />
           </div>
-          <h2 className="mt-5 text-3xl font-bold text-[#0E1A2B] md:text-4xl">{pageContent.title}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-[#0E1A2B]/75">
+          <h2 className="mt-5 text-3xl font-bold text-[#160A0A] md:text-4xl">{pageContent.title}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-[#160A0A]/75">
             {isArabic ? 'يعكس عملنا قيمنا. ونعتز بثقة عملائنا وبما نقدّمه لهم من خدمات.' : 'Our work reflects our values. We take pride in the trust our clients place in us and the work we do for them.'}
           </p>
         </div>

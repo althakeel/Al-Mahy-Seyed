@@ -62,8 +62,8 @@ export default async function ContactPage({
     {
       label: t.address,
       lines: isAr
-        ? ["برج الصقر للأعمال، الطابق الثاني", "شارع الشيخ زايد، المركز التجاري الثاني، دبي"]
-        : ["Al Saqr Business Tower, 2nd Floor", "Sheikh Zayed Rd, Trade Centre 2, Dubai, UAE"],
+        ? ["برج الصقر للأعمال، الطابق الثاني", "شارع الشيخ زايد، مركز دبي المالي العالمي، دبي"]
+        : ["Al Saqr Business Tower, 2nd Floor", "Sheikh Zayed Rd, DIFC, Dubai, UAE"],
       icon: officeIcons.address,
     },
     {
@@ -99,7 +99,7 @@ export default async function ContactPage({
           },
         ])}
       />
-    <main dir={dir} className="bg-[#0A1422] text-white">
+    <main dir={dir} className="bg-[#100B0B] text-white">
       <ContactHero
         isArabic={isAr}
         eyebrow={isAr ? "تواصل معنا" : "Contact"}

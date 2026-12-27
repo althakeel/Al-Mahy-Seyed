@@ -1,6 +1,5 @@
 import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import { Locale } from '@/lib/translations';
-import { INDUSTRIES } from '@/lib/industries-content';
 
 export type SearchResultType = 'page' | 'service' | 'blog' | 'external';
 
@@ -38,8 +37,8 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     path: '',
     titleEn: 'Home',
     titleAr: 'الرئيسية',
-    descriptionEn: 'Almahy Legal Services, a trusted legal consultancy in Dubai since 2000.',
-    descriptionAr: 'الماحي للخدمات القانونية شركة محاماة موثوقة في دبي بخبرة تزيد عن 25 عامًا.',
+    descriptionEn: 'Almahy Legal Services trusted law firm in Dubai with 15+ years of excellence.',
+    descriptionAr: 'الماحي للخدمات القانونية شركة محاماة موثوقة في دبي بخبرة تزيد عن 15 عامًا.',
     keywords: ['law firm', 'dubai', 'uae', 'legal'],
   },
   {
@@ -152,28 +151,7 @@ const STATIC_ENTRIES: StaticSearchEntry[] = [
     descriptionAr: 'تواصل مع الماحي للخدمات القانونية لحجز استشارة في دبي.',
     keywords: ['contact', 'consultation', 'phone', 'email'],
   },
-  {
-    id: 'industries',
-    type: 'page',
-    path: '/industries',
-    titleEn: 'Industries We Serve',
-    titleAr: 'القطاعات التي نخدمها',
-    descriptionEn: 'Legal services for clinics, contractors, developers, car showrooms, brokers, trading companies, restaurants, property managers, family businesses and foreign investors.',
-    descriptionAr: 'خدمات قانونية للعيادات والمقاولات والمطورين العقاريين ومعارض السيارات والوسطاء الماليين وشركات التجارة والمطاعم وإدارة العقارات والشركات العائلية والمستثمرين الأجانب.',
-    keywords: ['industries', 'sectors', 'clinic', 'contractor', 'developer', 'showroom', 'broker', 'trading', 'restaurant', 'property management', 'family business', 'investor'],
-  },
-  ...INDUSTRIES.map(
-    (industry): StaticSearchEntry => ({
-      id: `industry-${industry.slug}`,
-      type: 'service',
-      path: `/industries/${industry.slug}`,
-      titleEn: industry.en.name,
-      titleAr: industry.ar.name,
-      descriptionEn: industry.en.cardSummary,
-      descriptionAr: industry.ar.cardSummary,
-      keywords: [industry.en.shortName, industry.ar.shortName],
-    }),
-  ),
+
 ];
 
 const normalize = (value: string) =>

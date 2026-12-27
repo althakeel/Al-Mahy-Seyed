@@ -1,8 +1,6 @@
-import { countryPassportContent } from '@/lib/second-passport-seo-content';
 
 import { SHOW_CORPORATE_SERVICES } from '@/lib/feature-flags';
 import type { MetadataRoute } from 'next';
-import { INDUSTRY_SLUGS } from '@/lib/industries-content';
 import { listLegalNews } from '@/lib/legal-news-server';
 import { SHOW_PRICING } from '@/lib/feature-flags';
 import { listBlogSummariesFromMongo } from '@/lib/blogs-server';
@@ -11,8 +9,9 @@ import {
   buildLocalePath,
   buildHreflangLanguages,
 } from '@/lib/site-metadata';
-import { team } from '@/data/team';
 import { SERVICE_LANDING_SLUGS } from '@/lib/service-landing-content';
+import { INDUSTRY_SLUGS } from '@/lib/industries-content';
+import { team } from '@/data/team';
 
 // ========================================
 // SITEMAP CONFIGURATION
@@ -22,7 +21,13 @@ const LOCALES = ['en', 'ar'] as const;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-const SECOND_PASSPORT_COUNTRIES = Object.keys(countryPassportContent);
+const SECOND_PASSPORT_COUNTRIES = [
+  'antigua-barbuda',
+  'st-kitts-nevis',
+  'saint-lucia',
+  'dominica',
+  'turkiye',
+] as const;
 
 const SERVICE_ROUTES = [
   '/legal-services',
@@ -32,8 +37,7 @@ const SERVICE_ROUTES = [
 
 
   '/expert-reports',
-  ...SERVICE_LANDING_SLUGS.map((slug) => `/${slug}`),
-];
+] as const;
 
 // ========================================
 // LOCALIZED URL GENERATOR
@@ -113,24 +117,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  // Industry pages (who we serve)
-
-  entries.push(
-    ...createLocalizedEntries(
-      baseUrl,
-      '/industries',
-      0.8,
-    ),
-  );
-
+  entries.push(...createLocalizedEntries(baseUrl, '/industries', 0.8));
   for (const slug of INDUSTRY_SLUGS) {
-    entries.push(
-      ...createLocalizedEntries(
-        baseUrl,
-        `/industries/${slug}`,
-        0.7,
-      ),
-    );
+    entries.push(...createLocalizedEntries(baseUrl, `/industries/${slug}`, 0.7));
+  }
+
+  for (const slug of SERVICE_LANDING_SLUGS) {
+    entries.push(...createLocalizedEntries(baseUrl, `/${slug}`, 0.8));
   }
 
   // Second passport main page
@@ -299,7 +292,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ======================================
 
 const otherRoutes = [
-  '/court-fees-calculator',
   '/privacy',
   '/terms',
 ] as const;

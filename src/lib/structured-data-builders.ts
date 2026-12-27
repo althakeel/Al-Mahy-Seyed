@@ -108,7 +108,7 @@ export const buildLocalBusinessSchema = (locale: Locale) => {
           'Thursday',
         ],
 
-        opens: '08:30',
+        opens: '09:00',
         closes: '19:00',
       },
     ],

@@ -53,7 +53,7 @@ export default async function AccountingServicesPage({
       />
 
       <main
-        className={`min-h-screen bg-white text-[#0E1A2B] ${
+        className={`min-h-screen bg-white text-[#160A0A] ${
           isArabic ? 'text-right' : 'text-left'
         }`}
         dir={isArabic ? 'rtl' : 'ltr'}
