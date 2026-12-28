@@ -248,12 +248,12 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
     slug: 'golden-visa-dubai',
     seo: {
       en: {
-        title: 'UAE Golden Visa Services Dubai | 10-Year Residency | Almahy',
+        title: 'UAE Golden Visa Requirements & Application in Dubai | Almahy',
         description:
           'Apply for the UAE Golden Visa with Almahy in Dubai: eligibility check for investors, entrepreneurs, professionals and families, documents and full application support.',
       },
       ar: {
-        title: 'الإقامة الذهبية في الإمارات | إقامة 10 سنوات | الماحي دبي',
+        title: 'شروط الإقامة الذهبية في الإمارات وطريقة التقديم | الماحي دبي',
         description:
           'استخرج الإقامة الذهبية الإماراتية مع الماحي في دبي: تقييم الأهلية للمستثمرين ورواد الأعمال والمهنيين والعائلات، وتجهيز المستندات ومتابعة الطلب كاملاً.',
       },
