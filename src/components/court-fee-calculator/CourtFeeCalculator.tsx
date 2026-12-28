@@ -3,7 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import { calculateDubaiCourtFee } from "@/lib/court-fees/calculator";
+import { popupCourts as courts } from "@/lib/court-fees/reference";
+import { localSources } from "@/lib/court-fees/local-schedules";
+import { isCountFormula, emirates, calculateScheduledFee, conciliationUrl, dubaiLaw, dubaiAmendment, federalUrl, labourUrl, scheduleExplanation, type Emirate } from "@/lib/court-fees/schedules";
+import { publishedDubaiFee } from "@/lib/court-fees/calculator";
 import { parseAmount, normalizeAmount } from "@/lib/court-fees/rules";
 import { availableProcedures, feeInputKind, needsOriginalClaim } from "@/lib/court-fees/procedures";
 
@@ -38,7 +41,7 @@ export default function CourtFeeCalculator({
         appeal: "استئناف حكم",
         cassation: "الطعن بالتمييز",
         review: "التماس إعادة النظر",
-        settlement: "تقدير التسوية السابق (للمراجعة)",
+        settlement: "تسجيل نزاع للصلح",
       }
     : {
         first: "File a new case",
@@ -46,7 +49,7 @@ export default function CourtFeeCalculator({
         appeal: "Appeal a judgment",
         cassation: "Challenge a judgment in cassation",
         review: "Request reconsideration",
-        settlement: "Legacy settlement estimate (review)",
+        settlement: "Register for conciliation",
       };
 
   const friendlyCases: Record<string, string> = ar
@@ -83,7 +86,16 @@ export default function CourtFeeCalculator({
   const [confirmed, setConfirmed] = useState(false);
   const [result, setResult] = useState<FeeResult | null>(null);
 
-  const isCommercial = caseType === "commercial";
+
+  const [emirate, setEmirate] = useState<Emirate>("dubai");
+  const [courtId, setCourtId] = useState("civil");
+  const [requestIndex, setRequestIndex] = useState(0);
+  const court = courts[emirate].find(item => item.id === courtId)!;
+  const scheduled = court.id !== "dubai";
+  const request = court.requests[requestIndex];
+  const entry = request?.stages[stage];
+  const currency = court.currency;
+  const isCommercial = (entry?.dubaiInput?.caseType ?? caseType) === "commercial";
   const isLabour = caseType === "labour";
 
   const input: CalculationInput = {
@@ -91,10 +103,13 @@ export default function CourtFeeCalculator({
     familyKind: familyKind || undefined, application: application || undefined,
     ordinaryProceeding: confirmed,
   };
-  const availableStages = availableProcedures(input);
-  const kind = feeInputKind(input);
+  const availableStages = scheduled ? Object.keys(request.stages) as JudicialStage[] : availableProcedures(input);
+  const requiresConfirmation = entry?.formula === "confirmation" || (!availableStages.includes(stage) &&
+    (caseType === "labour" || familyKind === "maintenance"));
+  const kind = requiresConfirmation ? "none" : isCountFormula(entry?.formula) ? "count" : entry?.dubaiInput ? feeInputKind(entry.dubaiInput) : !scheduled ? feeInputKind(input) : !entry || typeof entry.formula === "number" ? "none" :
+    stage === "execution" ? "enforcement" : stage === "appeal" && court.url === federalUrl && entry.item === "124" ? "appeal" : "claim";
   const showAmount = kind !== "none";
-  const showOriginal = needsOriginalClaim(input);
+  const showOriginal = entry?.workerAppeal || (entry?.dubaiInput ? needsOriginalClaim(entry.dubaiInput) : !scheduled && needsOriginalClaim(input));
   const amountValue = parseAmount(amount);
   const originalValue = parseAmount(originalClaim);
   const mismatch = showOriginal && (stage === "execution" || stage === "appeal") &&
@@ -124,10 +139,15 @@ export default function CourtFeeCalculator({
     bankruptcy: "Bankruptcy / protective composition",
     executionObjection: "Ordinary non-family execution objection",
   };
-  const mainStages: JudicialStage[] = caseType === "other" ? availableStages :
+  const mainStages: JudicialStage[] = scheduled ? availableStages : caseType === "other" ? availableStages :
     caseType === "family" && !familyKind ? [] : ["first", "appeal", "cassation", "execution"];
   const extraStages = availableStages.filter(value => !mainStages.includes(value));
   const currentStageLabel = (value: JudicialStage) => {
+    const custom = request?.stages[value]?.label;
+    if (custom) return custom[locale];
+    if (scheduled && value === "first") return ar ? "تسجيل" : "File";
+    if (scheduled && value === "settlement" && court.id !== "guidance") return ar ? "تسوية ودية" : "Settlement";
+    if (scheduled && value === "settlement" && court.id === "guidance") return ar ? "توجيه أسري" : "Family guidance";
     if (value === "grievance") return ar ? "تظلم" : "Grievance";
     if (caseType === "other" && value === "first") return ar ? "تقديم الطلب" : "File application";
     const short: Partial<Record<JudicialStage, string>> = ar
@@ -147,6 +167,11 @@ export default function CourtFeeCalculator({
     count: [ar ? "كم عدد الطلبات؟" : "Number of requests",
       ar ? "عدد الطلبات المستقلة الخاضعة للرسم، وليس قيمة مالية." : "Enter the number of distinct chargeable requests, not a monetary value."],
   };
+  if (kind === "paidFee" && stage === "appeal") labels.paidFee = [
+    ar ? "الرسم الابتدائي المحصل" : "First-instance fee collected",
+    ar ? "للاستئناف الكامل فقط. يستلزم الاستئناف الجزئي تأكيد الرسم." : "Full judgment only. A partial appeal requires fee confirmation."
+  ];
+  if (entry?.input) labels[kind] = [entry.input[locale], entry.input[locale]];
   const presets = kind === "count" ? [1, 2, 5, 10] : kind === "paidFee" ? [500, 1000, 5000, 20000] : [50000, 100000, 500000, 1000000];
   // Keep raw input while editing; format valid values only when leaving the field.
   const formatInput = (raw: string) => {
@@ -176,14 +201,19 @@ export default function CourtFeeCalculator({
   }
 
   function calculate() {
-    setResult(calculateDubaiCourtFee(input));
+    const estimate = scheduled ? calculateScheduledFee(court,requestIndex,stage,amount,originalClaim,judgmentAmount) : publishedDubaiFee(input);
+    setResult(estimate);
   }
 
-  function reset() {
+  function reset(next: Emirate = "dubai", id = courts[next][0].id, index = 0) {
+    const selected = courts[next].find(item => item.id === id)!;
+    setEmirate(next);
+    setCourtId(id);
+    setRequestIndex(index);
     setCaseType("civil");
     setFamilyKind("");
     setApplication("");
-    setStage("first");
+    setStage((Object.keys(selected.requests[index]?.stages ?? {})[0] as JudicialStage) || "first");
     setAmount("");
     setOriginalClaim("");
     setJudgmentAmount("");
@@ -192,11 +222,19 @@ export default function CourtFeeCalculator({
     setResult(null);
   }
 
-  const ruleText = result?.rule
+  const source = entry?.workerAppeal && result?.courtFee === 0 ? labourUrl : entry?.url ?? (scheduled ? court.url : stage === "settlement" ? conciliationUrl :
+    familyKind === "maintenance" ? localSources.dubai2020 :
+    result?.reference.includes("33/2021") ? labourUrl :
+    result?.reference.includes("2 of 2019") || result?.reference.includes("2/2019") ? dubaiAmendment : dubaiLaw);
+  const ruleText = result?.rule === "dubaiSchedule" ?
+    (ar ? "الرسم وفق البند المبين أدناه، مع تقريب كسر الدرهم إلى الأعلى." : "Fee under the provision below, rounded up to the next whole dirham if fractional.") :
+    result?.rule === "schedule" && entry ? scheduleExplanation(court,entry,ar) :
+    result?.rule === "conciliation" ? (ar ? "رسم التسجيل فقط. لا رسم إضافياً عند اعتماد الصلح وتذييله بالصيغة التنفيذية. تطبق رسوم التقاضي عند الإحالة بعد تعذر الصلح." : "Registration only. No further fee for an approved settlement with the executory formula. Court fees apply on referral after failed conciliation.") : result?.rule
     ? result.rule === "provisional" ? (ar ? "تقدير أولي يخضع للمراجعة القانونية" : "Provisional estimate — subject to legal review") : t.rules[result.rule as keyof typeof t.rules]
     : "";
 
   const customErrors: Record<string, string> = {
+    confirmation: ar ? "الرسم يتطلب التأكيد" : "Fee requires confirmation",
     selectSubtype: ar ? "يرجى تحديد نوع الطلب." : "Please choose the specific case or application type.",
     invalidCount: ar ? "يرجى إدخال عدد صحيح من 1 إلى 1000." : "Enter a whole number of requests from 1 to 1,000.",
     labourExecutionReview: ar ? "تتطلب رسوم التنفيذ العمالي التحقق من التعميم رقم 2 لسنة 2025 والإعفاءات." : "Labour enforcement requires review of Circular 2/2025 and applicable exemptions.",
@@ -263,7 +301,7 @@ export default function CourtFeeCalculator({
             className={styles.form}
             onSubmit={(event) => {
               event.preventDefault();
-              if (!confirmed || !availableStages.includes(stage)) return;
+              if (!confirmed || requiresConfirmation || !availableStages.includes(stage)) return;
               calculate();
 
               if (window.matchMedia("(max-width: 767px)").matches) {
@@ -296,6 +334,18 @@ export default function CourtFeeCalculator({
             </div>
 
             <div className={styles.field}>
+              <label htmlFor="court-emirate">{ar ? "الإمارة" : "Emirate"}</label>
+              <select id="court-emirate" value={emirate} onChange={event => reset(event.target.value as Emirate)}>
+                {Object.entries(emirates).map(([id,name]) => <option key={id} value={id}>{name[locale]}</option>)}
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="court-authority">{ar ? "المحكمة أو الجهة" : "Court or authority"}</label>
+              <select id="court-authority" value={courtId} onChange={event => reset(emirate,event.target.value)}>
+                {courts[emirate].map(item => <option key={item.id} value={item.id}>{item[locale]}</option>)}
+              </select>
+            </div>
+            <div className={styles.field}>
               <label htmlFor="court-case-type" className={styles.questionLabel}>
     <span className={styles.stepNumber}>1</span>
     {ar ? "ما نوع الدعوى؟" : "What is your case about?"}
@@ -303,8 +353,9 @@ export default function CourtFeeCalculator({
 
               <select
                 id="court-case-type"
-                value={caseType}
+                value={scheduled ? requestIndex : caseType}
                 onChange={(event) => {
+                  if (scheduled) return reset(emirate,courtId,Number(event.target.value));
                   setCaseType(event.target.value as CaseType);
                   setStage("first");
                   setFamilyKind("");
@@ -312,7 +363,7 @@ export default function CourtFeeCalculator({
                   clearFields();
                 }}
               >
-                {Object.entries(t.cases).map(([value, label]) => (
+                {scheduled ? court.requests.map((item,i) => <option key={i} value={i}>{item[locale]}</option>) : Object.entries(t.cases).map(([value, label]) => (
                   <option key={value} value={value}>
     {friendlyCases[value] || label}
   </option>
@@ -384,8 +435,8 @@ export default function CourtFeeCalculator({
                       setStage(value);
                       clearFields();
                     }} />
-                    <span className={styles.stageTitle}>{compact ? currentStageLabel(value) : (caseType === "other" ? currentStageLabel(value) : friendlyStages[value])}</span>
-                    <small>{availableStages.includes(value) ? (ar ? "تقدير متاح" : "Estimate available") : (ar ? "مراجعة قانونية" : "Legal review")}</small>
+                    <span className={styles.stageTitle}>{compact || scheduled ? currentStageLabel(value) : (caseType === "other" ? currentStageLabel(value) : friendlyStages[value])}</span>
+                    <small>{request?.stages[value]?.information ? (ar ? "للاطلاع فقط" : "Information only") : request?.stages[value]?.formula === "confirmation" ? customErrors.confirmation : availableStages.includes(value) ? (ar ? "تقدير متاح" : "Estimate available") : (ar ? "مراجعة قانونية" : "Legal review")}</small>
                   </label>
                 ))}
               </div>
@@ -399,14 +450,14 @@ export default function CourtFeeCalculator({
                         clearFields();
                       }} />
                       <span className={styles.stageTitle}>{friendlyStages[value] || currentStageLabel(value)}</span>
-                      <small>{ar ? "تقدير أولي" : "Provisional estimate"}</small>
+                      <small>{value === "settlement" ? (ar ? "رسم التسجيل" : "Registration fee") : (ar ? "تقدير أولي" : "Provisional estimate")}</small>
                     </label>
                   ))}
                 </div>
               </details>}
             </fieldset>}
 
-            {stage === "settlement" && <p className={styles.reviewNotice}>{ar ? "هذه الصيغة السابقة للتجربة فقط. يجب مراجعة رسوم التسجيل بموجب قانون دبي رقم 9 لسنة 2025 قبل النشر." : "Legacy formula retained for internal approval only. Registration fees under Dubai Law 9/2025 must be checked before public release."}</p>}
+
             {showAmount && (
               <div className={styles.field}>
                 <label htmlFor="court-amount" className={styles.questionLabel}>
@@ -419,9 +470,9 @@ export default function CourtFeeCalculator({
                     placeholder={kind === "count" ? (ar ? "عدد الطلبات" : "Number of requests") : t.placeholder}
                     onChange={event => { setAmount(event.target.value); clearResult(); }}
                     onBlur={() => { if (kind !== "count") setAmount(formatInput(amount)); }} />
-                  {kind !== "count" && <span>AED</span>}
+                  {kind !== "count" && <span>{currency}</span>}
                 </div>
-                <p id="court-amount-help" className={styles.fieldHelp}>{labels[kind][1]}</p>
+                <p id="court-amount-help" className={styles.fieldHelp}>{entry?.input ? currency : labels[kind][1]}</p>
 
                 <div className={styles.amountPresets}>
                   {presets.map((value) => (
@@ -441,10 +492,22 @@ export default function CourtFeeCalculator({
               </div>
             )}
 
+            {(entry?.credit || entry?.balance) && (
+              <div className={styles.field}>
+                <label htmlFor="court-credit">{entry?.balance ? (ar ? "رسم القيد المدفوع (٣٠٠ أو ١٥٠٠ أو ٤٠٠٠)" : "Initial fee paid (300, 1,500 or 4,000)") : ar ? "رسم قيد الدعوى الصغيرة المدفوع" : "SCT filing fee already paid"}</label>
+                <div className={styles.amountInput}>
+                  <input id="court-credit" inputMode="decimal" value={originalClaim}
+                    onBlur={() => setOriginalClaim(formatInput(originalClaim))}
+                    onChange={event => { setOriginalClaim(event.target.value); clearResult(); }} />
+                  <span>{currency}</span>
+                </div>
+              </div>
+            )}
+
             {showOriginal && (
               <div className={styles.field}>
                 <label htmlFor="court-original">
-                  {isLabour ? (ar ? "قيمة مطالبة العامل الأصلية" : "Original worker claim value") : t.originalClaim}
+                  {isLabour || entry?.workerAppeal || entry?.dubaiInput?.caseType === "labour" ? (ar ? "قيمة مطالبة العامل الأصلية" : "Original worker claim value") : t.originalClaim}
                 </label>
 
                 <div className={styles.amountInput}>
@@ -459,7 +522,7 @@ export default function CourtFeeCalculator({
                       clearResult();
                     }}
                   />
-                  <span>AED</span>
+                  <span>{currency}</span>
                 </div>
 
                 <p className={styles.fieldHelp}>
@@ -488,12 +551,12 @@ export default function CourtFeeCalculator({
                       clearResult();
                     }}
                   />
-                  <span>AED</span>
+                  <span>{currency}</span>
                 </div>
               </details>
             )}
 
-            {availableStages.includes(stage) && (
+            {!requiresConfirmation && availableStages.includes(stage) && (
               <label className={styles.confirmation}>
                 <input
                   type="checkbox"
@@ -507,9 +570,9 @@ export default function CourtFeeCalculator({
               </label>
             )}
 
-            {!availableStages.includes(stage) && (
+            {(requiresConfirmation || !availableStages.includes(stage)) && (
               <div className={styles.reviewNotice}>
-                {isLabour && stage === "execution" ? customErrors.labourExecutionReview : caseType === "family" && !familyKind || caseType === "other" && !application ? customErrors.selectSubtype : ar
+                {requiresConfirmation ? customErrors.confirmation : caseType === "family" && !familyKind || caseType === "other" && !application ? customErrors.selectSubtype : ar
                   ? "قد تتطلب هذه الإجراءات مراجعة قانونية لتحديد الرسوم."
                   : "An automatic estimate is not available for this selection. Choose a supported procedure or request a legal assessment."}
               </div>
@@ -517,7 +580,7 @@ export default function CourtFeeCalculator({
 
             <button
               type="submit"
-              disabled={!availableStages.includes(stage) || !confirmed}
+              disabled={requiresConfirmation || !availableStages.includes(stage) || !confirmed}
               className={styles.calculateButton}
             >
               {ar ? "احسب الرسوم القضائية" : "Calculate Court Fees"}
@@ -526,7 +589,7 @@ export default function CourtFeeCalculator({
             <button
               type="button"
               className={styles.resetButton}
-              onClick={reset}
+              onClick={() => reset()}
             >
               {t.reset}
             </button>
@@ -555,10 +618,10 @@ export default function CourtFeeCalculator({
                 <path d="M6 7 2 15h8L6 7ZM18 7l-4 8h8l-4-8Z" />
               </svg>
 
-              <p className={styles.resultLabel}>{result?.status === "calculated" && result.deposit === null ? (ar ? "الرسم القضائي التقديري (دون التأمين)" : "Estimated judicial fee (excludes deposit)") : t.payable}</p>
+              <p className={styles.resultLabel}>{entry?.securityOnly ? (ar ? "التأمين فقط" : "Security only") : entry?.deferred ? (ar ? "المستحق حالياً قبل الحكم" : "Due now before judgment") : entry?.credit || entry?.balance ? (ar ? "المتبقي بعد خصم الرسم السابق" : "Balance after filing fee credit") : result?.status === "calculated" && result.deposit === null ? (ar ? "الرسم القضائي التقديري (دون التأمين)" : "Estimated judicial fee (excludes deposit)") : t.payable}</p>
 
               <div className={styles.total}>
-                <span>AED</span>{" "}
+                <span>{currency}</span>{" "}
                 {money(result?.payableNow)}
               </div>
 
@@ -567,9 +630,9 @@ export default function CourtFeeCalculator({
                   ? result.rule === "provisional"
                     ? (ar ? "تقدير أولي — يخضع للمراجعة القانونية." : "Provisional estimate — subject to legal review.")
                     : (ar ? "الرسوم التقديرية للإجراء المحدد." : "Estimated fees for your selected proceeding.")
-                  : errorText || t.initial}
+                  : requiresConfirmation || result?.status === "unsupported" ? customErrors.confirmation : errorText || t.initial}
               </p>
-              {compact && <FeeCurve locale={locale} input={input} result={result} />}
+              {compact && <FeeCurve schedule={scheduled && !entry?.dubaiInput ? { court, requestIndex } : undefined} locale={locale} input={{...input,...entry?.dubaiInput}} result={result} />}
 
             </div>
 
@@ -581,12 +644,16 @@ export default function CourtFeeCalculator({
 
                 <div className={styles.feeRow}>
                   <span>{t.courtFee}</span>
-                  <strong>{money(result?.courtFee)}</strong>
+                  <strong>{money(entry?.securityOnly ? null : result?.courtFee)}</strong>
                 </div>
+                {(entry?.credit || entry?.balance) && result?.status === "calculated" && <div className={styles.feeRow}>
+                  <span>{ar ? "الرسم المدفوع" : "Fee credited"}</span>
+                  <strong>{money(originalValue)}</strong>
+                </div>}
 
                 <div className={styles.feeRow}>
                   <span>{t.deposit}</span>
-                  <strong>{result?.status === "calculated" && result.deposit === null ? (ar ? "يتطلب مراجعة" : "To be confirmed") : money(result?.deposit)}</strong>
+                  <strong>{result?.status === "calculated" && result.deposit === null ? (ar ? "يتطلب مراجعة" : "To be confirmed") : money(requiresConfirmation ? entry?.deposit : result?.deposit)}</strong>
                 </div>
 
               </div>
@@ -595,9 +662,10 @@ export default function CourtFeeCalculator({
 
               {result?.deferredFee != null && (
                 <div className={styles.deferredBox}>
-                  <span>{t.deferred}</span>
+                  <span>{entry?.deferred ? (ar ? "رسم مشروط عند الحكم" : "Conditional fee at judgment") : t.deferred}</span>
                   <strong>AED {money(result.deferredFee)}</strong>
-                  <small>{t.deferredNote}</small>
+                  <small>{entry?.deferred ? (ar ? "لا يضاف مرة أخرى إلى الرسم القضائي." : "Already included in the judicial fee.") : t.deferredNote}</small>
+                  {!entry?.deferred && <small>{ar ? "مجموع رسوم الطرفين" : "Combined fees for both parties"} AED {money((result.courtFee ?? 0) + result.deferredFee)}</small>}
                 </div>
               )}
 
@@ -623,19 +691,29 @@ export default function CourtFeeCalculator({
 
                 {ruleText && <p>{ruleText}</p>}
 
-                {result?.reference && <p>{result.reference}</p>}
+                {result?.reference && <p>{source === federalUrl && (ar ? "قرار مجلس الوزراء ٥٩ لسنة ٢٠٢٤ • بند " : "Cabinet Resolution 59/2024 • item ")}{result.reference} {court.effective}</p>}
+                {result?.status === "calculated" && !scheduled && stage === "appeal" && kind === "paidFee" && <p>{ar ? "نصف الرسم المحصل في الدرجة الأولى." : "Half the collected first-instance fee."}</p>}
+                {result?.status === "calculated" && entry && <p>{request[locale]}</p>}
+                {(result || requiresConfirmation) && entry?.note && <p>{entry.note[locale]}</p>}
+                {court.id === "rdc" && <p>{ar ? "الرسم الأساسي فقط. تضاف رسوم الإعلان والمعرفة والابتكار وغيرها حسب الحالة." : "Base fee only. Service, knowledge, innovation and any applicable agency or partner charges are additional."}</p>}
+                {!scheduled && !!result?.deposit && <p>{stage === "cassation"
+                  ? (ar ? "يرد التأمين عند قبول الطعن وانتهاء الخصومة بناء عليه، ويصادر عند عدم القبول أو الرفض أو الرد كلياً أو جزئياً." : "Refunded when cassation is admitted and concludes the litigation. Forfeited for inadmissibility or partial or full dismissal or rejection.")
+                  : (ar ? "تُراجع شروط رد تأمين الاستئناف أو مصادرته مع المحكمة." : "Confirm appeal deposit release or forfeiture with the court.")}</p>}
+                {entry?.formula === "worker" && <p><a href={labourUrl}>{ar ? "الإعفاء العمالي" : "Labour exemption"}</a></p>}
 
-                {!result && <p>{t.initial}</p>}
+                {entry?.wholeDirham && result?.status === "calculated" && <p>{ar ? "يقرّب كسر الدرهم إلى درهم كامل." : "A fraction of a dirham rounds up to a full dirham."}</p>}
+                {emirate === "sharjah" && entry?.legislation === "62/2025" && <p><a href={localSources.sharjahLaw} target="_blank" rel="noopener noreferrer">{ar ? "قانون الشارقة ٨ لسنة ٢٠٢٥" : "Sharjah Law 8/2025"}</a></p>}
+                {!result && <p>{requiresConfirmation ? customErrors.confirmation : t.initial}</p>}
 
-                <a
-                  href="https://dlp.dubai.gov.ae/"
+                {source && (!requiresConfirmation || !!entry?.deposit || entry?.information) && <a
+                  href={source}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {ar
-                    ? "بوابة دبي التشريعية"
-                    : "Dubai Legislation Portal"}
-                </a>
+                    ? "المصدر الرسمي"
+                    : "Official source"}
+                </a>}
               </details>
 
               <Link
@@ -654,7 +732,7 @@ export default function CourtFeeCalculator({
 
         <div className={styles.notice}>
     <p className={styles.disclaimer}>
-      {t.disclaimer} {t.preview}
+      {scheduled ? (ar ? "تخضع الرسوم لتقدير الجهة المختصة. تتطلب الحالات غير المدرجة تأكيداً." : "Subject to assessment by the authority. Unlisted cases require confirmation.") : t.disclaimer} {t.preview}
     </p>
   </div>
 

@@ -101,7 +101,7 @@ test("Provisional appeal", {stage:"appeal"}, 4000);
 
 test("Provisional cassation", {stage:"cassation"}, 5000);
 
-test("Provisional settlement", {stage:"settlement"}, 3000);
+test("Conciliation registration under Law 9/2025", {stage:"settlement",amount:""}, 250);
 
 test("Invalid negative amount", {
   amount: "-500",

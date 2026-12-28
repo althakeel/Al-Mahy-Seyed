@@ -6,7 +6,7 @@ import type {
 import {
   DUBAI_FEE_RULES as rules,
   parseAmount,
-  applyFee,
+  wholeDirhamFee as applyFee,
   civilFee,
 } from "./rules";
 
@@ -35,13 +35,21 @@ function result(
 ): FeeResult {
   return {
     status: "calculated",
-    payableNow: courtFee + deposit,
-    courtFee,
+    payableNow: Math.ceil(courtFee) + deposit,
+    courtFee: Math.ceil(courtFee),
     deposit,
     deferredFee,
     rule,
     reference,
   };
+}
+
+// Preserve the regression estimator while withholding unverified amounts in the popup.
+export function publishedDubaiFee(input:CalculationInput):FeeResult {
+  const estimate = calculateDubaiCourtFee(input);
+  if (estimate.rule === "provisional" && estimate.deposit !== null)
+    return {...unavailable("confirmation"),reference:estimate.reference};
+  return estimate;
 }
 
 export function calculateDubaiCourtFee(
@@ -52,10 +60,10 @@ export function calculateDubaiCourtFee(
   }
 
   const extension = extendedEstimate(input);
-  if (extension) return extension;
+  if (extension) return classifyDubai(input,extension);
 
   const extra = additionalEstimate(input);
-  if (extra) return extra;
+  if (extra) return classifyDubai(input,extra);
 
   if (
     input.caseType === "family" ||
@@ -185,7 +193,13 @@ export function calculateDubaiCourtFee(
 
   return unavailable("pendingVerification");
 }
-// Candidate rules from Claude's Dubai schedule; pending legal approval.
+// A statutory base fee can be known even where security or eligibility is unresolved.
+function classifyDubai(input:CalculationInput, quote:FeeResult):FeeResult {
+  if (quote.rule !== "provisional") return quote;
+  if (input.caseType === "labour" && quote.courtFee !== 0) return quote;
+  if (input.application === "paymentOrder" && input.stage === "first") return quote;
+  return {...quote,rule:"dubaiSchedule"};
+}
 function additionalEstimate(input: CalculationInput): FeeResult | undefined {
   const {caseType:c,stage:s,claimant} = input;
   const a = parseAmount(input.amount);
@@ -194,24 +208,30 @@ function additionalEstimate(input: CalculationInput): FeeResult | undefined {
   const employer = c === "labour" && claimant === "employer";
   const provisional = (fee:number, article:string, deposit=0) => result(fee,"provisional",article,null,deposit);
   const invalid = () => unavailable("invalidAmount","invalid");
-  const labour = (v:number) => v <= rules.labour.threshold ? 0 : applyFee(v,{rate:rules.labour.rate,minimum:0,maximum:rules.labour.maximum});
-  if (s === "first" && employer) return a === null ? invalid() : provisional(civilFee(a),"Article 14");
-  if (s === "first" && employee && a !== null && a <= rules.labour.threshold) return provisional(0,"Article 14 C; exemption eligibility subject to review");
+  if (s === "first" && employer) {
+    if (a === null) return invalid();
+    if (a > rules.labour.threshold) return result(applyFee(a,{rate:rules.labour.rate,minimum:0,maximum:rules.labour.maximum}),"labourFirst","Law No. 2 of 2019 - Article 14(c)");
+    return provisional(civilFee(a),"Article 14");
+  }
+  if (s === "appeal" && (c === "commercial" || employer)) {
+    return a === null ? invalid() : result(Math.ceil(a/2),"dubaiSchedule","Articles 29, 37",null,1000);
+  }
+  if (s === "first" && employee && a !== null && a <= rules.labour.threshold) return provisional(0,"33/2021 §55 • 21/2015 §9");
   if (c === "unspecified") {
     if(s === "first") return provisional(civilFee(200001),"Article 15");
     if(s === "appeal") return provisional(civilFee(200001)/2,"Articles 15, 29, 37",1000);
     if(s === "cassation") return provisional(2000,"Articles 32, 37",3000);
-    if(s === "execution") return provisional(Math.min(5000,Math.max(200,civilFee(200001)*.2)),"Article 35 B");
+    if(s === "execution") return provisional(Math.min(5000,Math.max(200,civilFee(200001)/5)),"Article 35 B");
   }
-  if (s === "appeal" && (general || employer)) return a === null ? invalid() : provisional(civilFee(a)/2,"Articles 29, 37",1000);
+  if (s === "appeal" && c === "civil") return a === null ? invalid() : provisional(civilFee(a)/2,"Articles 29, 37",1000);
   if (s === "cassation" && (general || employer)) return provisional(2000,"Articles 32, 37",3000);
-  if (s === "settlement" && general) return a === null ? invalid() : provisional((c === "commercial" && a <= rules.commercial.threshold ? applyFee(a,rules.commercial.registration) : civilFee(a))/2,"Article 7");
-  if (s === "review" && general) return a === null ? invalid() : provisional(Math.round(a*25)/100,"Article 34; fee previously paid to issuing court");
-  // Labour appeals/execution and family exemptions need additional eligibility inputs.
+  if (s === "settlement" && general) return result(250, "conciliation", "18/2021 §30 • 9/2025");
+  if (s === "review" && general) return a === null ? invalid() : provisional(Math.ceil(a/4),"Article 34; fee previously paid to issuing court");
+
   return undefined;
 }
 
-// Candidate Dubai-specific rules. Do not infer a subtype, an exemption or a deposit.
+// Keep unknown security separate from the judicial fee.
 function extendedEstimate(input: CalculationInput): FeeResult | undefined {
   const { caseType, stage, claimant, familyKind, application } = input;
   const amount = parseAmount(input.amount);
@@ -222,7 +242,7 @@ function extendedEstimate(input: CalculationInput): FeeResult | undefined {
   };
   const feeOnly = (fee: number, reference: string) => provisional(fee, reference, null);
   const count = () => amount !== null && Number.isInteger(amount) && amount <= 1000 ? amount : null;
-  const rounded = (n: number) => Math.round(n * 100) / 100;
+  const rounded = (n: number) => Math.ceil(n);
   const executionFee = (v: number) => applyFee(v, {
     rate: rules.execution.rate,
     minimum: rules.execution.minimum,

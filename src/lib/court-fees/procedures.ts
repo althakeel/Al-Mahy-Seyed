@@ -30,9 +30,10 @@ export function feeInputKind(input: Selection): FeeInputKind {
     if (application === "attachment" && stage === "first") return "claim";
     return "none";
   }
-  if (stage === "cassation") return "none";
+  if (stage === "settlement" || stage === "cassation") return "none";
   if (stage === "review") return "paidFee";
   if (stage === "execution") return "enforcement";
+  if (stage === "appeal" && (caseType === "commercial" || (caseType === "labour" && input.claimant === "employer"))) return "paidFee";
   if (stage === "appeal") return "appeal";
   return "claim";
 }

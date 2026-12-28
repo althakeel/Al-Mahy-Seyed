@@ -93,12 +93,18 @@ export function applyFee(
   );
 }
 
+// Convert integral fils and basis points directly so even a fraction of one fils rounds up.
+export function wholeDirhamFee(amount:number, limits:FeeLimits) {
+  const charge = Math.ceil(Math.round(amount*100)*Math.round(limits.rate*10000)/1000000);
+  return Math.min(limits.maximum, Math.max(limits.minimum,charge));
+}
+
 export function civilFee(amount: number): number {
   const tier = DUBAI_FEE_RULES.civil.tiers.find(
     item => amount <= item.upper
   );
 
-  return applyFee(amount, {
+  return wholeDirhamFee(amount, {
     rate: DUBAI_FEE_RULES.civil.rate,
     minimum: DUBAI_FEE_RULES.civil.minimum,
     maximum: tier?.maximum ?? 40000,
