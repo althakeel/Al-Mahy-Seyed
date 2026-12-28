@@ -4,6 +4,7 @@ import WhyChooseAlmahy from "./WhyChooseAlmahy";
 import HomeBlogs from "./HomeBlogs";
 
 import Link from "next/link";
+import CourtFeePromo from "@/components/court-fee-calculator/CourtFeePromo";
 import { translations, Locale } from "@/lib/translations";
 
 import FAQ from "@/components/FAQ";
@@ -114,6 +115,9 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
                   </li>
                 ))}
               </ul>
+
+              {/* DUBAI COURT FEE CALCULATOR */}
+
             </div>
 
             {/* Right glass panel */}
@@ -143,12 +147,14 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
                   <div className="relative z-[1] my-5 h-px w-full bg-[rgba(179,141,66,0.35)]" aria-hidden="true" />
 
                   <HeroLegalSearchPanel locale={lang} align={isRTL ? "end" : "start"} />
+                  <CourtFeePromo locale={lang} />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
 
       <AboutSectionWithVideo
         t={{
@@ -171,8 +177,10 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
 
       <HomeIndustriesStrip locale={lang} />
 
+
       <Stats locale={lang} />
       <WhyChooseAlmahy locale={lang} />
+
       <ClientLogosMarquee locale={lang} />
 
       <GoogleReviews locale={lang} />
