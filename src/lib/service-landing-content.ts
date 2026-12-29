@@ -261,7 +261,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
     content: {
       en: {
         eyebrow: 'Long-term residency',
-        h1: 'UAE Golden Visa Services in Dubai',
+        h1: 'UAE Golden Visa Requirements and Application Support in Dubai',
         intro: [
           'The UAE Golden Visa gives eligible investors, entrepreneurs, skilled professionals and their families long-term residency of up to 10 years, renewable, without a local sponsor.',
           'Almahy Legal Services checks which category fits you, prepares the documents and follows the application with the authorities until the visa is issued.',
@@ -298,7 +298,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
       },
       ar: {
         eyebrow: 'إقامة طويلة الأمد',
-        h1: 'خدمات الإقامة الذهبية في دبي والإمارات',
+        h1: 'شروط الإقامة الذهبية في الإمارات وخدمات التقديم في دبي',
         intro: [
           'تمنح الإقامة الذهبية الإماراتية المستثمرين ورواد الأعمال والمهنيين المؤهلين وعائلاتهم إقامة طويلة تصل إلى 10 سنوات قابلة للتجديد، دون الحاجة إلى كفيل.',
           'يتحقق مكتب الماحي للخدمات القانونية من الفئة المناسبة لك، ويجهز المستندات، ويتابع الطلب مع الجهات المختصة حتى صدور الإقامة.',
