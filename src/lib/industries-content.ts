@@ -45,6 +45,8 @@ export type IndustryIcon =
 
 export type Industry = {
   slug: string;
+  /** Focus sectors are featured first on the hub and homepage. */
+  focus?: boolean;
   icon: IndustryIcon;
   image: string;
   fallbackImage: string;
@@ -59,12 +61,13 @@ export const INDUSTRIES: Industry[] = [
   // ---------------------------------------------------------------- CLINICS
   {
     slug: 'clinics-healthcare',
+    focus: true,
     icon: 'shield',
     image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600&h=900&fit=crop',
     fallbackImage: FALLBACK_HERO,
     logoKeys: ['rosmetic', 'dermaCare', 'blueTree', 'oneClinic', 'bpGamma', 'medisure', 'novoNordisk', 'stada'],
     en: {
-      name: 'Clinics & Healthcare',
+      name: 'Clinics & Medical Centres',
       shortName: 'Clinics',
       audience: 'For clinic owners, medical centres, dental and aesthetic practices',
       seoTitle: 'Legal Services for Clinics & Medical Centres in Dubai | Almahy',
@@ -130,7 +133,7 @@ export const INDUSTRIES: Industry[] = [
             'Bookkeeping and accounting support',
             'Corporate tax and VAT registration',
           ],
-          href: '/accounting-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'stamp',
@@ -160,7 +163,7 @@ export const INDUSTRIES: Industry[] = [
       whatsappText: 'Hello Almahy, I own a clinic and would like legal support.',
     },
     ar: {
-      name: 'العيادات والقطاع الصحي',
+      name: 'العيادات والمراكز الطبية',
       shortName: 'العيادات',
       audience: 'لأصحاب العيادات والمراكز الطبية وعيادات الأسنان والتجميل',
       seoTitle: 'خدمات قانونية للعيادات والمراكز الطبية في دبي | الماحي',
@@ -226,7 +229,7 @@ export const INDUSTRIES: Industry[] = [
             'دعم المحاسبة ومسك الدفاتر',
             'التسجيل في ضريبة الشركات والقيمة المضافة',
           ],
-          href: '/accounting-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'stamp',
@@ -257,9 +260,212 @@ export const INDUSTRIES: Industry[] = [
     },
   },
 
+  // ---------------------------------------------------------------- HOSPITALS
+  {
+    slug: 'hospitals',
+    focus: true,
+    icon: 'building',
+    image: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&h=900&fit=crop',
+    fallbackImage: FALLBACK_HERO,
+    logoKeys: ['novoNordisk', 'stada', 'bpGamma', 'medisure'],
+    en: {
+      name: 'Hospitals',
+      shortName: 'Hospitals',
+      audience: 'For private hospitals, day-surgery centres and hospital groups',
+      seoTitle: 'Legal Services for Private Hospitals in Dubai & UAE | Almahy',
+      seoDescription:
+        'Legal and corporate support for private hospitals in the UAE: medical staff contracts, insurer network agreements, receivables collection, medical liability files, outsourcing and supply contracts, licensing and compliance. Quote via WhatsApp.',
+      heroTitle: 'One legal team for the whole hospital',
+      heroIntro:
+        'A hospital is a medical facility, an employer of hundreds, a buyer from dozens of suppliers and a creditor of insurers and companies. Almahy organises the hospital’s legal work by department, so management sees every contract, receivable and risk in one place.',
+      cardSummary: 'Medical staff contracts, insurer networks, receivables, liability files and supply contracts.',
+      dashboardTitle: 'Hospital management dashboard',
+      dashboardIntro: 'Legal support mapped to the hospital’s departments.',
+      desks: [
+        {
+          icon: 'people',
+          title: 'Medical staff',
+          items: [
+            'Consultant, specialist and nursing contracts',
+            'Clinical privileges and medical staff by-laws',
+            'Visiting doctor and session agreements',
+            'Disciplinary matters and exits',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'coins',
+          title: 'Receivables',
+          items: [
+            'Insurer, TPA and corporate receivables',
+            'Self-pay patient balances',
+            'Returned cheques and guarantees',
+            'Payment orders and execution',
+          ],
+          href: '/debt-collection-dubai',
+        },
+        {
+          icon: 'contract',
+          title: 'Payers & clients',
+          items: [
+            'Insurance network agreements and price lists',
+            'Corporate and government healthcare contracts',
+            'Claim audits and clawbacks',
+            'Medical tourism and referral agreements',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'shield',
+          title: 'Medical liability',
+          items: [
+            'Incident files and committee responses',
+            'Consent and patient rights policies',
+            'Malpractice insurance review',
+            'Patient complaints and settlements',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'building',
+          title: 'Procurement & outsourcing',
+          items: [
+            'Pharmaceutical and medical supply agreements',
+            'Equipment purchase, lease and maintenance',
+            'Laboratory, imaging, catering and cleaning outsourcing',
+            'Construction and expansion contracts',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'licence',
+          title: 'Corporate & compliance',
+          items: [
+            'Hospital company and group structure',
+            'Facility licensing and renewals',
+            'Health data and privacy compliance',
+            'Corporate tax, VAT and accounting',
+          ],
+          href: '/corporate-services',
+        },
+      ],
+      risksTitle: 'Where hospitals usually carry hidden risk',
+      risks: [
+        { title: 'Aged receivables', text: 'Insurer and corporate balances that age past a year become disputes over audits and deductions.' },
+        { title: 'Consultant contracts', text: 'Unclear privileges, exclusivity and exit terms disrupt departments when a senior consultant leaves.' },
+        { title: 'Liability files', text: 'Incident files without a legal review weaken the hospital before the medical liability committee.' },
+        { title: 'Supplier dependence', text: 'Weak supply and maintenance contracts leave critical equipment and medicines exposed to delays.' },
+      ],
+      faqs: [
+        { question: 'Can you manage our insurer and corporate receivables?', answer: 'Yes. We review the agreements, sort the debts, send formal demands and use payment orders and execution where needed.' },
+        { question: 'Do you support medical liability files?', answer: 'Yes. We help prepare the hospital’s position, documents and responses for medical liability committees and related claims.' },
+        { question: 'Can you work with our in-house legal or management team?', answer: 'Yes. We work as an extension of your team, by department or on a monthly retainer.' },
+        { question: 'How much does it cost?', answer: 'We do not publish prices. Contact us on WhatsApp for a confidential quote.' },
+      ],
+      whatsappText: 'Hello Almahy, we are a private hospital and need legal support.',
+    },
+    ar: {
+      name: 'المستشفيات',
+      shortName: 'المستشفيات',
+      audience: 'للمستشفيات الخاصة ومراكز جراحة اليوم الواحد ومجموعات المستشفيات',
+      seoTitle: 'خدمات قانونية للمستشفيات الخاصة في دبي والإمارات | الماحي',
+      seoDescription:
+        'دعم قانوني ومؤسسي للمستشفيات الخاصة في الإمارات: عقود الطاقم الطبي، اتفاقيات شبكات التأمين، تحصيل المستحقات، ملفات المسؤولية الطبية، عقود التعهيد والتوريد، الترخيص والامتثال. اطلب عرض السعر عبر واتساب.',
+      heroTitle: 'فريق قانوني واحد للمستشفى كله',
+      heroIntro:
+        'المستشفى منشأة طبية، وصاحب عمل لمئات الموظفين، ومشترٍ من عشرات الموردين، ودائن لشركات التأمين والشركات. ينظم الماحي العمل القانوني للمستشفى حسب الأقسام، لترى الإدارة كل عقد ومستحق وخطر في مكان واحد.',
+      cardSummary: 'عقود الطاقم الطبي، شبكات التأمين، المستحقات، ملفات المسؤولية وعقود التوريد.',
+      dashboardTitle: 'لوحة إدارة المستشفى',
+      dashboardIntro: 'دعم قانوني موزع على أقسام المستشفى.',
+      desks: [
+        {
+          icon: 'people',
+          title: 'الطاقم الطبي',
+          items: [
+            'عقود الاستشاريين والأخصائيين والتمريض',
+            'الامتيازات السريرية ولائحة الطاقم الطبي',
+            'اتفاقيات الأطباء الزائرين والجلسات',
+            'المسائل التأديبية والمغادرة',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'coins',
+          title: 'المستحقات',
+          items: [
+            'مستحقات التأمين وإدارة المطالبات والشركات',
+            'أرصدة المرضى النقديين',
+            'الشيكات المرتجعة والضمانات',
+            'أوامر الأداء والتنفيذ',
+          ],
+          href: '/debt-collection-dubai',
+        },
+        {
+          icon: 'contract',
+          title: 'الجهات الدافعة والعملاء',
+          items: [
+            'اتفاقيات شبكات التأمين وقوائم الأسعار',
+            'عقود الرعاية الصحية للشركات والجهات الحكومية',
+            'تدقيق المطالبات والاستردادات',
+            'اتفاقيات السياحة العلاجية والإحالة',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'shield',
+          title: 'المسؤولية الطبية',
+          items: [
+            'ملفات الحوادث والرد أمام اللجان',
+            'سياسات الموافقة وحقوق المرضى',
+            'مراجعة تأمين الأخطاء الطبية',
+            'شكاوى المرضى والتسويات',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'building',
+          title: 'المشتريات والتعهيد',
+          items: [
+            'اتفاقيات توريد الأدوية والمستلزمات الطبية',
+            'شراء الأجهزة وتأجيرها وصيانتها',
+            'تعهيد المختبر والأشعة والتغذية والنظافة',
+            'عقود الإنشاء والتوسعة',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'licence',
+          title: 'الشركة والامتثال',
+          items: [
+            'هيكل شركة المستشفى والمجموعة',
+            'ترخيص المنشأة وتجديده',
+            'الامتثال للبيانات الصحية والخصوصية',
+            'ضريبة الشركات والقيمة المضافة والمحاسبة',
+          ],
+          href: '/corporate-services',
+        },
+      ],
+      risksTitle: 'أين تحمل المستشفيات مخاطر خفية عادة',
+      risks: [
+        { title: 'مستحقات متقادمة', text: 'أرصدة التأمين والشركات التي تتجاوز سنة تتحول إلى نزاعات حول التدقيق والخصومات.' },
+        { title: 'عقود الاستشاريين', text: 'غموض الامتيازات والحصرية وشروط المغادرة يربك الأقسام عند رحيل استشاري كبير.' },
+        { title: 'ملفات المسؤولية', text: 'ملفات الحوادث دون مراجعة قانونية تضعف موقف المستشفى أمام لجنة المسؤولية الطبية.' },
+        { title: 'الاعتماد على الموردين', text: 'ضعف عقود التوريد والصيانة يعرض الأجهزة والأدوية الحيوية للتأخير.' },
+      ],
+      faqs: [
+        { question: 'هل تديرون مستحقات التأمين والشركات لدينا؟', answer: 'نعم. نراجع الاتفاقيات ونفرز الديون ونرسل المطالبات الرسمية ونستخدم أوامر الأداء والتنفيذ عند الحاجة.' },
+        { question: 'هل تدعمون ملفات المسؤولية الطبية؟', answer: 'نعم. نساعد في إعداد موقف المستشفى ومستنداته وردوده أمام لجان المسؤولية الطبية والمطالبات المرتبطة.' },
+        { question: 'هل تعملون مع الإدارة أو الفريق القانوني الداخلي؟', answer: 'نعم. نعمل امتدادًا لفريقك، حسب القسم أو باشتراك شهري.' },
+        { question: 'كم التكلفة؟', answer: 'لا ننشر الأسعار. تواصل معنا عبر واتساب للحصول على عرض سري.' },
+      ],
+      whatsappText: 'مرحبًا الماحي، نحن مستشفى خاص ونحتاج دعمًا قانونيًا.',
+    },
+  },
+
   // ----------------------------------------------------------- CONTRACTORS
   {
     slug: 'contracting-construction',
+    focus: true,
     icon: 'building',
     image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&h=900&fit=crop',
     fallbackImage: FALLBACK_HERO,
@@ -309,7 +515,7 @@ export const INDUSTRIES: Industry[] = [
             'Final account settlement',
             'Performance and advance bond disputes',
           ],
-          href: '/legal-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'people',
@@ -405,7 +611,7 @@ export const INDUSTRIES: Industry[] = [
             'تسوية الحساب الختامي',
             'نزاعات ضمانات حسن التنفيذ والدفعة المقدمة',
           ],
-          href: '/legal-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'people',
@@ -461,6 +667,7 @@ export const INDUSTRIES: Industry[] = [
   // ---------------------------------------------------- REAL ESTATE DEVELOPERS
   {
     slug: 'real-estate-developers',
+    focus: true,
     icon: 'licence',
     image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&h=900&fit=crop',
     fallbackImage: FALLBACK_HERO,
@@ -662,6 +869,7 @@ export const INDUSTRIES: Industry[] = [
   // ------------------------------------------------------------ CAR SHOWROOMS
   {
     slug: 'car-showrooms-automotive',
+    focus: true,
     icon: 'contract',
     image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600&h=900&fit=crop',
     fallbackImage: FALLBACK_HERO,
@@ -722,7 +930,7 @@ export const INDUSTRIES: Industry[] = [
             'Settlement negotiations',
             'Escalation to court when needed',
           ],
-          href: '/legal-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'people',
@@ -818,7 +1026,7 @@ export const INDUSTRIES: Industry[] = [
             'التفاوض على التسويات',
             'التصعيد إلى المحكمة عند الحاجة',
           ],
-          href: '/legal-services',
+          href: '/debt-collection-dubai',
         },
         {
           icon: 'people',
@@ -863,21 +1071,22 @@ export const INDUSTRIES: Industry[] = [
   // ------------------------------------------------------- SECURITIES BROKERS
   {
     slug: 'financial-brokers-securities',
+    focus: true,
     icon: 'chart',
     image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&h=900&fit=crop',
     fallbackImage: FALLBACK_HERO,
     logoKeys: ['bhmCapital', 'supremeFx', 'ubi', 'tabarak', 'qashio'],
     en: {
-      name: 'Financial & Securities Brokers',
-      shortName: 'Brokers',
-      audience: 'For securities brokers and financial intermediaries regulated by the SCA',
-      seoTitle: 'Legal Services for SCA-Licensed Brokers in the UAE | Almahy',
+      name: 'Securities Firms & Financial Brokers',
+      shortName: 'Securities firms',
+      audience: 'For securities firms and brokers regulated by the Capital Market Authority (formerly SCA)',
+      seoTitle: 'Legal Services for Securities Firms & Brokers in the UAE (CMA) | Almahy',
       seoDescription:
-        'Legal and compliance support for securities and financial brokers regulated by the UAE Securities and Commodities Authority: licensing, client agreements, AML, complaints and disputes. Quote via WhatsApp.',
+        'Legal and compliance support for securities and financial brokers regulated by the UAE Capital Market Authority (formerly SCA): licensing, client agreements, AML, complaints and disputes. Quote via WhatsApp.',
       heroTitle: 'Compliance you can rely on, clients you can keep',
       heroIntro:
-        'Brokers registered with the Securities and Commodities Authority (SCA) work under strict rules for licensing, client onboarding, anti-money laundering and reporting. Almahy helps brokers set up correctly, keep their documents up to date and handle client disputes calmly.',
-      cardSummary: 'SCA licensing support, client agreements, AML, complaints and disputes.',
+        'Securities firms and brokers licensed by the Capital Market Authority (CMA), which replaced the SCA on 1 January 2026, work under strict rules for licensing, client onboarding, anti-money laundering and reporting. Almahy helps brokers set up correctly, keep their documents up to date and handle client disputes calmly.',
+      cardSummary: 'CMA licensing support, client agreements, AML, complaints and disputes.',
       dashboardTitle: 'Broker dashboard',
       dashboardIntro: 'The legal and compliance areas a regulated broker needs to keep under control.',
       desks: [
@@ -956,7 +1165,7 @@ export const INDUSTRIES: Industry[] = [
         { title: 'Unmanaged complaints', text: 'A complaint handled late or informally can escalate to the regulator or to court.' },
       ],
       faqs: [
-        { question: 'Do you work with SCA-regulated brokers?', answer: 'Yes. We support securities and financial brokers with company structure, client documentation, AML policies and disputes.' },
+        { question: 'Do you work with CMA-regulated (formerly SCA) securities firms?', answer: 'Yes. We support securities and financial brokers with company structure, client documentation, AML policies and disputes.' },
         { question: 'Can you review our client agreements and risk disclosures?', answer: 'Yes. We review and update account opening agreements, risk disclosures and introducing broker agreements.' },
         { question: 'Do you help with client complaints and disputes?', answer: 'Yes. We help you set a complaint procedure, respond to clients and regulators, and support arbitration or court cases.' },
         { question: 'How much does it cost?', answer: 'We do not publish prices. Contact us on WhatsApp for a confidential quote.' },
@@ -964,15 +1173,15 @@ export const INDUSTRIES: Industry[] = [
       whatsappText: 'Hello Almahy, we are a financial brokerage and need legal support.',
     },
     ar: {
-      name: 'الوسطاء الماليون ووسطاء الأوراق المالية',
-      shortName: 'الوسطاء الماليون',
-      audience: 'لوسطاء الأوراق المالية والوسطاء الماليين المسجلين لدى هيئة الأوراق المالية والسلع',
+      name: 'شركات الأوراق المالية والوسطاء الماليون',
+      shortName: 'شركات الأوراق المالية',
+      audience: 'لشركات ووسطاء الأوراق المالية المرخصين من هيئة سوق رأس المال (هيئة الأوراق المالية والسلع سابقًا)',
       seoTitle: 'خدمات قانونية لوسطاء الأوراق المالية في الإمارات | الماحي',
       seoDescription:
-        'دعم قانوني وامتثال لوسطاء الأوراق المالية والوسطاء الماليين المرخصين من هيئة الأوراق المالية والسلع: الترخيص، اتفاقيات العملاء، مكافحة غسل الأموال، الشكاوى والنزاعات. اطلب عرض السعر عبر واتساب.',
+        'دعم قانوني وامتثال لوسطاء الأوراق المالية والوسطاء الماليين المرخصين من هيئة سوق رأس المال (هيئة الأوراق المالية والسلع سابقًا): الترخيص، اتفاقيات العملاء، مكافحة غسل الأموال، الشكاوى والنزاعات. اطلب عرض السعر عبر واتساب.',
       heroTitle: 'امتثال تعتمد عليه، وعملاء تحافظ عليهم',
       heroIntro:
-        'يعمل الوسطاء المسجلون لدى هيئة الأوراق المالية والسلع وفق قواعد صارمة في الترخيص وقبول العملاء ومكافحة غسل الأموال والتقارير. يساعد الماحي الوسطاء على التأسيس الصحيح وتحديث مستنداتهم والتعامل بهدوء مع نزاعات العملاء.',
+        'تعمل شركات ووسطاء الأوراق المالية المرخصون من هيئة سوق رأس المال، التي حلت محل هيئة الأوراق المالية والسلع في 1 يناير 2026، وفق قواعد صارمة في الترخيص وقبول العملاء ومكافحة غسل الأموال والتقارير. يساعد الماحي الوسطاء على التأسيس الصحيح وتحديث مستنداتهم والتعامل بهدوء مع نزاعات العملاء.',
       cardSummary: 'دعم الترخيص، اتفاقيات العملاء، مكافحة غسل الأموال، الشكاوى والنزاعات.',
       dashboardTitle: 'لوحة الوسيط المالي',
       dashboardIntro: 'المجالات القانونية ومجالات الامتثال التي يحتاج الوسيط المرخص إلى إحكامها.',
@@ -1052,7 +1261,7 @@ export const INDUSTRIES: Industry[] = [
         { title: 'شكاوى غير مُدارة', text: 'الشكوى التي تُعالج متأخرة أو بشكل غير رسمي قد تتصاعد إلى الجهة الرقابية أو المحكمة.' },
       ],
       faqs: [
-        { question: 'هل تعملون مع الوسطاء المرخصين من هيئة الأوراق المالية والسلع؟', answer: 'نعم. ندعم وسطاء الأوراق المالية والوسطاء الماليين في هيكلة الشركة ومستندات العملاء وسياسات مكافحة غسل الأموال والنزاعات.' },
+        { question: 'هل تعملون مع شركات الوساطة المرخصة من هيئة سوق رأس المال؟', answer: 'نعم. ندعم وسطاء الأوراق المالية والوسطاء الماليين في هيكلة الشركة ومستندات العملاء وسياسات مكافحة غسل الأموال والنزاعات.' },
         { question: 'هل تراجعون اتفاقيات العملاء وإفصاحات المخاطر؟', answer: 'نعم. نراجع ونحدّث اتفاقيات فتح الحسابات وإفصاحات المخاطر واتفاقيات الوسطاء المعرّفين.' },
         { question: 'هل تساعدون في شكاوى ونزاعات العملاء؟', answer: 'نعم. نساعدك في وضع إجراءات الشكاوى والرد على العملاء والجهة الرقابية، وندعم قضايا التحكيم أو المحاكم.' },
         { question: 'كم التكلفة؟', answer: 'لا ننشر الأسعار. تواصل معنا عبر واتساب للحصول على عرض سري.' },
@@ -1060,6 +1269,208 @@ export const INDUSTRIES: Industry[] = [
       whatsappText: 'مرحبًا الماحي، نحن شركة وساطة مالية ونحتاج دعمًا قانونيًا.',
     },
   },
+  // -------------------------------------------------------------------- BANKS
+  {
+    slug: 'banks-finance-companies',
+    focus: true,
+    icon: 'coins',
+    image: 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=1600&h=900&fit=crop',
+    fallbackImage: FALLBACK_HERO,
+    logoKeys: ['ubi', 'bhmCapital', 'tabarak'],
+    en: {
+      name: 'Banks & Finance Companies',
+      shortName: 'Banks',
+      audience: 'For banks, finance companies and lenders licensed by the Central Bank',
+      seoTitle: 'Legal & Debt Collection Services for Banks in the UAE | Almahy',
+      seoDescription:
+        'Legal support for UAE banks and finance companies: retail and corporate debt collection, legal notices, payment orders and execution, security enforcement, restructuring and settlement agreements, finance documents and complaints. Quote via WhatsApp.',
+      heroTitle: 'Recovery and documentation for regulated lenders',
+      heroIntro:
+        'Banks and finance companies need recoveries that are effective and fair at the same time. Almahy supports lenders across the credit cycle, from finance and security documents to notices, payment orders, execution and settlement, in line with Central Bank expectations.',
+      cardSummary: 'Debt collection, notices, payment orders, security enforcement and finance documents.',
+      dashboardTitle: 'Bank & lender dashboard',
+      dashboardIntro: 'Legal support across the credit book.',
+      desks: [
+        {
+          icon: 'coins',
+          title: 'Retail & SME collections',
+          items: [
+            'Personal loans, cards and auto finance',
+            'SME facilities and overdrafts',
+            'Fair collection practices',
+            'Settlement and instalment plans',
+          ],
+          href: '/debt-collection-dubai',
+        },
+        {
+          icon: 'stamp',
+          title: 'Notices',
+          items: [
+            'Payment demand and acceleration notices',
+            'Notices to guarantors',
+            'Covenant breach notices',
+            'Pre-enforcement notices on security',
+          ],
+          href: '/legal-notice-dubai',
+        },
+        {
+          icon: 'scale',
+          title: 'Enforcement',
+          items: [
+            'Payment orders on facilities and cards',
+            'Execution of cheques and judgments',
+            'Enforcement of mortgages and pledges',
+            'Creditor claims in bankruptcy',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'contract',
+          title: 'Finance documents',
+          items: [
+            'Facility and Islamic finance agreements',
+            'Mortgage, pledge and guarantee documents',
+            'Restructuring and rescheduling agreements',
+            'Customer terms and product documents',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'shield',
+          title: 'Complaints & compliance',
+          items: [
+            'Customer complaint responses',
+            'Ombudsman (Sanadak) cases',
+            'Collection agency oversight',
+            'Data protection in collections',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'chart',
+          title: 'Expertise & reports',
+          items: [
+            'Financial and accounting expert reports',
+            'Asset tracing support',
+            'Valuation of collateral',
+            'Portfolio status reporting',
+          ],
+          href: '/expert-reports',
+        },
+      ],
+      risksTitle: 'Where recoveries usually stall',
+      risks: [
+        { title: 'Missing documents', text: 'Unsigned amendments or missing statements weaken payment orders and claims.' },
+        { title: 'Unfair collection', text: 'Collection that does not follow consumer protection standards creates complaints and regulatory risk.' },
+        { title: 'Late enforcement', text: 'Delays in acting on cheques, guarantees and security reduce what can be recovered.' },
+        { title: 'Weak restructurings', text: 'Rescheduling agreements without proper security and default terms fail on the next default.' },
+      ],
+      faqs: [
+        { question: 'Do you handle retail and SME debt portfolios?', answer: 'Yes. Debt collection is one of our licensed activities. We run structured collections with notices, settlements, payment orders and execution.' },
+        { question: 'Do your collection practices follow Central Bank standards?', answer: 'We design our collection process around fair treatment and consumer protection expectations for licensed financial institutions.' },
+        { question: 'Can you enforce mortgages and other security?', answer: 'Yes. We prepare notices and the enforcement file for mortgages, pledges and guarantees.' },
+        { question: 'How much does it cost?', answer: 'We do not publish prices. Contact us on WhatsApp for a confidential proposal for your portfolio.' },
+      ],
+      whatsappText: 'Hello Almahy, we are a bank or finance company and need collection and legal support.',
+    },
+    ar: {
+      name: 'البنوك وشركات التمويل',
+      shortName: 'البنوك',
+      audience: 'للبنوك وشركات التمويل والجهات الممولة المرخصة من المصرف المركزي',
+      seoTitle: 'خدمات قانونية وتحصيل ديون للبنوك في الإمارات | الماحي',
+      seoDescription:
+        'دعم قانوني للبنوك وشركات التمويل في الإمارات: تحصيل ديون الأفراد والشركات، الإنذارات القانونية، أوامر الأداء والتنفيذ، التنفيذ على الضمانات، اتفاقيات إعادة الهيكلة والتسوية، مستندات التمويل والشكاوى. اطلب عرض السعر عبر واتساب.',
+      heroTitle: 'تحصيل وتوثيق للجهات الممولة المرخصة',
+      heroIntro:
+        'تحتاج البنوك وشركات التمويل إلى تحصيل فعال وعادل في الوقت نفسه. يدعم الماحي الجهات الممولة في دورة الائتمان كاملة، من مستندات التمويل والضمانات إلى الإنذارات وأوامر الأداء والتنفيذ والتسوية، بما يتوافق مع متطلبات المصرف المركزي.',
+      cardSummary: 'تحصيل الديون، الإنذارات، أوامر الأداء، التنفيذ على الضمانات ومستندات التمويل.',
+      dashboardTitle: 'لوحة البنك والجهة الممولة',
+      dashboardIntro: 'دعم قانوني لمحفظة الائتمان كاملة.',
+      desks: [
+        {
+          icon: 'coins',
+          title: 'تحصيل الأفراد والشركات الصغيرة',
+          items: [
+            'القروض الشخصية والبطاقات وتمويل السيارات',
+            'تسهيلات الشركات الصغيرة والمتوسطة والسحب على المكشوف',
+            'ممارسات التحصيل العادلة',
+            'خطط التسوية والتقسيط',
+          ],
+          href: '/debt-collection-dubai',
+        },
+        {
+          icon: 'stamp',
+          title: 'الإنذارات',
+          items: [
+            'إنذارات المطالبة وحلول الأجل',
+            'إنذارات الكفلاء',
+            'إنذارات الإخلال بالتعهدات',
+            'إنذارات ما قبل التنفيذ على الضمانات',
+          ],
+          href: '/legal-notice-dubai',
+        },
+        {
+          icon: 'scale',
+          title: 'التنفيذ',
+          items: [
+            'أوامر الأداء على التسهيلات والبطاقات',
+            'تنفيذ الشيكات والأحكام',
+            'التنفيذ على الرهون والتعهدات',
+            'مطالبات الدائنين في الإفلاس',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'contract',
+          title: 'مستندات التمويل',
+          items: [
+            'اتفاقيات التسهيلات والتمويل الإسلامي',
+            'مستندات الرهن والتعهد والكفالة',
+            'اتفاقيات إعادة الهيكلة والجدولة',
+            'شروط العملاء ومستندات المنتجات',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'shield',
+          title: 'الشكاوى والامتثال',
+          items: [
+            'الرد على شكاوى العملاء',
+            'ملفات وحدة سندك',
+            'الإشراف على وكالات التحصيل',
+            'حماية البيانات أثناء التحصيل',
+          ],
+          href: '/legal-services',
+        },
+        {
+          icon: 'chart',
+          title: 'الخبرة والتقارير',
+          items: [
+            'تقارير الخبرة المالية والمحاسبية',
+            'دعم تتبع الأصول',
+            'تقييم الضمانات',
+            'تقارير حالة المحفظة',
+          ],
+          href: '/expert-reports',
+        },
+      ],
+      risksTitle: 'أين يتعثر التحصيل عادة',
+      risks: [
+        { title: 'نقص المستندات', text: 'التعديلات غير الموقعة أو نقص كشوف الحساب يضعف أوامر الأداء والدعاوى.' },
+        { title: 'تحصيل غير عادل', text: 'التحصيل الذي لا يلتزم بمعايير حماية المستهلك يخلق شكاوى ومخاطر رقابية.' },
+        { title: 'تأخر التنفيذ', text: 'التأخر في التصرف في الشيكات والكفالات والضمانات يقلل ما يمكن استرداده.' },
+        { title: 'إعادة هيكلة ضعيفة', text: 'اتفاقيات الجدولة دون ضمانات وشروط إخلال سليمة تفشل عند التعثر التالي.' },
+      ],
+      faqs: [
+        { question: 'هل تتولون محافظ ديون الأفراد والشركات الصغيرة؟', answer: 'نعم. تحصيل الديون من أنشطتنا المرخصة، وندير تحصيلًا منظمًا بالإنذارات والتسويات وأوامر الأداء والتنفيذ.' },
+        { question: 'هل تلتزم ممارسات التحصيل لديكم بمعايير المصرف المركزي؟', answer: 'نصمم إجراءات التحصيل على أساس المعاملة العادلة ومتطلبات حماية المستهلك للمنشآت المالية المرخصة.' },
+        { question: 'هل تنفذون على الرهون والضمانات الأخرى؟', answer: 'نعم. نجهز الإنذارات وملف التنفيذ للرهون والتعهدات والكفالات.' },
+        { question: 'كم التكلفة؟', answer: 'لا ننشر الأسعار. تواصل معنا عبر واتساب للحصول على عرض سري لمحفظتك.' },
+      ],
+      whatsappText: 'مرحبًا الماحي، نحن بنك أو شركة تمويل ونحتاج دعمًا في التحصيل والشؤون القانونية.',
+    },
+  },
+
   // ---------------------------------------------------------- TRADING & IMPORT
   {
     slug: 'trading-import-export',
@@ -2083,6 +2494,9 @@ export const INDUSTRIES_HUB_COPY = {
     seoDescription:
       'Sector-focused legal and corporate services in Dubai for clinics, contractors, developers, car showrooms, brokers, trading companies, restaurants, property managers, family businesses and foreign investors. Get a quote via WhatsApp.',
     explore: 'Open dashboard',
+    focusEyebrow: 'Focus sectors',
+    focusTitle: 'Sectors we know from the inside',
+    moreTitle: 'More sectors we serve',
     stepsTitle: 'How we start working with you',
     steps: [
       { title: 'Free introductory call', text: 'Tell us about your business and what is worrying you today.' },
@@ -2112,6 +2526,9 @@ export const INDUSTRIES_HUB_COPY = {
     seoDescription:
       'خدمات قانونية ومؤسسية متخصصة في دبي للعيادات والمقاولات والمطورين العقاريين ومعارض السيارات والوسطاء الماليين وشركات التجارة والمطاعم وإدارة العقارات والشركات العائلية والمستثمرين الأجانب. اطلب عرض السعر عبر واتساب.',
     explore: 'افتح اللوحة',
+    focusEyebrow: 'قطاعات التركيز',
+    focusTitle: 'قطاعات نعرفها من الداخل',
+    moreTitle: 'قطاعات أخرى نخدمها',
     stepsTitle: 'كيف نبدأ العمل معك',
     steps: [
       { title: 'مكالمة تعارف مجانية', text: 'حدثنا عن نشاطك وما يقلقك اليوم.' },

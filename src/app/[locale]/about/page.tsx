@@ -1,4 +1,3 @@
-import GlobalNetworkSection from "@/components/GlobalNetworkSection";
 import type { Metadata } from "next";
 import JsonLd from "@/components/structured-data/JsonLd";
 import { buildPageMetadata, PAGE_SEO } from "@/lib/site-metadata";
@@ -35,7 +34,7 @@ export default async function AboutPage({
   const isAr = lang === "ar";
 
   const aboutStats = [
-    { value: "25+", label: lang === "en" ? "Years Experience" : "سنوات خبرة" },
+    { value: "15+", label: lang === "en" ? "Years Experience" : "سنوات خبرة" },
     { value: "5000+", label: lang === "en" ? "Clients" : "عملاء" },
     { value: "50+", label: lang === "en" ? "Professionals" : "محترفون" },
     { value: isAr ? "الكل" : "All", label: lang === "en" ? "Emirates Covered" : "جميع الإمارات" },
@@ -44,7 +43,7 @@ export default async function AboutPage({
   const whyChooseCards = [
     {
       number: "01",
-      title: lang === "en" ? "25+ years in UAE practice" : "25+ عاماً من الممارسة في الإمارات",
+      title: lang === "en" ? "15+ years in UAE practice" : "15+ عاماً من الممارسة في الإمارات",
       desc:
         lang === "en"
           ? "We know how Dubai courts, free zones, and licensing authorities actually work not just the theory."
@@ -133,8 +132,6 @@ export default async function AboutPage({
           isAr ? "نقاش فريق الماحي للخدمات القانونية" : "Almahy Legal Services team discussion"
         }
       />
-
-      <GlobalNetworkSection locale={lang} />
 
       <AboutBenefitsSection
         isArabic={isAr}

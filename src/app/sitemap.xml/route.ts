@@ -43,11 +43,6 @@ export async function GET() {
       );
     }
 
-    for (const [language, href] of Object.entries(entry.alternates?.languages ?? {})) {
-      if (!href) continue;
-      lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(language)}" href="${escapeXml(href)}" />`);
-    }
-
     lines.push('  </url>');
 
     return lines.join('\n');
@@ -55,7 +50,7 @@ export async function GET() {
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urls,
     '</urlset>',
   ].join('\n');
