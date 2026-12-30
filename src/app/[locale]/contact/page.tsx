@@ -62,8 +62,8 @@ export default async function ContactPage({
     {
       label: t.address,
       lines: isAr
-        ? ["برج الصقر للأعمال، الطابق الثاني", "شارع الشيخ زايد، مركز دبي المالي العالمي، دبي"]
-        : ["Al Saqr Business Tower, 2nd Floor", "Sheikh Zayed Rd, DIFC, Dubai, UAE"],
+        ? ["برج الصقر للأعمال، الطابق الثاني", "شارع الشيخ زايد، المركز التجاري الثاني، دبي"]
+        : ["Al Saqr Business Tower, 2nd Floor", "Sheikh Zayed Rd, Trade Centre 2, Dubai, UAE"],
       icon: officeIcons.address,
     },
     {

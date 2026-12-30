@@ -286,7 +286,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               </span>
               <div className="space-y-1">
                 <p>{lang === "ar" ? "الطابق الثاني، برج الصقر للأعمال" : "2nd Floor, Al Saqr Business Tower"}</p>
-                <p>{lang === "ar" ? "شارع الشيخ زايد، مركز دبي المالي العالمي" : "Sheikh Zayed Rd, DIFC"}</p>
+                <p>{lang === "ar" ? "شارع الشيخ زايد، المركز التجاري الثاني" : "Sheikh Zayed Rd, Trade Centre 2"}</p>
                 <p>{lang === "ar" ? "دبي، الإمارات العربية المتحدة" : "Dubai, United Arab Emirates"}</p>
               </div>
             </div>

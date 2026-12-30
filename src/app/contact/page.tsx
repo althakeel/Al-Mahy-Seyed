@@ -22,7 +22,7 @@ const contactChannels = [
   {
     label: "Call",
     title: "+(971) 5040-96028",
-    detail: "Sunday – Thursday, 9:00 AM – 6:00 PM (Gulf Standard Time)",
+    detail: "Sunday – Thursday, 8:30 AM – 7:00 PM (Gulf Standard Time)",
     badge: "Hotline",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -74,7 +74,7 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-5 shadow-lg shadow-black/20 backdrop-blur sm:max-w-sm">
             <p className="text-sm text-white/80">Office Hours</p>
             <p className="text-2xl font-semibold text-white">Sun – Thu</p>
-            <p className="text-sm text-white/70">9:00 AM – 6:00 PM (GST)</p>
+            <p className="text-sm text-white/70">8:30 AM – 7:00 PM (GST)</p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm text-white/80">
               <div>
                 <p className="text-xs uppercase text-white/60">Walk-ins</p>
