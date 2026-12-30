@@ -55,12 +55,9 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
         <div className="absolute inset-0 bg-[rgba(10,6,6,0.22)] min-[901px]:hidden" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#100B0B] to-transparent" aria-hidden="true" />
 
-        <div className="relative z-10 w-full px-4 py-24 max-md:py-24 md:px-8 md:py-32">
-          <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-center gap-8 min-[901px]:grid-cols-[minmax(0,1fr)_380px] min-[901px]:gap-10">
-            {/* Left copy */}
-            <div
-              className={`hero-fade-up ${isRTL ? "text-right min-[901px]:order-2 min-[901px]:pl-6 lg:pl-10" : "text-left min-[901px]:order-1 min-[901px]:pl-6 lg:pl-10"}`}
-            >
+        <div className="relative z-10 w-full px-4 pb-10 pt-24 md:px-8 md:pt-32">
+          <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 gap-5 min-[901px]:grid-cols-[minmax(0,1fr)_clamp(310px,30vw,380px)] min-[901px]:gap-6 min-[901px]:ps-6 lg:ps-10">
+            <div className="hero-fade-up min-w-0 text-start">
               <div className={`mb-5 flex items-center gap-3 ${isRTL ? "flex-row-reverse justify-end" : ""}`}>
                 <span className="h-px w-8 shrink-0 bg-[#B38D42]" aria-hidden="true" />
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#B38D42]">
@@ -116,37 +113,30 @@ export default function HomePage({ locale, latestNews }: HomePageProps) {
                 ))}
               </ul>
 
-              {/* DUBAI COURT FEE CALCULATOR */}
-
+              <HeroLegalSearchPanel
+                locale={lang}
+                className="mt-5 max-w-[650px] rounded-xl border border-[#B38D42]/80 bg-[#0f0a0a]/85 px-4 py-3 shadow-[0_0_20px_rgba(179,141,66,0.22)]"
+              />
             </div>
 
-            {/* Right glass panel */}
-            <div className={`hero-fade-up-delay relative min-[901px]:mt-10 min-[901px]:translate-y-3 ${isRTL ? "min-[901px]:order-1" : "min-[901px]:order-2"}`}>
-              <div
-                className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(179,141,66,0.12),transparent_68%)]"
-                aria-hidden="true"
-              />
+            <div className="min-w-0 min-[901px]:pt-10">
+              <div className="mb-6 px-2 text-start drop-shadow-[0_2px_5px_rgba(0,0,0,0.95)] min-[901px]:mb-8">
+                <p
+                  className="text-[clamp(52px,5.5vw,64px)] font-bold leading-none text-[#B38D42]"
+                  style={{ fontFamily: '"Mizra", Georgia, serif' }}
+                >
+                  {yearsCount}
+                </p>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                  {isRTL ? "عامًا من التميز القانوني" : "Years of Legal Excellence"}
+                </p>
+                <p className="mt-1.5 text-[13px] text-[#D0CACA]">
+                  {isRTL ? "موثوقون في دبي وجميع الإمارات" : "Trusted across Dubai & the UAE"}
+                </p>
+              </div>
 
-              <div className="hero-glass-card-wrap mx-auto w-full max-w-[380px] min-[901px]:ml-auto min-[901px]:mr-0">
-                <div className="hero-glass-card w-full rounded-[15px] p-5 min-[901px]:p-6">
-                  <div className={`relative z-[1] ${isRTL ? "text-right" : "text-left"}`}>
-                    <p
-                      className="text-[clamp(52px,5.5vw,64px)] font-bold leading-none text-[#B38D42]"
-                      style={{ fontFamily: '"Mizra", Georgia, serif' }}
-                    >
-                      {yearsCount}
-                    </p>
-                    <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-                      {isRTL ? "عامًا من التميز القانوني" : "Years of Legal Excellence"}
-                    </p>
-                    <p className="mt-1.5 text-[13px] text-[#D0CACA]">
-                      {isRTL ? "موثوقون في دبي وجميع الإمارات" : "Trusted across Dubai & the UAE"}
-                    </p>
-                  </div>
-
-                  <div className="relative z-[1] my-5 h-px w-full bg-[rgba(179,141,66,0.35)]" aria-hidden="true" />
-
-                  <HeroLegalSearchPanel locale={lang} align={isRTL ? "end" : "start"} />
+              <div className="hero-glass-card-wrap">
+                <div className="hero-glass-card rounded-[15px] p-5 min-[901px]:p-6">
                   <CourtFeePromo locale={lang} />
                 </div>
               </div>

@@ -321,7 +321,7 @@ export default function SiteSearch({
 
       {showDropdown ? (
         <div
-          className={`absolute z-[60] mt-2 overflow-hidden rounded-2xl border backdrop-blur-xl ${
+          className={`${isGoldHero ? 'relative' : 'absolute'} z-[60] mt-2 overflow-hidden rounded-2xl border backdrop-blur-xl ${
             isGoldHero
               ? 'left-0 right-0 border-[rgba(179,141,66,0.40)] bg-[rgba(15,10,10,0.96)] shadow-[0_18px_40px_rgba(0,0,0,0.5)]'
               : isDarkHero

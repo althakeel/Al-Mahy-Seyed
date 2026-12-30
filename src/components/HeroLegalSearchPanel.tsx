@@ -21,17 +21,15 @@ export default function HeroLegalSearchPanel({ locale, className = '', align }: 
 
   return (
     <div className={`w-full ${className}`} dir={isRTL ? 'rtl' : 'ltr'}>
-      <p className={`relative z-[1] mb-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white ${textAlign}`}>
+      <p className={`relative z-[1] mb-2 text-sm font-semibold uppercase tracking-[0.12em] text-white ${textAlign}`}>
         {t.label}
       </p>
       <SiteSearch
         locale={locale}
         variant="hero"
         heroTone="dark"
-        showPopular
-        showRecent
-        maxPopular={3}
-        maxRecent={4}
+        showPopular={false}
+        showRecent={false}
         accentColor="#B38D42"
         className="relative z-[1] cursor-pointer"
       />
