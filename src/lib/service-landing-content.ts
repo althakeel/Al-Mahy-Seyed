@@ -248,12 +248,12 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
     slug: 'golden-visa-dubai',
     seo: {
       en: {
-        title: 'UAE Golden Visa Services Dubai | 10-Year Residency | Almahy',
+        title: 'UAE Golden Visa Requirements & Application in Dubai | Almahy',
         description:
           'Apply for the UAE Golden Visa with Almahy in Dubai: eligibility check for investors, entrepreneurs, professionals and families, documents and full application support.',
       },
       ar: {
-        title: 'الإقامة الذهبية في الإمارات | إقامة 10 سنوات | الماحي دبي',
+        title: 'شروط الإقامة الذهبية في الإمارات وطريقة التقديم | الماحي دبي',
         description:
           'استخرج الإقامة الذهبية الإماراتية مع الماحي في دبي: تقييم الأهلية للمستثمرين ورواد الأعمال والمهنيين والعائلات، وتجهيز المستندات ومتابعة الطلب كاملاً.',
       },
@@ -261,7 +261,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
     content: {
       en: {
         eyebrow: 'Long-term residency',
-        h1: 'UAE Golden Visa Services in Dubai',
+        h1: 'UAE Golden Visa Requirements and Application Support in Dubai',
         intro: [
           'The UAE Golden Visa gives eligible investors, entrepreneurs, skilled professionals and their families long-term residency of up to 10 years, renewable, without a local sponsor.',
           'Almahy Legal Services checks which category fits you, prepares the documents and follows the application with the authorities until the visa is issued.',
@@ -298,7 +298,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
       },
       ar: {
         eyebrow: 'إقامة طويلة الأمد',
-        h1: 'خدمات الإقامة الذهبية في دبي والإمارات',
+        h1: 'شروط الإقامة الذهبية في الإمارات وخدمات التقديم في دبي',
         intro: [
           'تمنح الإقامة الذهبية الإماراتية المستثمرين ورواد الأعمال والمهنيين المؤهلين وعائلاتهم إقامة طويلة تصل إلى 10 سنوات قابلة للتجديد، دون الحاجة إلى كفيل.',
           'يتحقق مكتب الماحي للخدمات القانونية من الفئة المناسبة لك، ويجهز المستندات، ويتابع الطلب مع الجهات المختصة حتى صدور الإقامة.',
@@ -476,6 +476,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
           { question: 'What is a notarized legal notice?', answer: 'A notice authenticated by the notary public, which gives official proof of its content and delivery.' },
           { question: 'In which language is the notice written?', answer: 'Notices for UAE authorities are prepared in Arabic. We can add an English version for the other party.' },
           { question: 'How quickly can you send a notice?', answer: 'Usually within a few working days once we have the documents.' },
+          { question: 'What happens if the other party ignores the legal notice?', answer: 'Once the notice period passes, the notice stands as documented proof that you demanded your rights. We then advise on the next step, such as a payment order, a court case or a rental dispute claim.' },
           { question: 'Can I send a legal notice in Dubai if I live outside the UAE?', answer: 'Yes. Send us the contract and the facts on WhatsApp or email from anywhere. We draft and serve the notice in the UAE, and if a power of attorney is needed we explain how to sign it abroad.' },
         ],
         ...ctaEn,
@@ -514,6 +515,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLanding> = {
           { question: 'ما هو الإنذار العدلي الموثق؟', answer: 'إنذار يوثقه الكاتب العدل، فيكون دليلاً رسمياً على مضمونه وتسليمه.' },
           { question: 'بأي لغة يُكتب الإنذار؟', answer: 'الإنذارات الموجهة للجهات الإماراتية تُعدّ بالعربية، ويمكننا إضافة نسخة إنجليزية للطرف الآخر.' },
           { question: 'ما سرعة إرسال الإنذار؟', answer: 'عادةً خلال أيام عمل قليلة من استلام المستندات.' },
+          { question: 'ماذا يحدث إذا تجاهل الطرف الآخر الإنذار القانوني؟', answer: 'بعد انقضاء مهلة الإنذار يبقى الإنذار دليلاً موثقاً على مطالبتك بحقك، ثم ننصحك بالخطوة التالية مثل أمر الأداء أو رفع الدعوى أو تقديم شكوى إيجارية.' },
           { question: 'هل يمكنني إرسال إنذار قانوني في دبي وأنا خارج الإمارات؟', answer: 'نعم. أرسل لنا العقد والوقائع عبر واتساب أو البريد الإلكتروني من أي دولة، ونتولى صياغة الإنذار وإعلانه داخل الإمارات، وإذا لزم توكيل نشرح لك طريقة توقيعه من الخارج.' },
         ],
         ...ctaAr,
