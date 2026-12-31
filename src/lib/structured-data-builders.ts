@@ -148,8 +148,8 @@ export const buildLocalBusinessSchema = (locale: Locale) => {
 sameAs: [
   'https://www.linkedin.com/company/almahy-legal-services/',
   'https://www.facebook.com/almahylegal',
-  'https://www.instagram.com/almahylegal',
-  'https://www.youtube.com/@almahylegal',
+  'https://www.instagram.com/almahy_legal_services/',
+  'https://www.tiktok.com/@almahyforlegalservices',
   'https://whatsapp.com/channel/0029VaKLu1yAInPptlhwDS2l',
   'https://whatsapp.com/channel/0029VaFbXEoHFxOxO8VDzS10',
   BUSINESS_INFO.googleMapsUrl,
